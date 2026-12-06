@@ -13,6 +13,7 @@ import {
 import { LoadError } from '@guaranix/ui/data';
 import { Pencil } from 'lucide-react';
 import { useStoreProducts } from '../../api/store';
+import { ProductPhoto } from './ProductPhoto';
 
 export interface ProductsPanelProps {
   /** Only managers edit products; the front desk just sees prices and stock. */
@@ -27,11 +28,14 @@ function columns(onEdit: ProductsPanelProps['onEdit']): DataColumn<StoreProduct>
       header: t('admin.store.columns.product'),
       primary: true,
       cell: (product) => (
-        <span className="flex flex-col">
-          {product.name}
-          {product.description ? (
-            <span className="text-sm font-normal text-text-secondary">{product.description}</span>
-          ) : null}
+        <span className="flex items-center gap-3">
+          <ProductPhoto product={product} name={product.name} className="size-12" />
+          <span className="flex flex-col">
+            {product.name}
+            {product.description ? (
+              <span className="text-sm font-normal text-text-secondary">{product.description}</span>
+            ) : null}
+          </span>
         </span>
       ),
     },

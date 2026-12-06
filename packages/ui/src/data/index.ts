@@ -18,3 +18,4 @@ export {
   useSavePaymentDetails,
   useUploadPaymentQr,
 } from './payment-details';
+export { useObjectUrl } from './use-object-url';

@@ -34,6 +34,7 @@ export type { TextFieldProps } from './components/TextField';
 export { Turnstile } from './components/Turnstile';
 export type { TurnstileProps } from './components/Turnstile';
 export { classNames } from './lib/class-names';
+export { shrinkImage } from './lib/shrink-image';
 export { renderApp } from './lib/render-app';
 export * from './tokens';
 export { Avatar } from './components/Avatar';

@@ -1125,7 +1125,14 @@
         "price": "Precio",
         "stock": "Stock",
         "status": "Estado"
-      }
+      },
+      "photo": "Foto (opcional)",
+      "photoPrompt": "Elegí o sacá una foto",
+      "photoHint": "JPG, PNG o WebP. La achicamos antes de subirla.",
+      "photoAlt": "Foto de {name}",
+      "photoRemove": "Quitar la foto",
+      "photoWillRemove": "La foto se quita al guardar.",
+      "photoSaveFailed": "El producto se guardó, pero la foto no se pudo subir. Probá de nuevo."
     }
   },
   "platform": {
@@ -1391,7 +1398,9 @@
       "store_product_created": "Producto nuevo en la tienda",
       "store_product_updated": "Producto de la tienda editado",
       "store_sale_created": "Venta en la tienda",
-      "store_sale_voided": "Venta de la tienda anulada"
+      "store_sale_voided": "Venta de la tienda anulada",
+      "store_product_photo_updated": "Foto de un producto de la tienda",
+      "store_product_photo_removed": "Foto de un producto de la tienda quitada"
     },
     "features": {
       "names": {
@@ -1731,7 +1740,11 @@
     "store_product_inactive": "Ese producto no está a la venta.",
     "store_out_of_stock": "No alcanza el stock para esa venta. Revisá las cantidades.",
     "store_sale_not_found": "No encontramos esa venta.",
-    "store_sale_not_completed": "Esa venta ya estaba anulada."
+    "store_sale_not_completed": "Esa venta ya estaba anulada.",
+    "store_photo_empty": "La foto está vacía.",
+    "store_photo_too_large": "La foto es muy pesada. Probá con otra.",
+    "store_photo_type": "La foto tiene que ser JPG, PNG o WebP.",
+    "store_photo_not_found": "Este producto no tiene foto."
   },
   "workout": {
     "kinds": {

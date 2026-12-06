@@ -1,7 +1,6 @@
 import { boxPaymentDetailsSchema, PAYMENT_QR_MAX_BYTES } from '@guaranix/shared';
 import { createBoxRouter } from '../../middleware/box-scope';
-import { parseBody, readUpload, respond, serviceContext } from '../../lib/service-route';
-import { ServiceError } from '../../services/errors';
+import { parseBody, readUpload, respond, respondWithFile } from '../../lib/service-route';
 import {
   getPaymentDetails,
   readPaymentQr,
@@ -40,20 +39,8 @@ paymentDetails.delete('/qr', MANAGERS, (context) =>
   })),
 );
 
-paymentDetails.get('/qr', ANY_ROLE, async (context) => {
-  try {
-    const file = await readPaymentQr(serviceContext(context), context.var.services.files);
-    return context.body(file.body, 200, {
-      'content-type': file.contentType,
-      'content-disposition': 'inline',
-      'cache-control': 'private, max-age=300',
-      'content-security-policy': "default-src 'none'; sandbox",
-      'x-content-type-options': 'nosniff',
-    });
-  } catch (error) {
-    if (error instanceof ServiceError) return context.json({ error: error.code }, error.status);
-    throw error;
-  }
-});
+paymentDetails.get('/qr', ANY_ROLE, (context) =>
+  respondWithFile(context, (service) => readPaymentQr(service, context.var.services.files)),
+);
 
 export const paymentDetailsRoutes = paymentDetails.router;

@@ -25,6 +25,8 @@ export const storeProducts = pgTable(
     priceGs: integer().notNull(),
     stockQuantity: integer().notNull().default(0),
     isActive: boolean().notNull().default(true),
+    /** R2 key of the product photo, always under the box's own prefix. */
+    photoFileKey: text(),
   },
   (table) => [
     tenantKey('store_products', table.boxId, table.id),

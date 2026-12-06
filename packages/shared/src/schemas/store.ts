@@ -46,5 +46,10 @@ export const listStoreSalesQuerySchema = z.object({
   to: calendarDateSchema,
 });
 
+/** Photos are shown in the panel (and later the member app), so images only. */
+export const STORE_PHOTO_CONTENT_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;
+/** The panel shrinks photos before uploading; this only stops a raw camera file. */
+export const STORE_PHOTO_MAX_BYTES = 2 * 1024 * 1024;
+
 export type StoreProductInput = z.input<typeof storeProductSchema>;
 export type StoreSaleInput = z.input<typeof storeSaleSchema>;

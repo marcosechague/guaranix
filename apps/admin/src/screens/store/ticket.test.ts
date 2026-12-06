@@ -9,6 +9,7 @@ const product = (id: string, priceGs: number, stockQuantity: number): StoreProdu
   priceGs,
   stockQuantity,
   isActive: true,
+  photoVersion: null,
 });
 
 const water = product('water', 10_000, 2);

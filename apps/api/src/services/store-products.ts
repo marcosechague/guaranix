@@ -15,7 +15,7 @@ export async function assertStoreEnabled(context: ServiceContext): Promise<void>
   await assertFeatureAvailable(context, 'store');
 }
 
-function productView(row: StoreProductRow) {
+export function productView(row: StoreProductRow) {
   return {
     id: row.id,
     name: row.name,
@@ -23,6 +23,8 @@ function productView(row: StoreProductRow) {
     priceGs: row.priceGs,
     stockQuantity: row.stockQuantity,
     isActive: row.isActive,
+    // The file name is a fresh UUID per upload: a cache key that changes with the photo.
+    photoVersion: row.photoFileKey?.split('/').pop()?.split('.')[0] ?? null,
   };
 }
 
@@ -39,7 +41,10 @@ export async function listStoreProducts(context: ServiceContext): Promise<StoreP
   return rows.map(productView);
 }
 
-async function getProduct(context: ServiceContext, productId: string): Promise<StoreProductRow> {
+export async function getProduct(
+  context: ServiceContext,
+  productId: string,
+): Promise<StoreProductRow> {
   const [row] = await context.transaction
     .select()
     .from(storeProducts)

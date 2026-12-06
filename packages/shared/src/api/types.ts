@@ -380,6 +380,8 @@ export interface StoreProduct {
   priceGs: number;
   stockQuantity: number;
   isActive: boolean;
+  /** Changes with every new photo, so the panel can cache each one; null without a photo. */
+  photoVersion: string | null;
 }
 
 export interface StoreSaleItem {

@@ -1,6 +1,23 @@
-import { listStoreSalesQuerySchema, storeProductSchema, storeSaleSchema } from '@guaranix/shared';
+import {
+  STORE_PHOTO_MAX_BYTES,
+  listStoreSalesQuerySchema,
+  storeProductSchema,
+  storeSaleSchema,
+} from '@guaranix/shared';
 import { createBoxRouter } from '../../middleware/box-scope';
-import { idParam, parseBody, parseQuery, respond } from '../../lib/service-route';
+import {
+  idParam,
+  parseBody,
+  parseQuery,
+  readUpload,
+  respond,
+  respondWithFile,
+} from '../../lib/service-route';
+import {
+  readProductPhoto,
+  removeProductPhoto,
+  storeProductPhoto,
+} from '../../services/store-product-photos';
 import {
   createStoreProduct,
   listStoreProducts,
@@ -33,6 +50,38 @@ store.put('/products/:productId', MANAGERS, (context) =>
     const input = await parseBody(context, storeProductSchema);
     return { product: await updateStoreProduct(service, productId, input) };
   }),
+);
+
+// The photo is the raw request body; the service checks its bytes.
+store.post('/products/:productId/photo', MANAGERS, (context) =>
+  respond(context, async (service) => ({
+    product: await storeProductPhoto(
+      service,
+      context.var.services.files,
+      idParam(context, 'productId', 'store_product'),
+      await readUpload(context, STORE_PHOTO_MAX_BYTES, 'store_photo_too_large'),
+    ),
+  })),
+);
+
+store.delete('/products/:productId/photo', MANAGERS, (context) =>
+  respond(context, async (service) => ({
+    product: await removeProductPhoto(
+      service,
+      context.var.services.files,
+      idParam(context, 'productId', 'store_product'),
+    ),
+  })),
+);
+
+store.get('/products/:productId/photo', FRONT_DESK, (context) =>
+  respondWithFile(context, (service) =>
+    readProductPhoto(
+      service,
+      context.var.services.files,
+      idParam(context, 'productId', 'store_product'),
+    ),
+  ),
 );
 
 store.get('/sales', FRONT_DESK, (context) =>

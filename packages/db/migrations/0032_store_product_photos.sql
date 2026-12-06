@@ -1,0 +1,1 @@
+ALTER TABLE "store_products" ADD COLUMN "photo_file_key" text;
