@@ -1,6 +1,12 @@
 import { applyBoxTemplate, boxTemplateFromSetup, type ScopedTransaction } from '@guaranix/db';
 import { boxUsers, boxes } from '@guaranix/db/schema';
-import { type BoxSetup, type BusinessType, calendarDateIn, slugFromName } from '@guaranix/shared';
+import {
+  type BoxSetup,
+  type BusinessType,
+  calendarDateIn,
+  slugFromName,
+  workoutsEnabledByDefault,
+} from '@guaranix/shared';
 import { like } from 'drizzle-orm';
 
 export const DEFAULT_TIMEZONE = 'America/Asuncion';
@@ -59,6 +65,7 @@ export async function provisionBox(
         ? { bookingOpensHoursBefore: input.bookingOpensHoursBefore }
         : {}),
       businessType: input.businessType,
+      workoutsEnabled: workoutsEnabledByDefault(input.businessType),
       platformPlanId: input.platformPlanId,
       status: 'trial',
       statusChangedAt: now,

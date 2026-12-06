@@ -2,6 +2,7 @@
 import type {
   BookingStatus,
   BoxRole,
+  BusinessType,
   ChargeStatus,
   ClassStatus,
   MemberStatus,
@@ -27,6 +28,9 @@ export interface BoxProfile {
   slug: string;
   city: string | null;
   timezone: string;
+  businessType: BusinessType;
+  /** WOD, timer, results and marks; off for gyms that do not program a WOD. */
+  workoutsEnabled: boolean;
   checkInModes: CheckInModes;
 }
 

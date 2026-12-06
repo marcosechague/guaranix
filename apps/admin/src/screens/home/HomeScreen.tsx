@@ -14,7 +14,7 @@ import { TodayWodCard } from './TodayWodCard';
 
 export function HomeScreen() {
   const session = useSession();
-  const { today, role, checkInModes } = useBoxClock();
+  const { today, role, checkInModes, workoutsEnabled } = useBoxClock();
   const firstName = session.user.fullName.split(' ')[0] ?? '';
   return (
     <Page layout="panel">
@@ -32,12 +32,14 @@ export function HomeScreen() {
                 </Link>
               </Button>
             ) : null}
-            <Button asChild>
-              <Link to="/wod">
-                <CalendarPlus aria-hidden="true" size={18} />
-                {t('admin.home.programWod')}
-              </Link>
-            </Button>
+            {workoutsEnabled === false ? null : (
+              <Button asChild>
+                <Link to="/wod">
+                  <CalendarPlus aria-hidden="true" size={18} />
+                  {t('admin.home.programWod')}
+                </Link>
+              </Button>
+            )}
           </>
         }
       />
@@ -47,7 +49,7 @@ export function HomeScreen() {
         <div className="flex flex-col gap-6">
           {canManage(role) ? <BrodiHomeCard /> : null}
           {canManage(role) && checkInModes?.staff ? <StaffArrivalsCard /> : null}
-          <TodayWodCard />
+          {workoutsEnabled === false ? null : <TodayWodCard />}
           {canFrontDesk(role) ? <DebtorsCard /> : null}
         </div>
       </div>

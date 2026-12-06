@@ -52,10 +52,11 @@ export function useCheckInPass() {
   });
 }
 
-export function useMyRecords() {
+export function useMyRecords({ enabled = true }: { enabled?: boolean } = {}) {
   const api = useApi();
   return useQuery({
     queryKey: queryKeys.myRecords,
+    enabled,
     queryFn: async () => (await api.get<{ records: PersonalRecord[] }>('/box/me/records')).records,
   });
 }

@@ -5,14 +5,16 @@ import { currentPlanHealth } from '../../lib/plan-status';
 import { useBoxClock } from '@guaranix/ui/data';
 
 export function StatsRow() {
-  const { today } = useBoxClock();
-  const records = useMyRecords();
+  const { today, workoutsEnabled } = useBoxClock();
+  const showPrs = workoutsEnabled !== false;
+  const records = useMyRecords({ enabled: showPrs });
   const bookings = useMyBookings();
   const plans = useMyPlans();
-  if (records.isPending || bookings.isPending || plans.isPending) {
+  const grid = showPrs ? 'grid grid-cols-3 gap-3' : 'grid grid-cols-2 gap-3';
+  if ((showPrs && records.isPending) || bookings.isPending || plans.isPending) {
     return (
-      <div aria-busy="true" className="grid grid-cols-3 gap-3">
-        <Skeleton className="h-22 rounded-xl" />
+      <div aria-busy="true" className={grid}>
+        {showPrs ? <Skeleton className="h-22 rounded-xl" /> : null}
         <Skeleton className="h-22 rounded-xl" />
         <Skeleton className="h-22 rounded-xl" />
       </div>
@@ -25,8 +27,8 @@ export function StatsRow() {
   const booked = (bookings.data ?? []).filter((item) => item.booking.status === 'booked').length;
   const health = currentPlanHealth(plans.data ?? [], today);
   return (
-    <div className="grid grid-cols-3 gap-3">
-      <StatTile value={prsThisMonth} label={t('member.home.statPrs')} />
+    <div className={grid}>
+      {showPrs ? <StatTile value={prsThisMonth} label={t('member.home.statPrs')} /> : null}
       <StatTile value={booked} label={t('member.home.statBooked')} />
       <StatTile
         value={health.kind === 'missing' ? 0 : health.daysLeft}

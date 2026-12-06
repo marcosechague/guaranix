@@ -7,6 +7,7 @@ GuaraniX es un SaaS para boxes de CrossFit, centros de entrenamiento funcional y
 - **Todo el código en inglés**: nombres de archivos, carpetas, variables, funciones, tipos, tablas y columnas de la base de datos, endpoints, comentarios en el código, mensajes de log, commits, nombres de ramas y descripciones de pull requests.
 - **Documentación en español**: `CLAUDE.md`, `PRD.md`, `README.md` y todo lo que esté en `docs/`.
 - **Textos que ve el usuario** (botones, mensajes, notificaciones, emails, WhatsApp): en **español de Paraguay** con voseo ("reservá", "pagá", "tenés"), pero **nunca escritos directo en el código**. Van en archivos de traducción (`packages/shared/i18n/es-PY.json`) y el código usa claves en inglés (`t('booking.confirm')`). Así el código queda 100% en inglés y más adelante se puede sumar otro idioma.
+- Un texto del panel o de la app del alumno que diga "box" necesita su versión para gimnasios en `packages/shared/i18n/es-PY.gym.json` (misma clave). Lo que es solo de CrossFit (WOD, timer, marcas) se esconde cuando `workoutsEnabled` es `false` (ver `docs/decisions/0018`).
 
 ---
 

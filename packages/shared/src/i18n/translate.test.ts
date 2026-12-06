@@ -27,3 +27,22 @@ describe('createTranslator', () => {
     expect(translate('booking.missing')).toBe('booking.missing');
   });
 });
+
+describe('createTranslator overrides', () => {
+  let overrides: { booking: { confirm: string } } | null = null;
+  const withOverrides = createTranslator(
+    { booking: { confirm: 'Reservá en el box', cancel: 'Cancelar' } },
+    () => overrides,
+  );
+
+  it('uses the base messages while there is no override', () => {
+    expect(withOverrides('booking.confirm')).toBe('Reservá en el box');
+  });
+
+  it('prefers the override and falls back for keys it does not have', () => {
+    overrides = { booking: { confirm: 'Reservá en el gimnasio' } };
+    expect(withOverrides('booking.confirm')).toBe('Reservá en el gimnasio');
+    expect(withOverrides('booking.cancel')).toBe('Cancelar');
+    overrides = null;
+  });
+});

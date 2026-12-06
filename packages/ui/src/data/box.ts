@@ -1,4 +1,4 @@
-import { calendarDateIn } from '@guaranix/shared';
+import { calendarDateIn, setVocabulary, vocabularyFor } from '@guaranix/shared';
 import type { CurrentBoxResponse } from '@guaranix/shared/api';
 import { useQuery } from '@tanstack/react-query';
 import { useApi } from './ApiProvider';
@@ -9,7 +9,12 @@ export function useCurrentBox() {
   const api = useApi();
   return useQuery({
     queryKey: currentBoxKey,
-    queryFn: () => api.get<CurrentBoxResponse>('/box/current'),
+    queryFn: async () => {
+      const current = await api.get<CurrentBoxResponse>('/box/current');
+      // Before the screens re-render with the box, so they already say "gimnasio" if it is one.
+      setVocabulary(current.box ? vocabularyFor(current.box.businessType) : 'box');
+      return current;
+    },
     staleTime: 10 * 60_000,
   });
 }
@@ -27,5 +32,7 @@ export function useBoxClock() {
     role: data?.role,
     /** Undefined until the box loads. */
     checkInModes: data?.box?.checkInModes,
+    /** WOD, timer and marks. Undefined until the box loads, so nothing flashes off and on. */
+    workoutsEnabled: data?.box?.workoutsEnabled,
   };
 }

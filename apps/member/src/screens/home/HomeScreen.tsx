@@ -12,7 +12,7 @@ import { TodayWodCard } from './TodayWodCard';
 
 export function HomeScreen() {
   const session = useSession();
-  const { boxName, checkInModes } = useBoxClock();
+  const { boxName, checkInModes, workoutsEnabled } = useBoxClock();
   const { data: me } = useMe();
   const firstName = me?.firstName ?? session.user.fullName.split(' ')[0] ?? '';
   const lastName = me?.lastName ?? '';
@@ -48,7 +48,7 @@ export function HomeScreen() {
         start={
           <>
             <NextClassCard />
-            <TodayWodCard />
+            {workoutsEnabled === false ? null : <TodayWodCard />}
           </>
         }
         end={

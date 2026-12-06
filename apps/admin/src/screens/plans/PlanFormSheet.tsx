@@ -17,6 +17,7 @@ import { Controller, useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import { useSavePlan } from '../../api/mutations';
 import { PlanLocationsField } from './PlanLocationsField';
+import { PlanProgramsField } from './PlanProgramsField';
 
 const formSchema = z.object({
   name: z.string().trim().min(1).max(120),
@@ -28,18 +29,19 @@ const formSchema = z.object({
   description: z.string().max(500),
   isActive: z.boolean(),
   locationIds: z.array(z.string()),
+  programIds: z.array(z.string()),
 });
 type FormValues = z.infer<typeof formSchema>;
 
 /** Limits only apply to some kinds; the rest are sent as null (see `planLimitIssues`). */
-function toInput(values: FormValues, plan: Plan | null) {
+function toInput(values: FormValues) {
   return createPlanSchema.parse({
     ...values,
     description: values.description.trim() || null,
     classesPerWeek: values.kind === 'weekly_limit' ? values.classesPerWeek : null,
     classCount:
       values.kind === 'class_pack' ? values.classCount : values.kind === 'drop_in' ? 1 : null,
-    programIds: plan?.programIds ?? [],
+    programIds: values.programIds,
     locationIds: values.locationIds,
   });
 }
@@ -76,6 +78,7 @@ export function PlanFormSheet({
       description: plan?.description ?? '',
       isActive: plan?.isActive ?? true,
       locationIds: plan?.locationIds ?? [],
+      programIds: plan?.programIds ?? [],
     },
   });
   const kind = useWatch({ control: form.control, name: 'kind' });
@@ -84,7 +87,7 @@ export function PlanFormSheet({
     errors[field] ? t('errors.invalid_input') : undefined;
 
   const submit = form.handleSubmit((values) =>
-    save.mutate(toInput(values, plan), {
+    save.mutate(toInput(values), {
       onSuccess: () => {
         toast.show(t('admin.plans.saved'));
         onOpenChange(false);
@@ -150,6 +153,13 @@ export function PlanFormSheet({
             {...form.register('classCount', { setValueAs: numberOrNull })}
           />
         ) : null}
+        <Controller
+          control={form.control}
+          name="programIds"
+          render={({ field }) => (
+            <PlanProgramsField value={field.value} onChange={field.onChange} />
+          )}
+        />
         <Controller
           control={form.control}
           name="locationIds"

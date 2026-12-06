@@ -1,17 +1,26 @@
 import { t } from '@guaranix/shared';
 import { classNames } from '@guaranix/ui';
 import { NavLink } from 'react-router';
-import { NAV_ITEMS } from './nav-items';
+import { useBoxClock } from '@guaranix/ui/data';
+import { NAV_ITEMS, navItemsFor } from './nav-items';
+
+const NAV_ITEMS_FULL = NAV_ITEMS.length;
 
 /** Bottom tabs on phones; tablets and desktops use the side rail instead. */
 export function TabBar() {
+  const items = navItemsFor(useBoxClock().workoutsEnabled);
   return (
     <nav
       aria-label={t('member.nav.label')}
       className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 pb-safe backdrop-blur md:hidden"
     >
-      <ul className="mx-auto grid max-w-md grid-cols-5">
-        {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
+      <ul
+        className={classNames(
+          'mx-auto grid max-w-md',
+          items.length === NAV_ITEMS_FULL ? 'grid-cols-5' : 'grid-cols-3',
+        )}
+      >
+        {items.map(({ to, label, icon: Icon }) => (
           <li key={to}>
             <NavLink
               to={to}

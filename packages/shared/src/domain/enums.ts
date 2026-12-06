@@ -6,8 +6,11 @@ export const BOX_ROLES = ['box_owner', 'box_admin', 'coach', 'reception', 'membe
 export const ROLES = [...PLATFORM_ROLES, ...BOX_ROLES] as const;
 
 export const BOX_STATUSES = ['trial', 'active', 'suspended', 'cancelled'] as const;
-/** Kind of center; picks the sign-up template and, later, the modules it gets. */
-export const BUSINESS_TYPES = ['functional_box', 'pilates_studio', 'combat_gym'] as const;
+/**
+ * Kind of center; picks the sign-up template, whether WOD and marks start on, and
+ * whether screens say "box" or "gimnasio" (see `vocabularyFor`).
+ */
+export const BUSINESS_TYPES = ['functional_box', 'gym', 'pilates_studio', 'combat_gym'] as const;
 /** Where imported data came from. CrossHero exports are mapped with their own column names. */
 export const IMPORT_SOURCES = ['spreadsheet', 'crosshero', 'ai'] as const;
 

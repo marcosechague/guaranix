@@ -19,6 +19,7 @@ export const queryKeys = {
   debtors: ['debtors'] as const,
   bookingPolicy: ['settings', 'booking'] as const,
   checkInPolicy: ['settings', 'check-in'] as const,
+  boxFeatures: ['settings', 'features'] as const,
   staffPass: ['staff-pass'] as const,
   staffArrivals: ['staff-arrivals'] as const,
   schedules: ['schedules'] as const,

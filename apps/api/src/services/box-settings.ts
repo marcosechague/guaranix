@@ -1,5 +1,10 @@
 import { boxes } from '@guaranix/db/schema';
-import type { BookingPolicy, CheckInModes, CheckInPolicy } from '@guaranix/shared/schemas';
+import type {
+  BookingPolicy,
+  BoxFeatures,
+  CheckInModes,
+  CheckInPolicy,
+} from '@guaranix/shared/schemas';
 import { eq } from 'drizzle-orm';
 import { diff, recordAudit } from './audit';
 import { currentBox } from './box-calendar';
@@ -33,8 +38,11 @@ function pick<Fields extends readonly string[], Row extends Record<Fields[number
   >;
 }
 
+const FEATURE_FIELDS = ['workoutsEnabled'] as const satisfies readonly (keyof BoxFeatures)[];
+
 const pickPolicy = (row: BookingPolicy): BookingPolicy => pick(row, POLICY_FIELDS);
 const pickCheckIn = (row: CheckInPolicy): CheckInPolicy => pick(row, CHECK_IN_FIELDS);
+const pickFeatures = (row: BoxFeatures): BoxFeatures => pick(row, FEATURE_FIELDS);
 
 async function saveBoxSettings<Settings extends Record<string, unknown>>(
   context: ServiceContext,
@@ -84,6 +92,19 @@ export function updateCheckInPolicy(
   input: CheckInPolicy,
 ): Promise<CheckInPolicy> {
   return saveBoxSettings(context, input, pickCheckIn, 'box.check_in_policy_updated');
+}
+
+export async function getBoxFeatures(context: ServiceContext): Promise<BoxFeatures> {
+  assertRole(context.auth.role, STAFF_ROLES);
+  return pickFeatures(await currentBox(context));
+}
+
+/** Turns WOD and marks on or off; the data stays, so turning it back on loses nothing. */
+export function updateBoxFeatures(
+  context: ServiceContext,
+  input: BoxFeatures,
+): Promise<BoxFeatures> {
+  return saveBoxSettings(context, input, pickFeatures, 'box.features_updated');
 }
 
 export type CheckInMode = keyof CheckInModes;

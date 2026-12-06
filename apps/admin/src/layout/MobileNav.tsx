@@ -99,7 +99,8 @@ function MoreSheet({
  * bar stays on one row however many sections the panel grows.
  */
 export function MobileTabBar() {
-  const { tabs, more } = splitForPhone(navItemsFor(useBoxClock().checkInModes));
+  const { checkInModes, workoutsEnabled } = useBoxClock();
+  const { tabs, more } = splitForPhone(navItemsFor(checkInModes, workoutsEnabled));
   const { pathname } = useLocation();
   const [moreOpen, setMoreOpen] = useState(false);
   const inMore = more.some((item) => pathname === item.to || pathname.startsWith(`${item.to}/`));

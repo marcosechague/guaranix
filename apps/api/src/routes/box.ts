@@ -14,6 +14,8 @@ box.get('/current', BOX_ROLES, async (context) => {
       slug: boxes.slug,
       city: boxes.city,
       timezone: boxes.timezone,
+      businessType: boxes.businessType,
+      workoutsEnabled: boxes.workoutsEnabled,
       checkInDeskEnabled: boxes.checkInDeskEnabled,
       checkInCoachEnabled: boxes.checkInCoachEnabled,
       checkInWallQrEnabled: boxes.checkInWallQrEnabled,

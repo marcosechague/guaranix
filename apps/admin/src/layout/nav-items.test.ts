@@ -39,4 +39,11 @@ describe('navItemsFor', () => {
     expect(paths(navItemsFor(on))).toContain('/mi-qr');
     expect(paths(navItemsFor({ ...on, staff: false }))).not.toContain('/mi-qr');
   });
+
+  it('hides the WOD for boxes that turned it off', () => {
+    const on = { desk: true, coach: true, wallQr: false, staff: true };
+    expect(paths(navItemsFor(on, true))).toContain('/wod');
+    expect(paths(navItemsFor(on, undefined))).toContain('/wod');
+    expect(paths(navItemsFor(on, false))).not.toContain('/wod');
+  });
 });

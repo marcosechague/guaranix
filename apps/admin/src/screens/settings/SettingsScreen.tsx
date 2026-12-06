@@ -1,10 +1,12 @@
 import { t } from '@guaranix/shared';
 import { Page, PageHeader, Skeleton } from '@guaranix/ui';
 import { LoadError, useBoxClock, usePaymentDetails } from '@guaranix/ui/data';
+import { useBoxFeatures } from '../../api/box-features';
 import { useCheckInPolicy } from '../../api/check-in-settings';
 import { useBookingPolicy } from '../../api/queries';
 import { canManage } from '../../lib/roles';
 import { BookingPolicyCard } from './BookingPolicyCard';
+import { BoxFeaturesCard } from './BoxFeaturesCard';
 import { CardPaymentsCard } from './CardPaymentsCard';
 import { CheckInModesCard } from './CheckInModesCard';
 import { LocationsCard } from './LocationsCard';
@@ -15,6 +17,7 @@ export function SettingsScreen() {
   const { role } = useBoxClock();
   const policy = useBookingPolicy();
   const checkIn = useCheckInPolicy();
+  const features = useBoxFeatures();
   const paymentDetails = usePaymentDetails();
   const editable = canManage(role);
   return (
@@ -37,6 +40,13 @@ export function SettingsScreen() {
         <LoadError error={checkIn.error} onRetry={() => void checkIn.refetch()} />
       ) : (
         <CheckInModesCard policy={checkIn.data} editable={editable} />
+      )}
+      {features.isPending ? (
+        <Skeleton className="h-40 rounded-xl" />
+      ) : features.isError ? (
+        <LoadError error={features.error} onRetry={() => void features.refetch()} />
+      ) : (
+        <BoxFeaturesCard features={features.data} editable={editable} />
       )}
       <LocationsCard editable={editable} />
       <SchedulesCard editable={editable} />

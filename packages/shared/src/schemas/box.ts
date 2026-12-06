@@ -47,6 +47,11 @@ export const checkInPolicySchema = z.object({
     .max(CHECK_IN_RADIUS_METERS.max),
 });
 
+/** Optional modules a box turns on or off in Ajustes. */
+export const boxFeaturesSchema = z.object({
+  workoutsEnabled: z.boolean(),
+});
+
 export const boxSchema = z.object({
   id: idSchema,
   name: nameSchema,
@@ -94,6 +99,7 @@ export function slugFromName(name: string): string {
 /** Staff send the whole policy, so the form and the stored rules never drift apart. */
 export type BookingPolicy = z.infer<typeof bookingPolicySchema>;
 export type CheckInPolicy = z.infer<typeof checkInPolicySchema>;
+export type BoxFeatures = z.infer<typeof boxFeaturesSchema>;
 
 /** Which ways of marking attendance the box turned on in Ajustes. */
 export interface CheckInModes {
