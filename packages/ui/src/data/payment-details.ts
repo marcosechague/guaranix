@@ -1,7 +1,7 @@
 import type { BoxPaymentDetails, BoxPaymentDetailsInput } from '@guaranix/shared/schemas';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
 import { useApi } from './ApiProvider';
+import { useObjectUrl } from './use-object-url';
 
 export const paymentDetailsKeys = {
   details: ['box', 'payment-details'] as const,
@@ -28,15 +28,7 @@ export function usePaymentQrUrl(hasQr: boolean): string | null {
     staleTime: 10 * 60_000,
     queryFn: () => api.blob('/box/payment-details/qr'),
   });
-  const [url, setUrl] = useState<string | null>(null);
-  const blob = hasQr ? image.data : undefined;
-  useEffect(() => {
-    if (!blob) return setUrl(null);
-    const objectUrl = URL.createObjectURL(blob);
-    setUrl(objectUrl);
-    return () => URL.revokeObjectURL(objectUrl);
-  }, [blob]);
-  return url;
+  return useObjectUrl(hasQr ? image.data : undefined);
 }
 
 function useDetailsMutation<Input>(

@@ -12,7 +12,7 @@ import {
   type FeatureSetting,
   zonedInstant,
 } from '@guaranix/shared';
-import type { FeatureFlag } from '@guaranix/shared/domain';
+import { type FeatureFlag, isMeteredFeature } from '@guaranix/shared/domain';
 import { and, count, eq, gte, inArray } from 'drizzle-orm';
 import type { ServiceContext } from './context';
 import { notFound, unprocessable } from './errors';
@@ -28,13 +28,14 @@ export function monthStart(timeZone: string, now: Date): Date {
 /** WhatsApp messages queued, in flight or sent; failed and skipped ones cost nothing. */
 const BILLABLE_DELIVERY_STATUSES = ['queued', 'sending', 'sent'] as const;
 
-/** What one "use" is: an AI request, or a WhatsApp message. */
+/** What one "use" is: an AI request, or a WhatsApp message. On/off features count nothing. */
 async function usesSince(
   transaction: ScopedTransaction,
   boxId: string,
   feature: FeatureFlag,
   since: Date,
 ): Promise<number> {
+  if (!isMeteredFeature(feature)) return 0;
   const [used] =
     feature === 'whatsapp'
       ? await transaction
@@ -106,7 +107,10 @@ export async function boxFeatureState(
     override: override ?? null,
     effective: {
       enabled: override?.enabled ?? plan.enabled,
-      monthlyLimit: override?.monthlyLimit ?? plan.monthlyLimit,
+      // A limit typed for an on/off feature would block it for no reason.
+      monthlyLimit: isMeteredFeature(feature)
+        ? (override?.monthlyLimit ?? plan.monthlyLimit)
+        : null,
     },
     usedThisMonth,
   };

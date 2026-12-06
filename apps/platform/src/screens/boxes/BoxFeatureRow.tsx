@@ -3,6 +3,7 @@ import {
   type BoxFeatureState,
   draftEnabled,
   type FeatureOverrideMode,
+  isMeteredFeature,
   t,
 } from '@guaranix/shared';
 import { Badge, SelectField, TextField } from '@guaranix/ui';
@@ -26,6 +27,8 @@ export function BoxFeatureRow({ state, draft, invalid, onChange }: BoxFeatureRow
   const name = t(`platform.features.names.${state.feature}`);
   const enabled = draftEnabled(draft, state.plan);
   const { effective, usedThisMonth } = state;
+  // On/off features (the store) count nothing, so they have no limit or usage to show.
+  const metered = isMeteredFeature(state.feature);
 
   return (
     <li className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 md:flex-row md:items-start md:justify-between md:gap-6">
@@ -37,11 +40,13 @@ export function BoxFeatureRow({ state, draft, invalid, onChange }: BoxFeatureRow
           </Badge>
         </span>
         <span className="text-sm text-text-secondary">
-          {state.plan.enabled
-            ? t('platform.features.included', { limit: limitLabel(state.plan.monthlyLimit) })
-            : t('platform.features.notIncluded')}
+          {!state.plan.enabled
+            ? t('platform.features.notIncluded')
+            : metered
+              ? t('platform.features.included', { limit: limitLabel(state.plan.monthlyLimit) })
+              : t('platform.features.includedPlain')}
         </span>
-        {effective.enabled ? (
+        {effective.enabled && metered ? (
           <span className="text-sm text-text-secondary tabular-nums">
             {effective.monthlyLimit === null
               ? t('platform.features.usedUnlimited', { used: usedThisMonth })
@@ -64,7 +69,7 @@ export function BoxFeatureRow({ state, draft, invalid, onChange }: BoxFeatureRow
             </option>
           ))}
         </SelectField>
-        {enabled ? (
+        {enabled && metered ? (
           <TextField
             label={t('platform.features.ownLimitShort')}
             aria-label={`${name}: ${t('platform.features.ownLimitShort')}`}

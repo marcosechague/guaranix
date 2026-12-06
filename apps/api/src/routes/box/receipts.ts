@@ -1,7 +1,6 @@
 import { fileKeySchema, RECEIPT_MAX_BYTES } from '@guaranix/shared';
 import { createBoxRouter } from '../../middleware/box-scope';
-import { parseParam, readUpload, respond, serviceContext } from '../../lib/service-route';
-import { ServiceError } from '../../services/errors';
+import { parseParam, readUpload, respond, respondWithFile } from '../../lib/service-route';
 import { readReceipt, storeReceipt } from '../../services/receipts';
 import { ANY_ROLE } from './roles';
 
@@ -21,22 +20,14 @@ receipts.post('/', ANY_ROLE, (context) =>
   ),
 );
 
-receipts.get('/:key{.+}', ANY_ROLE, async (context) => {
-  try {
-    const key = parseParam(context, 'key', fileKeySchema, 'receipt');
-    const file = await readReceipt(serviceContext(context), context.var.services.files, key);
-    return context.body(file.body, 200, {
-      'content-type': file.contentType,
-      'content-disposition': 'inline',
-      'cache-control': 'private, max-age=300',
-      // Receipts are user files: never let the browser run them as a page.
-      'content-security-policy': "default-src 'none'; sandbox",
-      'x-content-type-options': 'nosniff',
-    });
-  } catch (error) {
-    if (error instanceof ServiceError) return context.json({ error: error.code }, error.status);
-    throw error;
-  }
-});
+receipts.get('/:key{.+}', ANY_ROLE, (context) =>
+  respondWithFile(context, (service) =>
+    readReceipt(
+      service,
+      context.var.services.files,
+      parseParam(context, 'key', fileKeySchema, 'receipt'),
+    ),
+  ),
+);
 
 export const receiptRoutes = receipts.router;

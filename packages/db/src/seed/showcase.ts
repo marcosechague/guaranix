@@ -25,6 +25,7 @@ import {
 } from '../scope';
 import { localDate } from './calendar';
 import { seedShowcaseBilling } from './showcase-billing';
+import { seedShowcaseStore } from './showcase-store';
 
 /**
  * Extra demo data so every screen looks like a real box: two dozen members on
@@ -183,6 +184,7 @@ export async function seedShowcase(
       demoMemberId: daniel.id,
       sold,
     });
+    await seedShowcaseStore(transaction, { boxId, staffUserId: ownerId, soldAt: new Date() });
   });
 }
 

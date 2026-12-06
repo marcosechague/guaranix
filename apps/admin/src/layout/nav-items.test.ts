@@ -29,8 +29,8 @@ describe('navItemsFor', () => {
 
   it('hides the entrance when the box turned it off, and only then', () => {
     const on = { desk: true, coach: true, wallQr: false, staff: true };
-    expect(paths(navItemsFor(on))).toEqual(paths(NAV_ITEMS));
-    expect(paths(navItemsFor(undefined))).toEqual(paths(NAV_ITEMS));
+    expect(paths(navItemsFor(on, true, true))).toEqual(paths(NAV_ITEMS));
+    expect(paths(navItemsFor(undefined, true, true))).toEqual(paths(NAV_ITEMS));
     expect(paths(navItemsFor({ ...on, desk: false }))).not.toContain('/entrada');
   });
 
@@ -45,5 +45,12 @@ describe('navItemsFor', () => {
     expect(paths(navItemsFor(on, true))).toContain('/wod');
     expect(paths(navItemsFor(on, undefined))).toContain('/wod');
     expect(paths(navItemsFor(on, false))).not.toContain('/wod');
+  });
+
+  it('shows the store only once the box confirms its plan includes it', () => {
+    const on = { desk: true, coach: true, wallQr: false, staff: true };
+    expect(paths(navItemsFor(on, true, true))).toContain('/tienda');
+    expect(paths(navItemsFor(on, true, undefined))).not.toContain('/tienda');
+    expect(paths(navItemsFor(on, true, false))).not.toContain('/tienda');
   });
 });

@@ -3,6 +3,7 @@ import {
   MAX_AI_IMPORT_FILE_BASE64,
   MAX_AI_IMPORT_SHEET_CHARS,
 } from '@guaranix/shared';
+import { shrinkImage } from '@guaranix/ui';
 import { readSpreadsheet, type SpreadsheetSheet, UnreadableFileError } from './read-spreadsheet';
 
 export const AI_FILE_ACCEPT =
@@ -10,7 +11,6 @@ export const AI_FILE_ACCEPT =
 
 // Enough to read handwriting; a full-size phone photo would be slow on 3G and costly to read.
 const MAX_IMAGE_SIDE = 2000;
-const JPEG_QUALITY = 0.85;
 
 export class AiFileTooLargeError extends Error {
   constructor() {
@@ -36,23 +36,6 @@ function base64Of(blob: Blob): Promise<string> {
   });
 }
 
-async function shrinkImage(file: File): Promise<Blob> {
-  const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, MAX_IMAGE_SIDE / Math.max(bitmap.width, bitmap.height));
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.round(bitmap.width * scale);
-  canvas.height = Math.round(bitmap.height * scale);
-  canvas.getContext('2d')?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  bitmap.close();
-  return new Promise((resolve, reject) =>
-    canvas.toBlob(
-      (blob) => (blob ? resolve(blob) : reject(new Error('Could not encode the image'))),
-      'image/jpeg',
-      JPEG_QUALITY,
-    ),
-  );
-}
-
 function checked<T extends { length: number }>(value: T, max: number): T {
   if (value.length > max) throw new AiFileTooLargeError();
   return value;
@@ -63,7 +46,7 @@ export async function prepareAiFile(file: File): Promise<AiImportRequest> {
   const name = file.name.toLowerCase();
   const fileName = file.name.slice(0, 200);
   if (file.type.startsWith('image/')) {
-    const data = await base64Of(await shrinkImage(file));
+    const data = await base64Of(await shrinkImage(file, MAX_IMAGE_SIDE));
     return {
       kind: 'image',
       fileName,

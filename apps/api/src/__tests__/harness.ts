@@ -67,8 +67,8 @@ function createFakeGoogle(): FakeGoogle {
 export async function createHarness() {
   const testDatabase = await createTestDatabase();
   const platform = await seedPlatform(testDatabase.database);
-  const boxA = await seedDemoBox(testDatabase.database, { slug: 'box-a', days: 1 });
-  const boxB = await seedDemoBox(testDatabase.database, { slug: 'box-b', days: 1 });
+  const boxA = await seedDemoBox(testDatabase.database, { slug: 'box-a', days: 2 });
+  const boxB = await seedDemoBox(testDatabase.database, { slug: 'box-b', days: 2 });
   const emails = createMemoryEmailSender();
   const google = createFakeGoogle();
   const captcha = { enabled: true, passes: true };

@@ -3,6 +3,7 @@ import type { Context } from 'hono';
 import type { ContentfulStatusCode } from 'hono/utils/http-status';
 import type { z } from 'zod';
 import type { BoxEnv } from '../middleware/box-scope';
+import type { StoredFile } from '../integrations/file-storage';
 import type { ServiceContext } from '../services/context';
 import { ServiceError } from '../services/errors';
 
@@ -41,6 +42,29 @@ export async function respondWith(
   try {
     const result = await work();
     return context.json(result as object, status);
+  } catch (error) {
+    if (error instanceof ServiceError) return context.json({ error: error.code }, error.status);
+    throw error;
+  }
+}
+
+/**
+ * Serves a file a user uploaded (receipt, QR, product photo), or `{ error }`
+ * when a rule fails. User files never run as a page, whatever they contain.
+ */
+export async function respondWithFile(
+  context: BoxContext,
+  work: (service: ServiceContext) => Promise<StoredFile>,
+) {
+  try {
+    const file = await work(serviceContext(context));
+    return context.body(file.body, 200, {
+      'content-type': file.contentType,
+      'content-disposition': 'inline',
+      'cache-control': 'private, max-age=300',
+      'content-security-policy': "default-src 'none'; sandbox",
+      'x-content-type-options': 'nosniff',
+    });
   } catch (error) {
     if (error instanceof ServiceError) return context.json({ error: error.code }, error.status);
     throw error;

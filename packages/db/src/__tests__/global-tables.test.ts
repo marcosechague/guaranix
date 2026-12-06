@@ -22,8 +22,8 @@ let boxB: Awaited<ReturnType<typeof seedDemoBox>>;
 beforeAll(async () => {
   testDatabase = await createTestDatabase();
   await seedPlatform(testDatabase.database);
-  boxA = await seedDemoBox(testDatabase.database, { slug: 'box-a', days: 1 });
-  boxB = await seedDemoBox(testDatabase.database, { slug: 'box-b', days: 1 });
+  boxA = await seedDemoBox(testDatabase.database, { slug: 'box-a', days: 2 });
+  boxB = await seedDemoBox(testDatabase.database, { slug: 'box-b', days: 2 });
 });
 
 afterAll(async () => {

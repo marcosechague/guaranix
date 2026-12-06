@@ -3,6 +3,7 @@ import { BOX_ROLES } from '@guaranix/shared';
 import { eq } from 'drizzle-orm';
 import { createBoxRouter } from '../middleware/box-scope';
 import { checkInModesOf } from '../services/box-settings';
+import { boxFeatureState } from '../services/feature-access';
 
 const box = createBoxRouter();
 
@@ -31,8 +32,10 @@ box.get('/current', BOX_ROLES, async (context) => {
     checkInStaffEnabled,
     ...rest
   } = profile;
+  const store = await boxFeatureState(context.var.transaction, profile.id, 'store', new Date());
   const box = {
     ...rest,
+    storeEnabled: store.effective.enabled,
     checkInModes: checkInModesOf({
       checkInDeskEnabled,
       checkInCoachEnabled,

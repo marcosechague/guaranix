@@ -10,7 +10,7 @@ import {
 import { useBoxClock } from '@guaranix/ui/data';
 import { type LucideIcon, Settings, UserRound } from 'lucide-react';
 import { NavLink } from 'react-router';
-import { canManage } from '../lib/roles';
+import { canFrontDesk, canManage } from '../lib/roles';
 import { BRODI_NAV_ITEM, navItemsFor } from './nav-items';
 
 const FOOTER_ITEMS: { to: string; label: string; icon: LucideIcon }[] = [
@@ -53,8 +53,8 @@ function SidebarLink({
 }
 
 export function Sidebar() {
-  const { boxName, role, checkInModes, workoutsEnabled } = useBoxClock();
-  const navItems = navItemsFor(checkInModes, workoutsEnabled);
+  const { boxName, role, checkInModes, workoutsEnabled, storeEnabled } = useBoxClock();
+  const navItems = navItemsFor(checkInModes, workoutsEnabled, storeEnabled && canFrontDesk(role));
   const items = canManage(role) ? [...navItems, BRODI_NAV_ITEM] : navItems;
   const [collapsed, setCollapsed] = useStoredFlag('gx-admin-nav-collapsed');
   return (

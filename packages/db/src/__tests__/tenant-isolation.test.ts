@@ -79,9 +79,41 @@ beforeAll(async () => {
         arrivedOn: '2026-11-28',
         arrivedAt: new Date('2026-11-28T10:00:00Z'),
       });
+      await seedStoreSale(transaction, box.boxId, box.ownerId);
     }
   });
 });
+
+/** A product and one cash sale of it, which the demo seed doesn't create. */
+async function seedStoreSale(
+  transaction: Parameters<Parameters<typeof withSystemScope>[1]>[0],
+  boxId: string,
+  sellerId: string,
+) {
+  const [product] = await transaction
+    .insert(schema.storeProducts)
+    .values({ boxId, name: 'Agua', priceGs: 7_000, stockQuantity: 10 })
+    .returning();
+  const [sale] = await transaction
+    .insert(schema.storeSales)
+    .values({
+      boxId,
+      paymentMethod: 'cash',
+      totalGs: 7_000,
+      soldAt: new Date('2026-11-28T10:00:00Z'),
+      soldByUserId: sellerId,
+    })
+    .returning();
+  if (!product || !sale) throw new Error('Store seed returned no rows');
+  await transaction.insert(schema.storeSaleItems).values({
+    boxId,
+    saleId: sale.id,
+    productId: product.id,
+    productName: product.name,
+    quantity: 1,
+    unitPriceGs: 7_000,
+  });
+}
 
 /** Restricts one plan to the box's default location, which the demo seed leaves open. */
 async function seedPlanLocation(
@@ -216,6 +248,9 @@ describe('tenant tables', () => {
         "result_fist_bumps",
         "saved_cards",
         "staff_arrivals",
+        "store_products",
+        "store_sale_items",
+        "store_sales",
         "workout_components",
         "workout_results",
         "workouts",

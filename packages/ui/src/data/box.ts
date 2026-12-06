@@ -34,5 +34,7 @@ export function useBoxClock() {
     checkInModes: data?.box?.checkInModes,
     /** WOD, timer and marks. Undefined until the box loads, so nothing flashes off and on. */
     workoutsEnabled: data?.box?.workoutsEnabled,
+    /** The store, when the box's GuaraniX plan includes it. Undefined until the box loads. */
+    storeEnabled: data?.box?.storeEnabled,
   };
 }

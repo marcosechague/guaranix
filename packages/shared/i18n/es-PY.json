@@ -455,7 +455,8 @@
       "checkIn": "Entrada",
       "myQr": "Mi QR de llegada",
       "brodi": "Brodi",
-      "more": "Más"
+      "more": "Más",
+      "store": "Tienda"
     },
     "members": {
       "title": "Alumnos",
@@ -1063,6 +1064,75 @@
       "step2": "Tocá el enlace y permití la ubicación cuando te la pida.",
       "step3": "Listo: quedás presente en tu clase.",
       "footer": "Funciona adentro del box y en horario de clase. Si no te deja, avisale al coach."
+    },
+    "store": {
+      "title": "Tienda",
+      "subtitle": "Lo que vendés en el mostrador: agua, suplementos, ropa",
+      "tabs": {
+        "sell": "Vender",
+        "products": "Productos"
+      },
+      "sellTitle": "Nueva venta",
+      "sellHint": "Tocá los productos para sumarlos al ticket.",
+      "add": "Sumar {name}",
+      "remove": "Sacar uno de {name}",
+      "quantity": "{count} en el ticket",
+      "stockLeft": "Quedan {count}",
+      "outOfStock": "Sin stock",
+      "ticketEmpty": "Todavía no sumaste productos.",
+      "total": "Total",
+      "member": "Alumno",
+      "memberOptional": "Alumno (opcional)",
+      "noMember": "Sin alumno",
+      "paymentMethod": "Cómo paga",
+      "methods": {
+        "cash": "Efectivo",
+        "bank_transfer": "Transferencia",
+        "member_charge": "A su cuota"
+      },
+      "memberChargeHint": "Se suma a lo que debe y vence junto con su próxima cuota.",
+      "memberChargeNeedsMember": "Elegí el alumno para cargarlo a su cuota.",
+      "reference": "N.º de operación (opcional)",
+      "confirm": "Registrar venta",
+      "clear": "Vaciar ticket",
+      "sold": "Venta registrada: {amount}.",
+      "todayTitle": "Ventas de hoy",
+      "todayEmpty": "Todavía no hubo ventas hoy.",
+      "walkIn": "Sin alumno",
+      "voided": "Anulada",
+      "void": "Anular",
+      "voidLabel": "Anular la venta de {amount}",
+      "voidDone": "Venta anulada. El stock volvió al estante.",
+      "totalsLabel": "Totales de hoy por medio de pago",
+      "newProduct": "Nuevo producto",
+      "editProduct": "Editar producto",
+      "editLabel": "Editar {name}",
+      "name": "Nombre",
+      "description": "Descripción (opcional)",
+      "price": "Precio",
+      "stock": "Stock",
+      "stockHint": "Unidades que tenés hoy. Cada venta descuenta sola.",
+      "isActive": "A la venta",
+      "active": "A la venta",
+      "inactive": "No se vende",
+      "productSaved": "Producto guardado.",
+      "productsEmptyTitle": "Todavía no hay productos",
+      "productsEmptyBody": "Cargá lo que vendés en el mostrador, con su precio y cuántos tenés.",
+      "productsEmptyStaff": "Pedile al dueño o a un administrador que cargue los productos.",
+      "noProductsToSell": "No hay productos a la venta. Cargalos en la pestaña Productos.",
+      "columns": {
+        "product": "Producto",
+        "price": "Precio",
+        "stock": "Stock",
+        "status": "Estado"
+      },
+      "photo": "Foto (opcional)",
+      "photoPrompt": "Elegí o sacá una foto",
+      "photoHint": "JPG, PNG o WebP. La achicamos antes de subirla.",
+      "photoAlt": "Foto de {name}",
+      "photoRemove": "Quitar la foto",
+      "photoWillRemove": "La foto se quita al guardar.",
+      "photoSaveFailed": "El producto se guardó, pero la foto no se pudo subir. Probá de nuevo."
     }
   },
   "platform": {
@@ -1324,20 +1394,28 @@
       "box_payment_qr_removed": "QR de cobro quitado",
       "box_booking_policy_updated": "Reglas de reserva",
       "box_check_in_policy_updated": "Reglas de asistencia",
-      "box_features_updated": "WOD y marcas"
+      "box_features_updated": "WOD y marcas",
+      "store_product_created": "Producto nuevo en la tienda",
+      "store_product_updated": "Producto de la tienda editado",
+      "store_sale_created": "Venta en la tienda",
+      "store_sale_voided": "Venta de la tienda anulada",
+      "store_product_photo_updated": "Foto de un producto de la tienda",
+      "store_product_photo_removed": "Foto de un producto de la tienda quitada"
     },
     "features": {
       "names": {
         "ai_import": "Importación con IA",
         "whatsapp": "WhatsApp",
         "card_payments": "Cobro con tarjeta",
-        "brodi": "Brodi"
+        "brodi": "Brodi",
+        "store": "Tienda"
       },
       "descriptions": {
         "ai_import": "Lee fotos, PDF y planillas desordenadas y propone alumnos, planes y saldos para revisar.",
         "whatsapp": "Recordatorios de cuota por WhatsApp a los alumnos. El límite es de mensajes por mes.",
         "card_payments": "Débito automático de cuotas con la cuenta del box en Bancard, reintentos y link de pago si falla.",
-        "brodi": "El asistente del panel: responde preguntas del dueño sobre cobros, alumnos y asistencia, y manda un resumen cada lunes. El límite es de preguntas por mes."
+        "brodi": "El asistente del panel: responde preguntas del dueño sobre cobros, alumnos y asistencia, y manda un resumen cada lunes. El límite es de preguntas por mes.",
+        "store": "Venta de productos en el mostrador con stock, cobro en efectivo, transferencia o a la cuota del alumno. Se prende o se apaga, sin límite por mes."
       },
       "title": "Funciones",
       "planHint": "Qué incluye este plan. Los boxes del plan lo ven desde el próximo pedido.",
@@ -1364,7 +1442,8 @@
       "off": "Apagada",
       "ownLimitPlaceholder": "Del plan: {limit}",
       "ownLimitShort": "Límite por mes",
-      "noLimit": "Sin límite"
+      "noLimit": "Sin límite",
+      "includedPlain": "Incluida en el plan"
     },
     "ai": {
       "title": "Inteligencia artificial",
@@ -1656,7 +1735,16 @@
     "wall_qr_invalid": "Ese QR no es de tu box. Escaneá el cartel de la pared de tu box.",
     "wall_qr_location_missing": "Esta sede todavía no tiene cargada su ubicación. Avisale al coach para que te marque.",
     "wall_qr_inaccurate": "Tu celular no sabe bien dónde estás. Probá de nuevo en unos segundos o avisale al coach.",
-    "wall_qr_too_far": "Parece que no estás en el box. El QR de la pared solo sirve adentro; si ya estás ahí, avisale al coach."
+    "wall_qr_too_far": "Parece que no estás en el box. El QR de la pared solo sirve adentro; si ya estás ahí, avisale al coach.",
+    "store_product_not_found": "No encontramos ese producto.",
+    "store_product_inactive": "Ese producto no está a la venta.",
+    "store_out_of_stock": "No alcanza el stock para esa venta. Revisá las cantidades.",
+    "store_sale_not_found": "No encontramos esa venta.",
+    "store_sale_not_completed": "Esa venta ya estaba anulada.",
+    "store_photo_empty": "La foto está vacía.",
+    "store_photo_too_large": "La foto es muy pesada. Probá con otra.",
+    "store_photo_type": "La foto tiene que ser JPG, PNG o WebP.",
+    "store_photo_not_found": "Este producto no tiene foto."
   },
   "workout": {
     "kinds": {
@@ -2005,5 +2093,8 @@
   },
   "cardPayments": {
     "whatsappMessage": "Hola {name}, no pudimos cobrar {description} ({amount}) con tu tarjeta. Podés pagar acá: {url}"
+  },
+  "store": {
+    "chargeDescription": "Tienda: {items}"
   }
 }

@@ -14,6 +14,7 @@ import { memberPlanRoutes, planRoutes } from './plans';
 import { paymentDetailsRoutes } from './payment-details';
 import { receiptRoutes } from './receipts';
 import { settingsRoutes } from './settings';
+import { storeRoutes } from './store';
 import { componentRoutes, movementRoutes, resultRoutes, workoutRoutes } from './workouts';
 
 /** Box data under `/box/...`; every router checks the session's box and role. */
@@ -44,4 +45,5 @@ export function mountBoxRoutes(app: Hono<AppEnv>) {
   app.route('/box/settings', settingsRoutes);
   app.route('/box/payment-details', paymentDetailsRoutes);
   app.route('/box/brodi', brodiRoutes);
+  app.route('/box/store', storeRoutes);
 }
