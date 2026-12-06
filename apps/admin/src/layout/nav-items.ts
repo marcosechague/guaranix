@@ -21,6 +21,8 @@ export interface NavItem {
   phoneTab?: true;
   /** Shown only while the box uses this way of checking in. */
   checkInMode?: keyof CheckInModes;
+  /** Shown only while the box uses WOD and marks. */
+  workouts?: true;
 }
 
 /** Tabs that fit in one row on a 360 px phone, next to "Más". */
@@ -31,7 +33,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { to: '/alumnos', label: t('admin.nav.members'), icon: Users, phoneTab: true },
   { to: '/clases', label: t('admin.nav.classes'), icon: CalendarDays, phoneTab: true },
   { to: '/entrada', label: t('admin.nav.checkIn'), icon: ScanLine, checkInMode: 'desk' },
-  { to: '/wod', label: t('admin.nav.wod'), icon: Dumbbell },
+  { to: '/wod', label: t('admin.nav.wod'), icon: Dumbbell, workouts: true },
   { to: '/cobros', label: t('admin.nav.payments'), icon: Wallet, phoneTab: true },
   { to: '/planes', label: t('admin.nav.plans'), icon: Ticket },
   { to: '/mi-qr', label: t('admin.nav.myQr'), icon: QrCode, checkInMode: 'staff' },
@@ -51,6 +53,13 @@ export function splitForPhone(items: readonly NavItem[]) {
 }
 
 /** Drops what the box turned off in Ajustes; until the box loads, everything shows. */
-export function navItemsFor(modes: CheckInModes | undefined): readonly NavItem[] {
-  return NAV_ITEMS.filter((item) => !item.checkInMode || !modes || modes[item.checkInMode]);
+export function navItemsFor(
+  modes: CheckInModes | undefined,
+  workoutsEnabled?: boolean,
+): readonly NavItem[] {
+  return NAV_ITEMS.filter(
+    (item) =>
+      (!item.checkInMode || !modes || modes[item.checkInMode]) &&
+      (!item.workouts || workoutsEnabled !== false),
+  );
 }

@@ -1,4 +1,4 @@
-import { BOX_TEMPLATES, boxSignupSchema } from '@guaranix/shared';
+import { BOX_TEMPLATES, BUSINESS_TYPES, boxSignupSchema } from '@guaranix/shared';
 import { describe, expect, it } from 'vitest';
 import {
   detailsProblems,
@@ -36,7 +36,7 @@ describe('signup draft', () => {
   });
 
   it('templates are valid as they come', () => {
-    for (const businessType of ['functional_box', 'pilates_studio', 'combat_gym'] as const) {
+    for (const businessType of BUSINESS_TYPES) {
       const draft = draftWithTemplate(EMPTY_DRAFT, businessType);
       expect(reviewDraft(draft).filter((issue) => issue.severity === 'error')).toEqual([]);
     }

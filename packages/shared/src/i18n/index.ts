@@ -1,12 +1,31 @@
 import esPY from '../../i18n/es-PY.json';
-import { createTranslator } from './translate';
+import esPYGym from '../../i18n/es-PY.gym.json';
+import type { Vocabulary } from '../domain/business-type';
+import { createTranslator, type Messages } from './translate';
 
 export { createTranslator } from './translate';
-export type { MessageKey, TranslationParams } from './translate';
+export type { MessageKey, Messages, TranslationParams } from './translate';
 
 export type TranslationKey = Parameters<typeof t>[0];
 
-export const t = createTranslator(esPY);
+/** Texts that change when the center is a gym and not a box; everything else is shared. */
+export const VOCABULARY_OVERRIDES: Record<Vocabulary, Messages | null> = {
+  box: null,
+  gym: esPYGym,
+};
+
+let activeVocabulary: Vocabulary = 'box';
+
+/** Set once the signed-in box loads; screens rendered after that use its words. */
+export function setVocabulary(vocabulary: Vocabulary) {
+  activeVocabulary = vocabulary;
+}
+
+export function currentVocabulary(): Vocabulary {
+  return activeVocabulary;
+}
+
+export const t = createTranslator(esPY, () => VOCABULARY_OVERRIDES[activeVocabulary]);
 
 type ApiErrorKey = keyof typeof esPY.errors;
 

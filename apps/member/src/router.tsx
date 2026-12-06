@@ -1,13 +1,9 @@
 import { createBrowserRouter } from 'react-router';
 import { AppShell } from './layout/AppShell';
+import { WorkoutsRoute } from './layout/WorkoutsRoute';
 
 // Each screen is its own chunk so the first load on 3G only brings the home.
 export const router = createBrowserRouter([
-  {
-    // Full screen, without tab bar or side menu: nothing to tap by mistake mid-workout.
-    path: '/wod/timer/:componentId',
-    lazy: async () => ({ Component: (await import('./screens/timer/TimerScreen')).TimerScreen }),
-  },
   {
     // Full screen too: the code is shown to the entrance scanner, nothing else on screen.
     path: '/entrar',
@@ -23,10 +19,22 @@ export const router = createBrowserRouter([
     }),
   },
   {
-    path: '/wod/guiado/:componentId',
-    lazy: async () => ({
-      Component: (await import('./screens/guided/GuidedScreen')).GuidedScreen,
-    }),
+    Component: WorkoutsRoute,
+    children: [
+      {
+        // Full screen, without tab bar or side menu: nothing to tap by mistake mid-workout.
+        path: '/wod/timer/:componentId',
+        lazy: async () => ({
+          Component: (await import('./screens/timer/TimerScreen')).TimerScreen,
+        }),
+      },
+      {
+        path: '/wod/guiado/:componentId',
+        lazy: async () => ({
+          Component: (await import('./screens/guided/GuidedScreen')).GuidedScreen,
+        }),
+      },
+    ],
   },
   {
     path: '/',
@@ -41,14 +49,21 @@ export const router = createBrowserRouter([
         lazy: async () => ({ Component: (await import('./screens/book/BookScreen')).BookScreen }),
       },
       {
-        path: 'wod',
-        lazy: async () => ({ Component: (await import('./screens/wod/WodScreen')).WodScreen }),
-      },
-      {
-        path: 'progreso',
-        lazy: async () => ({
-          Component: (await import('./screens/progress/ProgressScreen')).ProgressScreen,
-        }),
+        Component: WorkoutsRoute,
+        children: [
+          {
+            path: 'wod',
+            lazy: async () => ({
+              Component: (await import('./screens/wod/WodScreen')).WodScreen,
+            }),
+          },
+          {
+            path: 'progreso',
+            lazy: async () => ({
+              Component: (await import('./screens/progress/ProgressScreen')).ProgressScreen,
+            }),
+          },
+        ],
       },
       {
         path: 'cuota',

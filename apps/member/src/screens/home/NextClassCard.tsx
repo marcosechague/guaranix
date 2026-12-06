@@ -8,7 +8,7 @@ import { LoadError, useBoxClock } from '@guaranix/ui/data';
 import { CancelBookingSheet } from '../book/CancelBookingSheet';
 
 export function NextClassCard() {
-  const { timeZone, today, checkInModes } = useBoxClock();
+  const { timeZone, today, checkInModes, workoutsEnabled } = useBoxClock();
   const bookings = useMyBookings();
   const next = bookings.data?.[0];
   const classDate = next ? dateOfInstant(timeZone, next.class.startsAt) : today;
@@ -98,9 +98,11 @@ export function NextClassCard() {
         </Button>
       ) : null}
       <div className="flex gap-3">
-        <Button asChild variant="inverse" className="flex-1">
-          <Link to="/wod">{t('member.home.seeWod')}</Link>
-        </Button>
+        {workoutsEnabled === false ? null : (
+          <Button asChild variant="inverse" className="flex-1">
+            <Link to="/wod">{t('member.home.seeWod')}</Link>
+          </Button>
+        )}
         <Button variant="secondary" onClick={() => setCancelOpen(true)}>
           {t('common.cancel')}
         </Button>

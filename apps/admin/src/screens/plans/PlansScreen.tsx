@@ -10,7 +10,7 @@ import {
   PageHeader,
   Skeleton,
 } from '@guaranix/ui';
-import { LoadError, useBoxClock } from '@guaranix/ui/data';
+import { LoadError, useBoxClock, usePrograms } from '@guaranix/ui/data';
 import { Pencil, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { usePlans } from '../../api/queries';
@@ -23,6 +23,12 @@ type Editing = { plan: Plan | null } | null;
 export function PlansScreen() {
   const { role } = useBoxClock();
   const plans = usePlans();
+  const programs = usePrograms();
+  const programNames = (plan: Plan) =>
+    (programs.data ?? [])
+      .filter((program) => plan.programIds.includes(program.id))
+      .map((program) => program.name)
+      .join(', ');
   const [editing, setEditing] = useState<Editing>(null);
   const manager = canManage(role);
 
@@ -73,6 +79,11 @@ export function PlansScreen() {
               <div className="flex flex-col gap-1">
                 <h2 className="font-display text-xl font-bold">{plan.name}</h2>
                 <p className="text-sm text-text-secondary">{planRule(plan)}</p>
+                {plan.programIds.length > 0 && programNames(plan) ? (
+                  <p className="text-sm font-medium text-text-soft">
+                    {t('admin.plans.onlyPrograms', { programs: programNames(plan) })}
+                  </p>
+                ) : null}
               </div>
               <div className="flex items-end justify-between gap-3">
                 <div className="flex flex-col">

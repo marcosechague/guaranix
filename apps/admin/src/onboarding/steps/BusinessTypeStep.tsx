@@ -1,10 +1,11 @@
 import { BOX_TEMPLATES, BUSINESS_TYPES, type BusinessType, t } from '@guaranix/shared';
 import { TileButton } from '@guaranix/ui';
-import { Dumbbell, type LucideIcon, Sparkles, Swords } from 'lucide-react';
+import { Dumbbell, type LucideIcon, Sparkles, Swords, Users } from 'lucide-react';
 import { weeklyClassCount } from '../signup-draft';
 
 const ICONS: Record<BusinessType, LucideIcon> = {
   functional_box: Dumbbell,
+  gym: Users,
   pilates_studio: Sparkles,
   combat_gym: Swords,
 };

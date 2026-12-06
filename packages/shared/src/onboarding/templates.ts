@@ -86,6 +86,63 @@ export const BOX_TEMPLATES: Record<BusinessType, BoxSetup> = {
     ],
     movements: FUNCTIONAL_MOVEMENTS,
   },
+  gym: {
+    programs: [
+      { key: 'functional', name: 'Funcional', color: '#D9F24A' },
+      { key: 'calisthenics', name: 'Calistenia', color: '#6EE7A0' },
+      { key: 'boxing', name: 'Boxeo', color: '#FF8A5B' },
+    ],
+    slots: [
+      ...['07:00', '18:00', '19:00'].map((startTime) => ({
+        programKey: 'functional',
+        startTime,
+        weekdays: WEEKDAYS,
+        durationMinutes: 60,
+        capacity: 20,
+      })),
+      ...['08:00', '20:00'].map((startTime) => ({
+        programKey: 'calisthenics',
+        startTime,
+        weekdays: [1, 3, 5],
+        durationMinutes: 60,
+        capacity: 15,
+      })),
+      ...['08:00', '20:00'].map((startTime) => ({
+        programKey: 'boxing',
+        startTime,
+        weekdays: [2, 4],
+        durationMinutes: 60,
+        capacity: 20,
+      })),
+    ],
+    plans: [
+      { name: 'Libre', kind: 'unlimited', priceGs: 250_000, durationDays: 30 },
+      {
+        name: '3 veces por semana',
+        kind: 'weekly_limit',
+        classesPerWeek: 3,
+        priceGs: 200_000,
+        durationDays: 30,
+      },
+      {
+        name: 'Solo boxeo, 2 veces por semana',
+        kind: 'weekly_limit',
+        classesPerWeek: 2,
+        priceGs: 170_000,
+        durationDays: 30,
+        programKeys: ['boxing'],
+      },
+      {
+        name: 'Solo calistenia, 3 veces por semana',
+        kind: 'weekly_limit',
+        classesPerWeek: 3,
+        priceGs: 180_000,
+        durationDays: 30,
+        programKeys: ['calisthenics'],
+      },
+      { name: 'Clase suelta', kind: 'drop_in', classCount: 1, priceGs: 30_000, durationDays: 7 },
+    ],
+  },
   pilates_studio: {
     programs: [
       { key: 'reformer', name: 'Pilates Reformer', color: '#D9F24A' },

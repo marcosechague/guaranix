@@ -527,8 +527,10 @@
       "classCount": "Cantidad de clases",
       "description": "Descripción (opcional)",
       "isActive": "A la venta",
-      "allPrograms": "Todos los programas",
-      "programs": "Programas incluidos",
+      "allPrograms": "Todas las clases",
+      "programs": "Clases que incluye",
+      "programsHint": "Para planes de una sola disciplina, por ejemplo solo boxeo 3 veces por semana.",
+      "onlyPrograms": "Solo {programs}",
       "saved": "Plan guardado.",
       "emptyTitle": "Todavía no hay planes",
       "emptyBody": "Creá tu primer plan para empezar a vender."
@@ -730,6 +732,12 @@
         "radius": "Distancia máxima a la sede (metros)",
         "radiusHint": "Cargá la ubicación de cada sede en Sedes. 150 m alcanza para la mayoría de los boxes.",
         "radiusInvalid": "Poné un número entre 30 y 1000."
+      },
+      "workouts": {
+        "title": "WOD y marcas",
+        "hint": "Para boxes de CrossFit. Si tu centro da clases como calistenia o boxeo, apagalo y la app queda solo con clases, reservas, cuotas y asistencia.",
+        "enabled": "Usar WOD, timer y marcas",
+        "enabledHint": "Muestra el WOD del día, el timer, los resultados, la pizarra y los PRs en el panel y en la app del alumno."
       }
     },
     "payments": {
@@ -1137,6 +1145,7 @@
     },
     "businessTypes": {
       "functional_box": "Box funcional",
+      "gym": "Gimnasio",
       "pilates_studio": "Estudio de pilates",
       "combat_gym": "Boxeo y artes marciales"
     },
@@ -1314,7 +1323,8 @@
       "box_payment_qr_updated": "QR de cobro cargado",
       "box_payment_qr_removed": "QR de cobro quitado",
       "box_booking_policy_updated": "Reglas de reserva",
-      "box_check_in_policy_updated": "Reglas de asistencia"
+      "box_check_in_policy_updated": "Reglas de asistencia",
+      "box_features_updated": "WOD y marcas"
     },
     "features": {
       "names": {
@@ -1812,6 +1822,10 @@
         "functional_box": {
           "title": "Box de CrossFit o funcional",
           "description": "CrossFit y Open Box, de lunes a sábado."
+        },
+        "gym": {
+          "title": "Gimnasio",
+          "description": "Funcional, calistenia y boxeo, sin WOD de CrossFit."
         },
         "pilates_studio": {
           "title": "Estudio de pilates",

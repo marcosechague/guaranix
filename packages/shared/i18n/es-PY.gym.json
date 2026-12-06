@@ -1,0 +1,109 @@
+{
+  "member": {
+    "home": { "planMissingMeta": "Pasá por recepción o hablá con el gimnasio." },
+    "cards": {
+      "unavailableTitle": "Tu gimnasio todavía no cobra con tarjeta",
+      "consent": "Autorizo a mi gimnasio a cobrar mis cuotas de esta tarjeta cada vez que vencen. Puedo quitarla cuando quiera.",
+      "safety": "Los datos de la tarjeta se cargan en el formulario seguro de Bancard. GuaraniX y tu gimnasio nunca los ven.",
+      "autopayOffHint": "Tu gimnasio todavía no activó el débito automático. Cuando lo active, tu cuota se va a cobrar de esta tarjeta."
+    },
+    "checkIn": { "qrLabel": "Código QR para entrar al gimnasio" },
+    "wallCheckIn": {
+      "locatingHint": "Usamos tu ubicación una sola vez para confirmar que estás en el gimnasio. No la guardamos.",
+      "position": {
+        "denied": {
+          "detail": "Permití la ubicación para GuaraniX en tu navegador y probá de nuevo. Solo la usamos para confirmar que estás en el gimnasio."
+        }
+      }
+    }
+  },
+  "admin": {
+    "home": { "title": "Panel del gimnasio" },
+    "members": { "subtitle": "{count} alumnos en el gimnasio" },
+    "plans": { "subtitle": "Lo que vendés en el gimnasio" },
+    "classes": {
+      "attendanceOff": "Este gimnasio no usa la lista del coach. La asistencia se marca en la entrada o con el QR de la pared."
+    },
+    "settings": {
+      "title": "Ajustes del gimnasio",
+      "bookingHint": "Estas reglas valen para todos los alumnos del gimnasio.",
+      "cards": { "ownerConnects": "Solo el dueño del gimnasio puede conectar la cuenta de cobro." },
+      "checkIn": {
+        "wallQrHint": "El alumno escanea el cartel con su celular. Solo cuenta si está en el gimnasio y en horario de clase.",
+        "radiusHint": "Cargá la ubicación de cada sede en Sedes. 150 m alcanza para la mayoría de los gimnasios."
+      }
+    },
+    "imports": {
+      "issues": {
+        "member_exists": "Ya está en el gimnasio: no cambiamos su ficha.",
+        "plan_not_found": "Ese plan no existe en el gimnasio ni en la hoja de planes.",
+        "plan_exists": "Ya existe un plan con ese nombre: usamos el del gimnasio."
+      },
+      "mapping": {
+        "plansHint": "Hoja \"{sheet}\". Los planes que ya existen en el gimnasio no se cambian."
+      },
+      "preview": {
+        "existingMembers": "Ya estaban en el gimnasio",
+        "missingHint": "Estos planes aparecen en el archivo pero no existen en el gimnasio. Crealos y volvemos a revisar.",
+        "nothingNew": "No hay nada nuevo para importar: todos estos alumnos, planes y saldos ya están en el gimnasio."
+      },
+      "done": { "title": "Listo, ya están en el gimnasio" },
+      "ai": {
+        "privacy": "Solo enviamos el archivo al proveedor de IA, sin otros datos del gimnasio. Nada se guarda hasta que confirmes."
+      }
+    },
+    "checkIn": { "reasons": { "member_inactive": "Tu cuenta en el gimnasio está dada de baja." } },
+    "brodi": {
+      "subtitle": "Preguntale lo que quieras saber de tu gimnasio: cobros, alumnos, asistencia.",
+      "readOnly": "Brodi solo mira los datos de tu gimnasio, no cambia nada.",
+      "emptyBody": "Conozco los números de tu gimnasio. Preguntame en tus palabras o tocá una de estas.",
+      "managersOnlyBody": "Muestra plata y datos de todos los alumnos. Pedile acceso al dueño del gimnasio.",
+      "notIncludedBody": "Escribinos y lo activamos para tu gimnasio."
+    },
+    "staffPass": {
+      "qrLabel": "Código QR para registrar tu llegada al gimnasio",
+      "hint": "Mostralo en la tablet de la Entrada cuando llegues al gimnasio."
+    },
+    "wallPoster": {
+      "footer": "Funciona adentro del gimnasio y en horario de clase. Si no te deja, avisale al coach."
+    }
+  },
+  "auth": {
+    "noStaffAccess": {
+      "subtitle": "El panel es para dueños, administradores, coaches y recepción. Si trabajás en el gimnasio, pedile al dueño que te dé un rol."
+    },
+    "errors": {
+      "not_a_member": "No pertenecés a ese gimnasio.",
+      "box_suspended": "Tu gimnasio está suspendido. Escribile al dueño para reactivarlo.",
+      "box_cancelled": "Este gimnasio ya no usa GuaraniX.",
+      "impersonation_read_only": "Como soporte solo podés mirar: no se pueden guardar cambios dentro de un gimnasio."
+    }
+  },
+  "errors": {
+    "impersonation_read_only": "Como soporte solo podés mirar: no se pueden guardar cambios dentro de un gimnasio.",
+    "box_not_found": "No encontramos el gimnasio.",
+    "coach_not_found": "Ese coach no es parte del staff del gimnasio.",
+    "payment_qr_not_found": "Este gimnasio todavía no subió su QR.",
+    "feature_not_included": "Esta función no está incluida en el plan de tu gimnasio. Escribinos para sumarla.",
+    "payment_link_not_found": "Este link de pago no existe. Pedile uno nuevo a tu gimnasio.",
+    "payment_link_void": "Esta cuota fue anulada por el gimnasio, no tenés que pagarla.",
+    "payment_link_expired": "Este link de pago venció. Pedile uno nuevo a tu gimnasio.",
+    "card_payments_unavailable": "Tu gimnasio todavía no cobra con tarjeta.",
+    "check_in_pass_invalid": "Ese QR no es de GuaraniX o no es de este gimnasio.",
+    "check_in_mode_disabled": "El gimnasio no usa esta forma de marcar asistencia. Se activa en Ajustes.",
+    "staff_inactive": "Ese QR es de alguien que ya no trabaja en el gimnasio.",
+    "wall_qr_invalid": "Ese QR no es de tu gimnasio. Escaneá el cartel de la pared de tu gimnasio.",
+    "wall_qr_too_far": "Parece que no estás en el gimnasio. El QR de la pared solo sirve adentro; si ya estás ahí, avisale al coach."
+  },
+  "locations": {
+    "single": "Tu gimnasio tiene una sola sede. Si abrís otra, escribinos para sumarla a tu plan.",
+    "coordinatesHint": "La usa el QR de la pared para saber si el alumno está en el gimnasio. Lo más fácil: tocá el botón parado dentro de la sede."
+  },
+  "payments": {
+    "details": {
+      "qrAlt": "Código QR para pagar al gimnasio",
+      "noTransfer": "El gimnasio todavía no cargó su cuenta. Consultá en recepción.",
+      "noQr": "El gimnasio todavía no subió su QR. Consultá en recepción o pagá por transferencia."
+    }
+  }
+}

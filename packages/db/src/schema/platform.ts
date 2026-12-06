@@ -58,6 +58,8 @@ export const boxes = pgTable(
     accentColor: text(),
     logoFileKey: text(),
     businessType: businessTypeEnum().notNull().default('functional_box'),
+    /** WOD, timer, guided workout, results and marks. Gyms without CrossFit turn them off. */
+    workoutsEnabled: boolean().notNull().default(true),
     status: boxStatusEnum().notNull().default('trial'),
     /** Why the platform suspended or removed the box, shown to its staff. */
     statusReason: text(),

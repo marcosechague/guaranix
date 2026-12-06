@@ -1,5 +1,6 @@
 import { createBrowserRouter } from 'react-router';
 import { AppShell } from './layout/AppShell';
+import { WorkoutsRoute } from './layout/WorkoutsRoute';
 
 const home = async () => ({ Component: (await import('./screens/home/HomeScreen')).HomeScreen });
 const members = async () => ({
@@ -44,8 +45,15 @@ export const router = createBrowserRouter(
           }),
         },
         {
-          path: 'wod',
-          lazy: async () => ({ Component: (await import('./screens/wod/WodScreen')).WodScreen }),
+          Component: WorkoutsRoute,
+          children: [
+            {
+              path: 'wod',
+              lazy: async () => ({
+                Component: (await import('./screens/wod/WodScreen')).WodScreen,
+              }),
+            },
+          ],
         },
         {
           path: 'cobros',

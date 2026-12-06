@@ -1,4 +1,4 @@
-type Messages = { readonly [key: string]: string | Messages };
+export type Messages = { readonly [key: string]: string | Messages };
 
 /** Dot-separated paths to every string leaf of a messages object, e.g. `member.home.greeting`. */
 export type MessageKey<T> = {
@@ -25,9 +25,17 @@ function interpolate(template: string, params: TranslationParams): string {
   });
 }
 
-export function createTranslator<const T extends Messages>(messages: T) {
+/**
+ * `overrides` is read on every call, so a later change (the box's vocabulary)
+ * applies to what renders next. Keys missing there fall back to `messages`.
+ */
+export function createTranslator<const T extends Messages>(
+  messages: T,
+  overrides: () => Messages | null = () => null,
+) {
   return function translate(key: MessageKey<T>, params: TranslationParams = {}): string {
-    const template = resolve(messages, key);
+    const override = overrides();
+    const template = (override && resolve(override, key)) ?? resolve(messages, key);
     // Returning the key keeps a missing translation visible without breaking the screen.
     if (template === undefined) return key;
     return interpolate(template, params);

@@ -9,7 +9,7 @@ import {
 } from '@guaranix/ui';
 import { useBoxClock } from '@guaranix/ui/data';
 import { NavLink } from 'react-router';
-import { NAV_ITEMS } from './nav-items';
+import { navItemsFor } from './nav-items';
 
 /**
  * Tablets get a narrow rail of icons with labels under them; desktops a full
@@ -17,7 +17,7 @@ import { NAV_ITEMS } from './nav-items';
  * use the bottom tabs.
  */
 export function SideRail() {
-  const { boxName } = useBoxClock();
+  const { boxName, workoutsEnabled } = useBoxClock();
   const [collapsed, setCollapsed] = useStoredFlag('gx-member-nav-collapsed');
   // Only desktops expand; `wide` adds the lg: classes that turn the rail into a sidebar.
   const wide = (classes: string) => (collapsed ? '' : classes);
@@ -41,7 +41,7 @@ export function SideRail() {
       </div>
       <nav aria-label={t('member.nav.label')} className="w-full flex-1">
         <ul className={classNames('flex flex-col gap-1 px-2', wide('lg:px-0'))}>
-          {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
+          {navItemsFor(workoutsEnabled).map(({ to, label, icon: Icon }) => (
             <li key={to}>
               <NavLink
                 to={to}

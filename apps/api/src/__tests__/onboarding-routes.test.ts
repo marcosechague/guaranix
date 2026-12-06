@@ -68,11 +68,35 @@ describe('box sign-up', () => {
       expect.objectContaining({ boxId: result.box.id, role: 'box_owner' }),
     ]);
     const current = await browser.get('/box/current');
-    expect(await current.json()).toMatchObject({ role: 'box_owner' });
+    expect(await current.json()).toMatchObject({
+      role: 'box_owner',
+      box: { businessType: 'functional_box', workoutsEnabled: true },
+    });
     const [audit] = await withSystemScope(harness.database, (transaction) =>
       transaction.select().from(auditLogs).where(eq(auditLogs.boxId, result.box.id)),
     );
     expect(audit?.action).toBe('box.signed_up');
+  });
+
+  it('starts a gym without WOD and with plans for a single discipline', async () => {
+    const { browser } = await signedUpBrowser(harness);
+    const response = await browser.post(
+      '/onboarding/box',
+      signup({
+        name: 'Gimnasio Calistenia',
+        slug: 'gimnasio-calistenia',
+        businessType: 'gym',
+        setup: structuredClone(BOX_TEMPLATES.gym),
+      }),
+    );
+    expect(response.status).toBe(201);
+    const current = await (await browser.get('/box/current')).json();
+    expect(current).toMatchObject({ box: { businessType: 'gym', workoutsEnabled: false } });
+    const boxPlans = (await (await browser.get('/box/plans')).json()) as {
+      plans: { name: string; programIds: string[] }[];
+    };
+    const boxingOnly = boxPlans.plans.find((plan) => plan.name.startsWith('Solo boxeo'));
+    expect(boxingOnly?.programIds).toHaveLength(1);
   });
 
   it('only creates classes for the new box', async () => {

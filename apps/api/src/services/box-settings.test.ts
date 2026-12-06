@@ -7,8 +7,10 @@ import { createServiceFixture, type ServiceFixture } from '../testing/service-fi
 import {
   assertCheckInModeEnabled,
   getBookingPolicy,
+  getBoxFeatures,
   getCheckInPolicy,
   updateBookingPolicy,
+  updateBoxFeatures,
   updateCheckInPolicy,
   checkInModesOf,
 } from './box-settings';
@@ -144,5 +146,44 @@ describe('check-in settings', () => {
         ),
     );
     expect(entry?.changes).toMatchObject({ checkInCoachEnabled: { to: false } });
+  });
+});
+
+describe('box features', () => {
+  it('lets only owners and admins turn WOD off, audited and per box', async () => {
+    for (const role of ['coach', 'reception', 'member'] as const) {
+      await expectServiceError(
+        fixture.as(fixture.boxA, role, (context) =>
+          updateBoxFeatures(context, { workoutsEnabled: false }),
+        ),
+        'forbidden',
+      );
+    }
+    const saved = await fixture.as(fixture.boxA, 'box_admin', (context) =>
+      updateBoxFeatures(context, { workoutsEnabled: false }),
+    );
+    expect(saved).toEqual({ workoutsEnabled: false });
+    expect(await fixture.as(fixture.boxA, 'coach', getBoxFeatures)).toEqual({
+      workoutsEnabled: false,
+    });
+    // The other box keeps its own setting.
+    expect(await fixture.as(fixture.boxB, 'coach', getBoxFeatures)).toEqual({
+      workoutsEnabled: true,
+    });
+    const [entry] = await fixture.system((transaction) =>
+      transaction
+        .select()
+        .from(auditLogs)
+        .where(
+          and(
+            eq(auditLogs.boxId, fixture.boxA.boxId),
+            eq(auditLogs.action, 'box.features_updated'),
+          ),
+        ),
+    );
+    expect(entry?.changes).toMatchObject({ workoutsEnabled: { from: true, to: false } });
+    await fixture.as(fixture.boxA, 'box_owner', (context) =>
+      updateBoxFeatures(context, { workoutsEnabled: true }),
+    );
   });
 });
