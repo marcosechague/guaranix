@@ -12,6 +12,8 @@ export type { FileFieldProps } from './components/FileField';
 export { FormMessage } from './components/FormMessage';
 export { CardList, CardListItem } from './components/CardList';
 export { PaymentMethodBadge } from './components/PaymentMethodBadge';
+export { QuantityStepper } from './components/QuantityStepper';
+export type { QuantityStepperProps } from './components/QuantityStepper';
 export { CopyValue } from './components/CopyValue';
 export { FormSaveActions } from './components/FormSaveActions';
 export type { FormSaveActionsProps } from './components/FormSaveActions';

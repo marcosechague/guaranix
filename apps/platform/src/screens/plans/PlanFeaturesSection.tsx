@@ -5,6 +5,7 @@ import {
   planFeatureInput,
   type PlanFeatureState,
   featureChanges,
+  isMeteredFeature,
   t,
 } from '@guaranix/shared';
 import { Eyebrow, FormSaveActions, Skeleton, SwitchField, TextField, useToast } from '@guaranix/ui';
@@ -55,7 +56,7 @@ function PlanFeaturesForm({ planId, features }: { planId: string; features: Plan
               checked={draft.enabled}
               onChange={(enabled) => update(state.feature, { ...draft, enabled })}
             />
-            {draft.enabled ? (
+            {draft.enabled && isMeteredFeature(state.feature) ? (
               <TextField
                 label={t('platform.features.monthlyLimit')}
                 aria-label={`${name}: ${t('platform.features.monthlyLimit')}`}

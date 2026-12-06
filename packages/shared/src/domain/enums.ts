@@ -61,7 +61,15 @@ export const PAYMENT_METHODS = ['cash', 'bank_transfer', 'qr', 'card'] as const;
 export const PAYMENT_STATUSES = ['pending_review', 'confirmed', 'rejected', 'refunded'] as const;
 
 /** Paid extras a GuaraniX plan includes, each overridable per box from the superadmin. */
-export const FEATURE_FLAGS = ['ai_import', 'whatsapp', 'card_payments', 'brodi'] as const;
+export const FEATURE_FLAGS = ['ai_import', 'whatsapp', 'card_payments', 'brodi', 'store'] as const;
+/** Features that are simply on or off: nothing is counted, so a monthly limit means nothing. */
+export const UNMETERED_FEATURES = [
+  'store',
+] as const satisfies readonly (typeof FEATURE_FLAGS)[number][];
+
+/** How a counter sale is settled: on the spot, or added to what the member owes. */
+export const STORE_PAYMENT_METHODS = ['cash', 'bank_transfer', 'member_charge'] as const;
+export const STORE_SALE_STATUSES = ['completed', 'void'] as const;
 /** Push and Telegram are free; WhatsApp costs per message, so it is a plan feature with a quota. */
 export const NOTIFICATION_CHANNELS = ['push', 'telegram', 'whatsapp'] as const;
 /** What a person can turn on or off, per channel. */
@@ -126,6 +134,9 @@ export type ChargeStatus = (typeof CHARGE_STATUSES)[number];
 export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
 export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];
 export type FeatureFlag = (typeof FEATURE_FLAGS)[number];
+export type StorePaymentMethod = (typeof STORE_PAYMENT_METHODS)[number];
+export type StoreSaleStatus = (typeof STORE_SALE_STATUSES)[number];
+
 export type BrodiMessageRole = (typeof BRODI_MESSAGE_ROLES)[number];
 export type BrodiSummarySource = (typeof BRODI_SUMMARY_SOURCES)[number];
 export type NotificationChannel = (typeof NOTIFICATION_CHANNELS)[number];
@@ -138,3 +149,7 @@ export type PaymentProviderEnvironment = (typeof PAYMENT_PROVIDER_ENVIRONMENTS)[
 export type PaymentAttemptKind = (typeof PAYMENT_ATTEMPT_KINDS)[number];
 export type PaymentAttemptStatus = (typeof PAYMENT_ATTEMPT_STATUSES)[number];
 export type SavedCardStatus = (typeof SAVED_CARD_STATUSES)[number];
+
+export function isMeteredFeature(feature: FeatureFlag): boolean {
+  return !(UNMETERED_FEATURES as readonly FeatureFlag[]).includes(feature);
+}

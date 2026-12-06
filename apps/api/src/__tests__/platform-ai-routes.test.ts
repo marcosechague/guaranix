@@ -141,6 +141,7 @@ describe('features per plan and per box', () => {
       { feature: 'whatsapp', enabled: false, monthlyLimit: null },
       { feature: 'card_payments', enabled: false, monthlyLimit: null },
       { feature: 'brodi', enabled: false, monthlyLimit: null },
+      { feature: 'store', enabled: false, monthlyLimit: null },
     ]);
 
     const listed = (await (await admin.get(boxPath())).json()) as { features: BoxFeatureState[] };

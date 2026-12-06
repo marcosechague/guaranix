@@ -40,6 +40,7 @@ const SCREENS = {
       '/wod',
       '/cobros',
       '/planes',
+      '/tienda',
       '/ajustes',
       '/importar',
       '/brodi',

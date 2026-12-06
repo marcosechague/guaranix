@@ -27,4 +27,7 @@ export const queryKeys = {
   payments: (from: string, to: string) => ['payments', from, to] as const,
   openCharges: (memberId: string) => ['charges', 'open', memberId] as const,
   allCharges: ['charges'] as const,
+  storeProducts: ['store', 'products'] as const,
+  storeSales: (from: string, to: string) => ['store', 'sales', from, to] as const,
+  allStoreSales: ['store', 'sales'] as const,
 };

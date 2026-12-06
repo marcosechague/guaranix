@@ -15,6 +15,8 @@ import {
   PAYMENT_PROVIDERS,
   PAYMENT_PROVIDER_ENVIRONMENTS,
   SAVED_CARD_STATUSES,
+  STORE_PAYMENT_METHODS,
+  STORE_SALE_STATUSES,
   NOTIFICATION_CHANNELS,
   NOTIFICATION_DELIVERY_STATUSES,
   NOTIFICATION_KINDS,
@@ -68,3 +70,5 @@ export const notificationDeliveryStatusEnum = pgEnum(
   'notification_delivery_status',
   NOTIFICATION_DELIVERY_STATUSES,
 );
+export const storePaymentMethodEnum = pgEnum('store_payment_method', STORE_PAYMENT_METHODS);
+export const storeSaleStatusEnum = pgEnum('store_sale_status', STORE_SALE_STATUSES);

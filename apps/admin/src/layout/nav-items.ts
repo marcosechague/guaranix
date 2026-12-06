@@ -7,6 +7,7 @@ import {
   ScanLine,
   MessageCircleQuestion,
   QrCode,
+  ShoppingBag,
   Ticket,
   Users,
   Wallet,
@@ -23,6 +24,8 @@ export interface NavItem {
   checkInMode?: keyof CheckInModes;
   /** Shown only while the box uses WOD and marks. */
   workouts?: true;
+  /** Shown only while the box's GuaraniX plan includes the store, and to the front desk. */
+  store?: true;
 }
 
 /** Tabs that fit in one row on a 360 px phone, next to "Más". */
@@ -36,6 +39,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { to: '/wod', label: t('admin.nav.wod'), icon: Dumbbell, workouts: true },
   { to: '/cobros', label: t('admin.nav.payments'), icon: Wallet, phoneTab: true },
   { to: '/planes', label: t('admin.nav.plans'), icon: Ticket },
+  { to: '/tienda', label: t('admin.nav.store'), icon: ShoppingBag, store: true },
   { to: '/mi-qr', label: t('admin.nav.myQr'), icon: QrCode, checkInMode: 'staff' },
 ];
 
@@ -52,14 +56,20 @@ export function splitForPhone(items: readonly NavItem[]) {
   return { tabs, more: items.filter((item) => !tabs.includes(item)) };
 }
 
-/** Drops what the box turned off in Ajustes; until the box loads, everything shows. */
+/**
+ * Drops what the box turned off in Ajustes; until the box loads, everything it
+ * chooses shows. The store is the opposite: it depends on the GuaraniX plan, so
+ * it only shows once the box confirms it has it.
+ */
 export function navItemsFor(
   modes: CheckInModes | undefined,
   workoutsEnabled?: boolean,
+  storeEnabled?: boolean,
 ): readonly NavItem[] {
   return NAV_ITEMS.filter(
     (item) =>
       (!item.checkInMode || !modes || modes[item.checkInMode]) &&
-      (!item.workouts || workoutsEnabled !== false),
+      (!item.workouts || workoutsEnabled !== false) &&
+      (!item.store || storeEnabled === true),
   );
 }

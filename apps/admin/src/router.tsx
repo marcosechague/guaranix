@@ -1,5 +1,6 @@
 import { createBrowserRouter } from 'react-router';
 import { AppShell } from './layout/AppShell';
+import { StoreRoute } from './layout/StoreRoute';
 import { WorkoutsRoute } from './layout/WorkoutsRoute';
 
 const home = async () => ({ Component: (await import('./screens/home/HomeScreen')).HomeScreen });
@@ -66,6 +67,17 @@ export const router = createBrowserRouter(
           lazy: async () => ({
             Component: (await import('./screens/plans/PlansScreen')).PlansScreen,
           }),
+        },
+        {
+          Component: StoreRoute,
+          children: [
+            {
+              path: 'tienda',
+              lazy: async () => ({
+                Component: (await import('./screens/store/StoreScreen')).StoreScreen,
+              }),
+            },
+          ],
         },
         {
           path: 'ajustes',

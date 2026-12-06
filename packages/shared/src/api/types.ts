@@ -14,6 +14,8 @@ import type {
   PlanKind,
   SavedCardStatus,
   Scaling,
+  StorePaymentMethod,
+  StoreSaleStatus,
   ScoreType,
   TimerType,
   WorkoutComponentKind,
@@ -32,6 +34,8 @@ export interface BoxProfile {
   /** WOD, timer, results and marks; off for gyms that do not program a WOD. */
   workoutsEnabled: boolean;
   checkInModes: CheckInModes;
+  /** The store: on when the box's GuaraniX plan (or a platform exception) includes it. */
+  storeEnabled: boolean;
 }
 
 export interface CurrentBoxResponse {
@@ -367,4 +371,42 @@ export interface PaymentLinkView {
   amountGs: number;
   dueOn: string;
   expiresAt: string;
+}
+
+export interface StoreProduct {
+  id: string;
+  name: string;
+  description: string | null;
+  priceGs: number;
+  stockQuantity: number;
+  isActive: boolean;
+}
+
+export interface StoreSaleItem {
+  productId: string;
+  /** The name when it was sold, so a renamed product keeps old tickets readable. */
+  productName: string;
+  quantity: number;
+  unitPriceGs: number;
+}
+
+export interface StoreSale {
+  id: string;
+  memberId: string | null;
+  /** Null for a sale to someone who is not a member. */
+  memberName: string | null;
+  paymentMethod: StorePaymentMethod;
+  reference: string | null;
+  totalGs: number;
+  /** The charge a `member_charge` sale added to the member's account. */
+  chargeId: string | null;
+  status: StoreSaleStatus;
+  soldAt: string;
+  items: StoreSaleItem[];
+}
+
+export interface StoreSalesSummary {
+  sales: StoreSale[];
+  /** Completed sales only, per way of paying. */
+  totals: Record<StorePaymentMethod, number>;
 }
