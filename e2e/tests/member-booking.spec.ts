@@ -9,9 +9,13 @@ import { goToTab } from '../support/member';
 
 test.use({ storageState: SIGNED_IN.member });
 
-// Two days ahead: never "today", whose classes may already be over when CI runs at night.
-const DAY_INDEX = 2;
-const date = boxDate(DAY_INDEX);
+// At least two days ahead: never "today", whose classes may already be over when CI
+// runs at night. The seed has no classes on some weekdays (Sunday), so the first day
+// from there that has classes is picked in beforeAll.
+const FIRST_DAY_INDEX = 2;
+const LAST_DAY_INDEX = 6;
+let DAY_INDEX = FIRST_DAY_INDEX;
+let date = boxDate(DAY_INDEX);
 
 let owner: StaffApi;
 let member: StaffApi;
@@ -23,6 +27,11 @@ test.beforeAll(async () => {
   // The seed opens bookings 24 h ahead; open them a week ahead so the day is bookable.
   const { policy } = await owner.get<{ policy: Record<string, unknown> }>('/box/settings/booking');
   await owner.patch('/box/settings/booking', { ...policy, bookingOpensHoursBefore: 24 * 7 });
+  for (let index = FIRST_DAY_INDEX; index <= LAST_DAY_INDEX; index += 1) {
+    DAY_INDEX = index;
+    date = boxDate(index);
+    if ((await classesOfTheDay()).length > 0) break;
+  }
 });
 
 test.afterAll(async () => {
@@ -71,7 +80,7 @@ test('a full class offers the waitlist with your position, and you can leave it'
   const target = (await classesOfTheDay()).find(
     (item) => item.takenSpots > 0 && item.waitlistCount === 0 && item.ownBooking === null,
   );
-  test.skip(!target, 'No class with bookings by others two days ahead in the seed');
+  test.skip(!target, 'No class with bookings by others on the picked day in the seed');
   if (!target) return;
   filled = { id: target.id, capacity: target.capacity };
   await owner.patch(`/box/classes/${target.id}`, { capacity: target.takenSpots });
