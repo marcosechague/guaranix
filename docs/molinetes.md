@@ -2,13 +2,13 @@
 
 GuaraniX abre los molinetes de cada sede para quien tiene la cuota al día y registra cada entrada y salida. Hay dos formas de conectarlos; se pueden mezclar en un mismo box. Decisión técnica: `docs/decisions/0019-molinetes-y-control-de-acceso.md`.
 
-| | ZKTeco por red | Relé wifi |
-| --- | --- | --- |
-| Para | Molinetes ZKTeco con controlador que tenga "servidor en la nube" (ADMS / PUSH) | Cualquier molinete o puerta con entrada de "botón de apertura" |
-| Cómo entra el alumno | Pasa su tarjeta RFID (o huella/rostro, si el equipo tiene) | Muestra su QR en la tablet de la entrada |
-| Sin internet | El equipo sigue dejando pasar a los que ya tenía y frena a los que se les vence el plan | No abre (se abre a mano) |
-| Salidas | Si tiene lector de salida, quedan registradas | Solo se registran entradas |
-| Costo | El equipo ya está | Un relé Shelly (unos USD 15 a 25) y un electricista |
+|                      | ZKTeco por red                                                                          | Relé wifi                                                      |
+| -------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Para                 | Molinetes ZKTeco con controlador que tenga "servidor en la nube" (ADMS / PUSH)          | Cualquier molinete o puerta con entrada de "botón de apertura" |
+| Cómo entra el alumno | Pasa su tarjeta RFID (o huella/rostro, si el equipo tiene)                              | Muestra su QR en la tablet de la entrada                       |
+| Sin internet         | El equipo sigue dejando pasar a los que ya tenía y frena a los que se les vence el plan | No abre (se abre a mano)                                       |
+| Salidas              | Si tiene lector de salida, quedan registradas                                           | Solo se registran entradas                                     |
+| Costo                | El equipo ya está                                                                       | Un relé Shelly (unos USD 15 a 25) y un electricista            |
 
 ## ZKTeco por red
 
@@ -24,6 +24,7 @@ GuaraniX abre los molinetes de cada sede para quien tiene la cuota al día y reg
 Antes de conectar un equipo que ya tiene usuarios cargados a mano, hacé una copia (Menú → USB → Descargar usuarios). GuaraniX solo toca los PIN desde 1001 en adelante.
 
 Si algo no anda:
+
 - **Esperando la primera conexión**: revisá la dirección, el puerto y que el equipo tenga internet (y la hora bien puesta). Algunos equipos solo hablan HTTP en el puerto 80: probá desde una compu `curl -i http://<dirección>/iclock/ping`; tiene que responder `OK` y no una redirección.
 - **Cambios rechazados**: el firmware no aceptó algún comando. Corregí lo que corresponda en el equipo y tocá **Enviar todo de nuevo** (ícono de flechas).
 - **Tarjeta no registrada** en Accesos: esa tarjeta no está asignada a nadie, o el alumno no tiene la cuota al día o un plan válido en esa sede.

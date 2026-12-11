@@ -276,12 +276,8 @@
           "name": "boxes_platform_plan_id_platform_plans_id_fk",
           "tableFrom": "boxes",
           "tableTo": "platform_plans",
-          "columnsFrom": [
-            "platform_plan_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["platform_plan_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -291,9 +287,7 @@
         "boxes_slug_unique": {
           "name": "boxes_slug_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "slug"
-          ]
+          "columns": ["slug"]
         }
       },
       "policies": {
@@ -301,18 +295,14 @@
           "name": "boxes_select_own",
           "as": "PERMISSIVE",
           "for": "SELECT",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"boxes\".\"id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         },
         "boxes_update_own": {
           "name": "boxes_update_own",
           "as": "PERMISSIVE",
           "for": "UPDATE",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"boxes\".\"id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"boxes\".\"id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -409,9 +399,7 @@
         "platform_plans_code_unique": {
           "name": "platform_plans_code_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "code"
-          ]
+          "columns": ["code"]
         }
       },
       "policies": {},
@@ -530,18 +518,14 @@
           "name": "users_select_linked",
           "as": "PERMISSIVE",
           "for": "SELECT",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"users\".\"id\" = nullif(current_setting('app.user_id', true), '')::uuid or exists (select 1 from box_users where box_users.user_id = \"users\".\"id\")"
         },
         "users_update_self": {
           "name": "users_update_self",
           "as": "PERMISSIVE",
           "for": "UPDATE",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"users\".\"id\" = nullif(current_setting('app.user_id', true), '')::uuid",
           "withCheck": "\"users\".\"id\" = nullif(current_setting('app.user_id', true), '')::uuid"
         }
@@ -610,12 +594,8 @@
           "name": "oauth_accounts_user_id_users_id_fk",
           "tableFrom": "oauth_accounts",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -625,18 +605,12 @@
         "oauth_accounts_provider_subject_unique": {
           "name": "oauth_accounts_provider_subject_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "provider",
-            "provider_subject"
-          ]
+          "columns": ["provider", "provider_subject"]
         },
         "oauth_accounts_user_provider_unique": {
           "name": "oauth_accounts_user_provider_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "user_id",
-            "provider"
-          ]
+          "columns": ["user_id", "provider"]
         }
       },
       "policies": {
@@ -644,9 +618,7 @@
           "name": "deny_app_role",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "false",
           "withCheck": "false"
         }
@@ -719,12 +691,8 @@
           "name": "password_reset_tokens_user_id_users_id_fk",
           "tableFrom": "password_reset_tokens",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -734,9 +702,7 @@
         "password_reset_tokens_tokenHash_unique": {
           "name": "password_reset_tokens_tokenHash_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "token_hash"
-          ]
+          "columns": ["token_hash"]
         }
       },
       "policies": {
@@ -744,9 +710,7 @@
           "name": "deny_app_role",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "false",
           "withCheck": "false"
         }
@@ -788,9 +752,7 @@
           "name": "deny_app_role",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "false",
           "withCheck": "false"
         }
@@ -895,12 +857,8 @@
           "name": "sessions_user_id_users_id_fk",
           "tableFrom": "sessions",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -908,12 +866,8 @@
           "name": "sessions_active_box_id_boxes_id_fk",
           "tableFrom": "sessions",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "active_box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["active_box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -921,12 +875,8 @@
           "name": "sessions_impersonated_box_id_boxes_id_fk",
           "tableFrom": "sessions",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "impersonated_box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["impersonated_box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -936,9 +886,7 @@
         "sessions_tokenHash_unique": {
           "name": "sessions_tokenHash_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "token_hash"
-          ]
+          "columns": ["token_hash"]
         }
       },
       "policies": {
@@ -946,9 +894,7 @@
           "name": "deny_app_role",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "false",
           "withCheck": "false"
         }
@@ -993,12 +939,8 @@
           "name": "user_credentials_user_id_users_id_fk",
           "tableFrom": "user_credentials",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -1010,9 +952,7 @@
           "name": "deny_app_role",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "false",
           "withCheck": "false"
         }
@@ -1111,12 +1051,8 @@
           "name": "data_imports_box_id_boxes_id_fk",
           "tableFrom": "data_imports",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -1124,12 +1060,8 @@
           "name": "data_imports_created_by_user_id_users_id_fk",
           "tableFrom": "data_imports",
           "tableTo": "users",
-          "columnsFrom": [
-            "created_by_user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["created_by_user_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -1139,18 +1071,12 @@
         "data_imports_box_id_id_unique": {
           "name": "data_imports_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         },
         "data_imports_box_id_payload_hash_unique": {
           "name": "data_imports_box_id_payload_hash_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "payload_hash"
-          ]
+          "columns": ["box_id", "payload_hash"]
         }
       },
       "policies": {
@@ -1158,9 +1084,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"data_imports\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"data_imports\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -1231,12 +1155,8 @@
           "name": "box_feature_overrides_box_id_boxes_id_fk",
           "tableFrom": "box_feature_overrides",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -1244,12 +1164,8 @@
           "name": "box_feature_overrides_updated_by_user_id_users_id_fk",
           "tableFrom": "box_feature_overrides",
           "tableTo": "users",
-          "columnsFrom": [
-            "updated_by_user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["updated_by_user_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -1259,10 +1175,7 @@
         "box_feature_overrides_box_id_feature_unique": {
           "name": "box_feature_overrides_box_id_feature_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "feature"
-          ]
+          "columns": ["box_id", "feature"]
         }
       },
       "policies": {
@@ -1270,9 +1183,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"box_feature_overrides\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"box_feature_overrides\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -1342,12 +1253,8 @@
           "name": "platform_plan_features_platform_plan_id_platform_plans_id_fk",
           "tableFrom": "platform_plan_features",
           "tableTo": "platform_plans",
-          "columnsFrom": [
-            "platform_plan_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["platform_plan_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -1355,12 +1262,8 @@
           "name": "platform_plan_features_updated_by_user_id_users_id_fk",
           "tableFrom": "platform_plan_features",
           "tableTo": "users",
-          "columnsFrom": [
-            "updated_by_user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["updated_by_user_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -1368,10 +1271,7 @@
       "compositePrimaryKeys": {
         "platform_plan_features_platform_plan_id_feature_pk": {
           "name": "platform_plan_features_platform_plan_id_feature_pk",
-          "columns": [
-            "platform_plan_id",
-            "feature"
-          ]
+          "columns": ["platform_plan_id", "feature"]
         }
       },
       "uniqueConstraints": {},
@@ -1380,9 +1280,7 @@
           "name": "platform_plan_features_select",
           "as": "PERMISSIVE",
           "for": "SELECT",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "true"
         }
       },
@@ -1444,12 +1342,8 @@
           "name": "ai_provider_keys_updated_by_user_id_users_id_fk",
           "tableFrom": "ai_provider_keys",
           "tableTo": "users",
-          "columnsFrom": [
-            "updated_by_user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["updated_by_user_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -1461,9 +1355,7 @@
           "name": "deny_app_role",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "false",
           "withCheck": "false"
         }
@@ -1522,12 +1414,8 @@
           "name": "ai_settings_updated_by_user_id_users_id_fk",
           "tableFrom": "ai_settings",
           "tableTo": "users",
-          "columnsFrom": [
-            "updated_by_user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["updated_by_user_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -1539,9 +1427,7 @@
           "name": "deny_app_role",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "false",
           "withCheck": "false"
         }
@@ -1660,12 +1546,8 @@
           "name": "ai_usage_box_id_boxes_id_fk",
           "tableFrom": "ai_usage",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -1673,12 +1555,8 @@
           "name": "ai_usage_user_id_users_id_fk",
           "tableFrom": "ai_usage",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -1690,9 +1568,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"ai_usage\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"ai_usage\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -1805,12 +1681,8 @@
           "name": "locations_box_id_boxes_id_fk",
           "tableFrom": "locations",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -1820,18 +1692,12 @@
         "locations_box_id_id_unique": {
           "name": "locations_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         },
         "locations_box_id_name_unique": {
           "name": "locations_box_id_name_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "name"
-          ]
+          "columns": ["box_id", "name"]
         }
       },
       "policies": {
@@ -1839,9 +1705,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"locations\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"locations\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -1943,12 +1807,8 @@
           "name": "brodi_messages_box_id_boxes_id_fk",
           "tableFrom": "brodi_messages",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -1956,12 +1816,8 @@
           "name": "brodi_messages_user_id_users_id_fk",
           "tableFrom": "brodi_messages",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -1973,9 +1829,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"brodi_messages\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"brodi_messages\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -2051,12 +1905,8 @@
           "name": "brodi_weekly_summaries_box_id_boxes_id_fk",
           "tableFrom": "brodi_weekly_summaries",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -2066,10 +1916,7 @@
         "brodi_weekly_summaries_box_id_week_start_unique": {
           "name": "brodi_weekly_summaries_box_id_week_start_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "week_start"
-          ]
+          "columns": ["box_id", "week_start"]
         }
       },
       "policies": {
@@ -2077,9 +1924,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"brodi_weekly_summaries\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"brodi_weekly_summaries\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -2161,12 +2006,8 @@
           "name": "box_users_box_id_boxes_id_fk",
           "tableFrom": "box_users",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -2174,12 +2015,8 @@
           "name": "box_users_user_id_users_id_fk",
           "tableFrom": "box_users",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -2189,18 +2026,12 @@
         "box_users_box_id_id_unique": {
           "name": "box_users_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         },
         "box_users_box_id_user_id_unique": {
           "name": "box_users_box_id_user_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "user_id"
-          ]
+          "columns": ["box_id", "user_id"]
         }
       },
       "policies": {
@@ -2208,9 +2039,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"box_users\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"box_users\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -2377,12 +2206,8 @@
           "name": "members_box_id_boxes_id_fk",
           "tableFrom": "members",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -2390,14 +2215,8 @@
           "name": "members_box_user_fk",
           "tableFrom": "members",
           "tableTo": "box_users",
-          "columnsFrom": [
-            "box_id",
-            "user_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "user_id"
-          ],
+          "columnsFrom": ["box_id", "user_id"],
+          "columnsTo": ["box_id", "user_id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -2405,14 +2224,8 @@
           "name": "members_import_fk",
           "tableFrom": "members",
           "tableTo": "data_imports",
-          "columnsFrom": [
-            "box_id",
-            "import_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "import_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -2420,14 +2233,8 @@
           "name": "members_home_location_fk",
           "tableFrom": "members",
           "tableTo": "locations",
-          "columnsFrom": [
-            "box_id",
-            "home_location_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "home_location_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -2437,26 +2244,17 @@
         "members_box_id_id_unique": {
           "name": "members_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         },
         "members_box_id_user_id_unique": {
           "name": "members_box_id_user_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "user_id"
-          ]
+          "columns": ["box_id", "user_id"]
         },
         "members_box_id_document_number_unique": {
           "name": "members_box_id_document_number_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "document_number"
-          ]
+          "columns": ["box_id", "document_number"]
         }
       },
       "policies": {
@@ -2464,9 +2262,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"members\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"members\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -2617,12 +2413,8 @@
           "name": "member_plans_box_id_boxes_id_fk",
           "tableFrom": "member_plans",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -2630,14 +2422,8 @@
           "name": "member_plans_member_fk",
           "tableFrom": "member_plans",
           "tableTo": "members",
-          "columnsFrom": [
-            "box_id",
-            "member_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "member_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -2645,14 +2431,8 @@
           "name": "member_plans_plan_fk",
           "tableFrom": "member_plans",
           "tableTo": "plans",
-          "columnsFrom": [
-            "box_id",
-            "plan_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "plan_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -2660,14 +2440,8 @@
           "name": "member_plans_import_fk",
           "tableFrom": "member_plans",
           "tableTo": "data_imports",
-          "columnsFrom": [
-            "box_id",
-            "import_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "import_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -2677,17 +2451,12 @@
         "member_plans_box_id_id_unique": {
           "name": "member_plans_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         },
         "member_plans_renewed_from_id_unique": {
           "name": "member_plans_renewed_from_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "renewed_from_id"
-          ]
+          "columns": ["renewed_from_id"]
         }
       },
       "policies": {
@@ -2695,9 +2464,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"member_plans\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"member_plans\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -2747,12 +2514,8 @@
           "name": "plan_locations_box_id_boxes_id_fk",
           "tableFrom": "plan_locations",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -2760,14 +2523,8 @@
           "name": "plan_locations_plan_fk",
           "tableFrom": "plan_locations",
           "tableTo": "plans",
-          "columnsFrom": [
-            "box_id",
-            "plan_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "plan_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -2775,14 +2532,8 @@
           "name": "plan_locations_location_fk",
           "tableFrom": "plan_locations",
           "tableTo": "locations",
-          "columnsFrom": [
-            "box_id",
-            "location_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "location_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -2790,10 +2541,7 @@
       "compositePrimaryKeys": {
         "plan_locations_plan_id_location_id_pk": {
           "name": "plan_locations_plan_id_location_id_pk",
-          "columns": [
-            "plan_id",
-            "location_id"
-          ]
+          "columns": ["plan_id", "location_id"]
         }
       },
       "uniqueConstraints": {},
@@ -2802,9 +2550,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"plan_locations\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"plan_locations\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -2880,12 +2626,8 @@
           "name": "plan_pauses_box_id_boxes_id_fk",
           "tableFrom": "plan_pauses",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -2893,14 +2635,8 @@
           "name": "plan_pauses_member_plan_fk",
           "tableFrom": "plan_pauses",
           "tableTo": "member_plans",
-          "columnsFrom": [
-            "box_id",
-            "member_plan_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "member_plan_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -2908,14 +2644,8 @@
           "name": "plan_pauses_created_by_fk",
           "tableFrom": "plan_pauses",
           "tableTo": "box_users",
-          "columnsFrom": [
-            "box_id",
-            "created_by_user_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "user_id"
-          ],
+          "columnsFrom": ["box_id", "created_by_user_id"],
+          "columnsTo": ["box_id", "user_id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -2925,10 +2655,7 @@
         "plan_pauses_box_id_id_unique": {
           "name": "plan_pauses_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         }
       },
       "policies": {
@@ -2936,9 +2663,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"plan_pauses\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"plan_pauses\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -2980,12 +2705,8 @@
           "name": "plan_programs_box_id_boxes_id_fk",
           "tableFrom": "plan_programs",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -2993,14 +2714,8 @@
           "name": "plan_programs_plan_fk",
           "tableFrom": "plan_programs",
           "tableTo": "plans",
-          "columnsFrom": [
-            "box_id",
-            "plan_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "plan_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -3008,14 +2723,8 @@
           "name": "plan_programs_program_fk",
           "tableFrom": "plan_programs",
           "tableTo": "programs",
-          "columnsFrom": [
-            "box_id",
-            "program_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "program_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -3023,10 +2732,7 @@
       "compositePrimaryKeys": {
         "plan_programs_plan_id_program_id_pk": {
           "name": "plan_programs_plan_id_program_id_pk",
-          "columns": [
-            "plan_id",
-            "program_id"
-          ]
+          "columns": ["plan_id", "program_id"]
         }
       },
       "uniqueConstraints": {},
@@ -3035,9 +2741,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"plan_programs\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"plan_programs\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -3139,12 +2843,8 @@
           "name": "plans_box_id_boxes_id_fk",
           "tableFrom": "plans",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -3152,14 +2852,8 @@
           "name": "plans_import_fk",
           "tableFrom": "plans",
           "tableTo": "data_imports",
-          "columnsFrom": [
-            "box_id",
-            "import_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "import_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -3169,10 +2863,7 @@
         "plans_box_id_id_unique": {
           "name": "plans_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         }
       },
       "policies": {
@@ -3180,9 +2871,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"plans\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"plans\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -3306,12 +2995,8 @@
           "name": "bookings_box_id_boxes_id_fk",
           "tableFrom": "bookings",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -3319,14 +3004,8 @@
           "name": "bookings_class_fk",
           "tableFrom": "bookings",
           "tableTo": "classes",
-          "columnsFrom": [
-            "box_id",
-            "class_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "class_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -3334,14 +3013,8 @@
           "name": "bookings_member_fk",
           "tableFrom": "bookings",
           "tableTo": "members",
-          "columnsFrom": [
-            "box_id",
-            "member_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "member_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -3349,14 +3022,8 @@
           "name": "bookings_member_plan_fk",
           "tableFrom": "bookings",
           "tableTo": "member_plans",
-          "columnsFrom": [
-            "box_id",
-            "member_plan_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "member_plan_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -3366,26 +3033,17 @@
         "bookings_box_id_id_unique": {
           "name": "bookings_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         },
         "bookings_class_id_member_id_unique": {
           "name": "bookings_class_id_member_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "class_id",
-            "member_id"
-          ]
+          "columns": ["class_id", "member_id"]
         },
         "bookings_class_id_waitlist_position_unique": {
           "name": "bookings_class_id_waitlist_position_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "class_id",
-            "waitlist_position"
-          ]
+          "columns": ["class_id", "waitlist_position"]
         }
       },
       "policies": {
@@ -3393,9 +3051,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"bookings\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"bookings\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -3501,12 +3157,8 @@
           "name": "class_schedules_box_id_boxes_id_fk",
           "tableFrom": "class_schedules",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -3514,14 +3166,8 @@
           "name": "class_schedules_program_fk",
           "tableFrom": "class_schedules",
           "tableTo": "programs",
-          "columnsFrom": [
-            "box_id",
-            "program_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "program_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -3529,14 +3175,8 @@
           "name": "class_schedules_location_fk",
           "tableFrom": "class_schedules",
           "tableTo": "locations",
-          "columnsFrom": [
-            "box_id",
-            "location_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "location_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -3544,14 +3184,8 @@
           "name": "class_schedules_coach_fk",
           "tableFrom": "class_schedules",
           "tableTo": "box_users",
-          "columnsFrom": [
-            "box_id",
-            "coach_user_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "user_id"
-          ],
+          "columnsFrom": ["box_id", "coach_user_id"],
+          "columnsTo": ["box_id", "user_id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -3561,10 +3195,7 @@
         "class_schedules_box_id_id_unique": {
           "name": "class_schedules_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         }
       },
       "policies": {
@@ -3572,9 +3203,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"class_schedules\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"class_schedules\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -3743,12 +3372,8 @@
           "name": "classes_box_id_boxes_id_fk",
           "tableFrom": "classes",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -3756,14 +3381,8 @@
           "name": "classes_program_fk",
           "tableFrom": "classes",
           "tableTo": "programs",
-          "columnsFrom": [
-            "box_id",
-            "program_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "program_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -3771,14 +3390,8 @@
           "name": "classes_location_fk",
           "tableFrom": "classes",
           "tableTo": "locations",
-          "columnsFrom": [
-            "box_id",
-            "location_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "location_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -3786,14 +3399,8 @@
           "name": "classes_schedule_fk",
           "tableFrom": "classes",
           "tableTo": "class_schedules",
-          "columnsFrom": [
-            "box_id",
-            "schedule_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "schedule_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -3801,14 +3408,8 @@
           "name": "classes_coach_fk",
           "tableFrom": "classes",
           "tableTo": "box_users",
-          "columnsFrom": [
-            "box_id",
-            "coach_user_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "user_id"
-          ],
+          "columnsFrom": ["box_id", "coach_user_id"],
+          "columnsTo": ["box_id", "user_id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -3818,18 +3419,12 @@
         "classes_box_id_id_unique": {
           "name": "classes_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         },
         "classes_schedule_id_starts_at_unique": {
           "name": "classes_schedule_id_starts_at_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "schedule_id",
-            "starts_at"
-          ]
+          "columns": ["schedule_id", "starts_at"]
         }
       },
       "policies": {
@@ -3837,9 +3432,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"classes\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"classes\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -3919,12 +3512,8 @@
           "name": "programs_box_id_boxes_id_fk",
           "tableFrom": "programs",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -3934,18 +3523,12 @@
         "programs_box_id_id_unique": {
           "name": "programs_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         },
         "programs_box_id_name_unique": {
           "name": "programs_box_id_name_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "name"
-          ]
+          "columns": ["box_id", "name"]
         }
       },
       "policies": {
@@ -3953,9 +3536,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"programs\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"programs\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -4014,12 +3595,8 @@
           "name": "movements_box_id_boxes_id_fk",
           "tableFrom": "movements",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -4029,18 +3606,12 @@
         "movements_box_id_id_unique": {
           "name": "movements_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         },
         "movements_box_id_name_unique": {
           "name": "movements_box_id_name_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "name"
-          ]
+          "columns": ["box_id", "name"]
         }
       },
       "policies": {
@@ -4048,9 +3619,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"movements\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"movements\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -4172,12 +3741,8 @@
           "name": "personal_records_box_id_boxes_id_fk",
           "tableFrom": "personal_records",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -4185,14 +3750,8 @@
           "name": "personal_records_member_fk",
           "tableFrom": "personal_records",
           "tableTo": "members",
-          "columnsFrom": [
-            "box_id",
-            "member_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "member_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -4200,14 +3759,8 @@
           "name": "personal_records_movement_fk",
           "tableFrom": "personal_records",
           "tableTo": "movements",
-          "columnsFrom": [
-            "box_id",
-            "movement_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "movement_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -4215,14 +3768,8 @@
           "name": "personal_records_result_fk",
           "tableFrom": "personal_records",
           "tableTo": "workout_results",
-          "columnsFrom": [
-            "box_id",
-            "result_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "result_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -4234,9 +3781,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"personal_records\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"personal_records\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -4299,12 +3844,8 @@
           "name": "result_fist_bumps_box_id_boxes_id_fk",
           "tableFrom": "result_fist_bumps",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -4312,14 +3853,8 @@
           "name": "result_fist_bumps_result_fk",
           "tableFrom": "result_fist_bumps",
           "tableTo": "workout_results",
-          "columnsFrom": [
-            "box_id",
-            "result_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "result_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -4327,14 +3862,8 @@
           "name": "result_fist_bumps_member_fk",
           "tableFrom": "result_fist_bumps",
           "tableTo": "members",
-          "columnsFrom": [
-            "box_id",
-            "member_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "member_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -4344,10 +3873,7 @@
         "result_fist_bumps_result_id_member_id_unique": {
           "name": "result_fist_bumps_result_id_member_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "result_id",
-            "member_id"
-          ]
+          "columns": ["result_id", "member_id"]
         }
       },
       "policies": {
@@ -4355,9 +3881,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"result_fist_bumps\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"result_fist_bumps\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -4498,12 +4022,8 @@
           "name": "workout_components_box_id_boxes_id_fk",
           "tableFrom": "workout_components",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -4511,14 +4031,8 @@
           "name": "workout_components_workout_fk",
           "tableFrom": "workout_components",
           "tableTo": "workouts",
-          "columnsFrom": [
-            "box_id",
-            "workout_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "workout_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -4526,14 +4040,8 @@
           "name": "workout_components_movement_fk",
           "tableFrom": "workout_components",
           "tableTo": "movements",
-          "columnsFrom": [
-            "box_id",
-            "movement_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "movement_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -4543,18 +4051,12 @@
         "workout_components_box_id_id_unique": {
           "name": "workout_components_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         },
         "workout_components_workout_id_position_unique": {
           "name": "workout_components_workout_id_position_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "workout_id",
-            "position"
-          ]
+          "columns": ["workout_id", "position"]
         }
       },
       "policies": {
@@ -4562,9 +4064,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"workout_components\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"workout_components\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -4708,12 +4208,8 @@
           "name": "workout_results_box_id_boxes_id_fk",
           "tableFrom": "workout_results",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -4721,14 +4217,8 @@
           "name": "workout_results_component_fk",
           "tableFrom": "workout_results",
           "tableTo": "workout_components",
-          "columnsFrom": [
-            "box_id",
-            "component_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "component_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -4736,14 +4226,8 @@
           "name": "workout_results_member_fk",
           "tableFrom": "workout_results",
           "tableTo": "members",
-          "columnsFrom": [
-            "box_id",
-            "member_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "member_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -4753,18 +4237,12 @@
         "workout_results_box_id_id_unique": {
           "name": "workout_results_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         },
         "workout_results_component_id_member_id_unique": {
           "name": "workout_results_component_id_member_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "component_id",
-            "member_id"
-          ]
+          "columns": ["component_id", "member_id"]
         }
       },
       "policies": {
@@ -4772,9 +4250,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"workout_results\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"workout_results\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -4878,12 +4354,8 @@
           "name": "workouts_box_id_boxes_id_fk",
           "tableFrom": "workouts",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -4891,14 +4363,8 @@
           "name": "workouts_program_fk",
           "tableFrom": "workouts",
           "tableTo": "programs",
-          "columnsFrom": [
-            "box_id",
-            "program_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "program_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -4906,14 +4372,8 @@
           "name": "workouts_created_by_fk",
           "tableFrom": "workouts",
           "tableTo": "box_users",
-          "columnsFrom": [
-            "box_id",
-            "created_by_user_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "user_id"
-          ],
+          "columnsFrom": ["box_id", "created_by_user_id"],
+          "columnsTo": ["box_id", "user_id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -4923,10 +4383,7 @@
         "workouts_box_id_id_unique": {
           "name": "workouts_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         }
       },
       "policies": {
@@ -4934,9 +4391,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"workouts\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"workouts\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -5054,12 +4509,8 @@
           "name": "charges_box_id_boxes_id_fk",
           "tableFrom": "charges",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -5067,14 +4518,8 @@
           "name": "charges_member_fk",
           "tableFrom": "charges",
           "tableTo": "members",
-          "columnsFrom": [
-            "box_id",
-            "member_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "member_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -5082,14 +4527,8 @@
           "name": "charges_member_plan_fk",
           "tableFrom": "charges",
           "tableTo": "member_plans",
-          "columnsFrom": [
-            "box_id",
-            "member_plan_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "member_plan_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -5097,14 +4536,8 @@
           "name": "charges_import_fk",
           "tableFrom": "charges",
           "tableTo": "data_imports",
-          "columnsFrom": [
-            "box_id",
-            "import_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "import_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -5114,10 +4547,7 @@
         "charges_box_id_id_unique": {
           "name": "charges_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         }
       },
       "policies": {
@@ -5125,9 +4555,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"charges\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"charges\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -5296,12 +4724,8 @@
           "name": "payments_box_id_boxes_id_fk",
           "tableFrom": "payments",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -5309,12 +4733,8 @@
           "name": "payments_recorded_by_user_id_users_id_fk",
           "tableFrom": "payments",
           "tableTo": "users",
-          "columnsFrom": [
-            "recorded_by_user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["recorded_by_user_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -5322,12 +4742,8 @@
           "name": "payments_reviewed_by_user_id_users_id_fk",
           "tableFrom": "payments",
           "tableTo": "users",
-          "columnsFrom": [
-            "reviewed_by_user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["reviewed_by_user_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -5335,14 +4751,8 @@
           "name": "payments_member_fk",
           "tableFrom": "payments",
           "tableTo": "members",
-          "columnsFrom": [
-            "box_id",
-            "member_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "member_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -5350,14 +4760,8 @@
           "name": "payments_charge_fk",
           "tableFrom": "payments",
           "tableTo": "charges",
-          "columnsFrom": [
-            "box_id",
-            "charge_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "charge_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -5367,10 +4771,7 @@
         "payments_box_id_id_unique": {
           "name": "payments_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         }
       },
       "policies": {
@@ -5378,9 +4779,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"payments\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"payments\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -5490,12 +4889,8 @@
           "name": "payment_accounts_box_id_boxes_id_fk",
           "tableFrom": "payment_accounts",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -5503,12 +4898,8 @@
           "name": "payment_accounts_connected_by_user_id_users_id_fk",
           "tableFrom": "payment_accounts",
           "tableTo": "users",
-          "columnsFrom": [
-            "connected_by_user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["connected_by_user_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -5518,17 +4909,12 @@
         "payment_accounts_box_id_id_unique": {
           "name": "payment_accounts_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         },
         "payment_accounts_box_id_unique": {
           "name": "payment_accounts_box_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id"
-          ]
+          "columns": ["box_id"]
         }
       },
       "policies": {
@@ -5536,9 +4922,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"payment_accounts\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"payment_accounts\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -5757,12 +5141,8 @@
           "name": "payment_attempts_box_id_boxes_id_fk",
           "tableFrom": "payment_attempts",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -5770,14 +5150,8 @@
           "name": "payment_attempts_account_fk",
           "tableFrom": "payment_attempts",
           "tableTo": "payment_accounts",
-          "columnsFrom": [
-            "box_id",
-            "account_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "account_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -5785,14 +5159,8 @@
           "name": "payment_attempts_charge_fk",
           "tableFrom": "payment_attempts",
           "tableTo": "charges",
-          "columnsFrom": [
-            "box_id",
-            "charge_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "charge_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -5800,14 +5168,8 @@
           "name": "payment_attempts_member_fk",
           "tableFrom": "payment_attempts",
           "tableTo": "members",
-          "columnsFrom": [
-            "box_id",
-            "member_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "member_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -5815,14 +5177,8 @@
           "name": "payment_attempts_card_fk",
           "tableFrom": "payment_attempts",
           "tableTo": "saved_cards",
-          "columnsFrom": [
-            "box_id",
-            "saved_card_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "saved_card_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -5830,14 +5186,8 @@
           "name": "payment_attempts_link_fk",
           "tableFrom": "payment_attempts",
           "tableTo": "payment_links",
-          "columnsFrom": [
-            "box_id",
-            "payment_link_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "payment_link_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -5845,14 +5195,8 @@
           "name": "payment_attempts_payment_fk",
           "tableFrom": "payment_attempts",
           "tableTo": "payments",
-          "columnsFrom": [
-            "box_id",
-            "payment_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "payment_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -5862,24 +5206,17 @@
         "payment_attempts_box_id_id_unique": {
           "name": "payment_attempts_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         },
         "payment_attempts_order_number_unique": {
           "name": "payment_attempts_order_number_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "order_number"
-          ]
+          "columns": ["order_number"]
         },
         "payment_attempts_payment_id_unique": {
           "name": "payment_attempts_payment_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "payment_id"
-          ]
+          "columns": ["payment_id"]
         }
       },
       "policies": {
@@ -5887,9 +5224,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"payment_attempts\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"payment_attempts\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -5963,12 +5298,8 @@
           "name": "payment_customers_box_id_boxes_id_fk",
           "tableFrom": "payment_customers",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -5976,14 +5307,8 @@
           "name": "payment_customers_account_fk",
           "tableFrom": "payment_customers",
           "tableTo": "payment_accounts",
-          "columnsFrom": [
-            "box_id",
-            "account_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "account_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -5991,14 +5316,8 @@
           "name": "payment_customers_member_fk",
           "tableFrom": "payment_customers",
           "tableTo": "members",
-          "columnsFrom": [
-            "box_id",
-            "member_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "member_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -6008,25 +5327,17 @@
         "payment_customers_box_id_id_unique": {
           "name": "payment_customers_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         },
         "payment_customers_account_id_member_id_unique": {
           "name": "payment_customers_account_id_member_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "account_id",
-            "member_id"
-          ]
+          "columns": ["account_id", "member_id"]
         },
         "payment_customers_customer_ref_unique": {
           "name": "payment_customers_customer_ref_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "customer_ref"
-          ]
+          "columns": ["customer_ref"]
         }
       },
       "policies": {
@@ -6034,9 +5345,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"payment_customers\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"payment_customers\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -6175,12 +5484,8 @@
           "name": "payment_events_box_id_boxes_id_fk",
           "tableFrom": "payment_events",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -6188,14 +5493,8 @@
           "name": "payment_events_account_fk",
           "tableFrom": "payment_events",
           "tableTo": "payment_accounts",
-          "columnsFrom": [
-            "box_id",
-            "account_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "account_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -6207,9 +5506,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"payment_events\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"payment_events\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -6285,12 +5582,8 @@
           "name": "payment_links_box_id_boxes_id_fk",
           "tableFrom": "payment_links",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -6298,12 +5591,8 @@
           "name": "payment_links_created_by_user_id_users_id_fk",
           "tableFrom": "payment_links",
           "tableTo": "users",
-          "columnsFrom": [
-            "created_by_user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["created_by_user_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -6311,14 +5600,8 @@
           "name": "payment_links_charge_fk",
           "tableFrom": "payment_links",
           "tableTo": "charges",
-          "columnsFrom": [
-            "box_id",
-            "charge_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "charge_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -6326,14 +5609,8 @@
           "name": "payment_links_member_fk",
           "tableFrom": "payment_links",
           "tableTo": "members",
-          "columnsFrom": [
-            "box_id",
-            "member_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "member_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -6343,17 +5620,12 @@
         "payment_links_box_id_id_unique": {
           "name": "payment_links_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         },
         "payment_links_token_hash_unique": {
           "name": "payment_links_token_hash_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "token_hash"
-          ]
+          "columns": ["token_hash"]
         }
       },
       "policies": {
@@ -6361,9 +5633,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"payment_links\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"payment_links\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -6501,12 +5771,8 @@
           "name": "saved_cards_box_id_boxes_id_fk",
           "tableFrom": "saved_cards",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -6514,14 +5780,8 @@
           "name": "saved_cards_account_fk",
           "tableFrom": "saved_cards",
           "tableTo": "payment_accounts",
-          "columnsFrom": [
-            "box_id",
-            "account_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "account_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -6529,14 +5789,8 @@
           "name": "saved_cards_customer_fk",
           "tableFrom": "saved_cards",
           "tableTo": "payment_customers",
-          "columnsFrom": [
-            "box_id",
-            "customer_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "customer_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -6544,14 +5798,8 @@
           "name": "saved_cards_member_fk",
           "tableFrom": "saved_cards",
           "tableTo": "members",
-          "columnsFrom": [
-            "box_id",
-            "member_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "member_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -6561,17 +5809,12 @@
         "saved_cards_box_id_id_unique": {
           "name": "saved_cards_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         },
         "saved_cards_card_ref_unique": {
           "name": "saved_cards_card_ref_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "card_ref"
-          ]
+          "columns": ["card_ref"]
         }
       },
       "policies": {
@@ -6579,9 +5822,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"saved_cards\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"saved_cards\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -6699,12 +5940,8 @@
           "name": "audit_logs_box_id_boxes_id_fk",
           "tableFrom": "audit_logs",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -6712,12 +5949,8 @@
           "name": "audit_logs_actor_user_id_users_id_fk",
           "tableFrom": "audit_logs",
           "tableTo": "users",
-          "columnsFrom": [
-            "actor_user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["actor_user_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -6725,12 +5958,8 @@
           "name": "audit_logs_impersonator_user_id_users_id_fk",
           "tableFrom": "audit_logs",
           "tableTo": "users",
-          "columnsFrom": [
-            "impersonator_user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["impersonator_user_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -6742,18 +5971,14 @@
           "name": "audit_logs_select_own_box",
           "as": "PERMISSIVE",
           "for": "SELECT",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"audit_logs\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         },
         "audit_logs_insert_own_box": {
           "name": "audit_logs_insert_own_box",
           "as": "PERMISSIVE",
           "for": "INSERT",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "withCheck": "\"audit_logs\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
       },
@@ -6923,12 +6148,8 @@
           "name": "notification_deliveries_box_id_boxes_id_fk",
           "tableFrom": "notification_deliveries",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -6936,12 +6157,8 @@
           "name": "notification_deliveries_user_id_users_id_fk",
           "tableFrom": "notification_deliveries",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -6949,14 +6166,8 @@
           "name": "notification_deliveries_notification_fk",
           "tableFrom": "notification_deliveries",
           "tableTo": "notifications",
-          "columnsFrom": [
-            "box_id",
-            "notification_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "notification_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -6964,14 +6175,8 @@
           "name": "notification_deliveries_member_fk",
           "tableFrom": "notification_deliveries",
           "tableTo": "members",
-          "columnsFrom": [
-            "box_id",
-            "member_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "member_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -6981,11 +6186,7 @@
         "notification_deliveries_once": {
           "name": "notification_deliveries_once",
           "nullsNotDistinct": false,
-          "columns": [
-            "notification_id",
-            "recipient_key",
-            "channel"
-          ]
+          "columns": ["notification_id", "recipient_key", "channel"]
         }
       },
       "policies": {
@@ -6993,9 +6194,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"notification_deliveries\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"notification_deliveries\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -7059,12 +6258,8 @@
           "name": "notification_preferences_user_id_users_id_fk",
           "tableFrom": "notification_preferences",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -7072,11 +6267,7 @@
       "compositePrimaryKeys": {
         "notification_preferences_user_id_topic_channel_pk": {
           "name": "notification_preferences_user_id_topic_channel_pk",
-          "columns": [
-            "user_id",
-            "topic",
-            "channel"
-          ]
+          "columns": ["user_id", "topic", "channel"]
         }
       },
       "uniqueConstraints": {},
@@ -7085,9 +6276,7 @@
           "name": "deny_app_role",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "false",
           "withCheck": "false"
         }
@@ -7192,12 +6381,8 @@
           "name": "notifications_box_id_boxes_id_fk",
           "tableFrom": "notifications",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -7205,12 +6390,8 @@
           "name": "notifications_actor_user_id_users_id_fk",
           "tableFrom": "notifications",
           "tableTo": "users",
-          "columnsFrom": [
-            "actor_user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["actor_user_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -7220,18 +6401,12 @@
         "notifications_box_id_id_unique": {
           "name": "notifications_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         },
         "notifications_box_id_idempotency_key_unique": {
           "name": "notifications_box_id_idempotency_key_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "idempotency_key"
-          ]
+          "columns": ["box_id", "idempotency_key"]
         }
       },
       "policies": {
@@ -7239,9 +6414,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"notifications\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"notifications\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -7327,12 +6500,8 @@
           "name": "push_subscriptions_user_id_users_id_fk",
           "tableFrom": "push_subscriptions",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -7342,9 +6511,7 @@
         "push_subscriptions_endpoint_unique": {
           "name": "push_subscriptions_endpoint_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "endpoint"
-          ]
+          "columns": ["endpoint"]
         }
       },
       "policies": {
@@ -7352,9 +6519,7 @@
           "name": "deny_app_role",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "false",
           "withCheck": "false"
         }
@@ -7414,12 +6579,8 @@
           "name": "telegram_link_codes_user_id_users_id_fk",
           "tableFrom": "telegram_link_codes",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -7431,9 +6592,7 @@
           "name": "deny_app_role",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "false",
           "withCheck": "false"
         }
@@ -7484,12 +6643,8 @@
           "name": "telegram_links_user_id_users_id_fk",
           "tableFrom": "telegram_links",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -7499,9 +6654,7 @@
         "telegram_links_chatId_unique": {
           "name": "telegram_links_chatId_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "chat_id"
-          ]
+          "columns": ["chat_id"]
         }
       },
       "policies": {
@@ -7509,9 +6662,7 @@
           "name": "deny_app_role",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "false",
           "withCheck": "false"
         }
@@ -7597,12 +6748,8 @@
           "name": "staff_arrivals_box_id_boxes_id_fk",
           "tableFrom": "staff_arrivals",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -7610,12 +6757,8 @@
           "name": "staff_arrivals_user_id_users_id_fk",
           "tableFrom": "staff_arrivals",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -7625,19 +6768,12 @@
         "staff_arrivals_box_id_id_unique": {
           "name": "staff_arrivals_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         },
         "staff_arrivals_one_per_day": {
           "name": "staff_arrivals_one_per_day",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "user_id",
-            "arrived_on"
-          ]
+          "columns": ["box_id", "user_id", "arrived_on"]
         }
       },
       "policies": {
@@ -7645,9 +6781,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"staff_arrivals\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"staff_arrivals\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -7711,12 +6845,8 @@
           "name": "access_credentials_box_id_boxes_id_fk",
           "tableFrom": "access_credentials",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -7724,14 +6854,8 @@
           "name": "access_credentials_member_fk",
           "tableFrom": "access_credentials",
           "tableTo": "members",
-          "columnsFrom": [
-            "box_id",
-            "member_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "member_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -7741,34 +6865,22 @@
         "access_credentials_box_id_id_unique": {
           "name": "access_credentials_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         },
         "access_credentials_box_id_member_id_unique": {
           "name": "access_credentials_box_id_member_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "member_id"
-          ]
+          "columns": ["box_id", "member_id"]
         },
         "access_credentials_box_id_pin_unique": {
           "name": "access_credentials_box_id_pin_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "pin"
-          ]
+          "columns": ["box_id", "pin"]
         },
         "access_credentials_box_id_card_number_unique": {
           "name": "access_credentials_box_id_card_number_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "card_number"
-          ]
+          "columns": ["box_id", "card_number"]
         }
       },
       "policies": {
@@ -7776,9 +6888,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"access_credentials\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"access_credentials\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -7923,12 +7033,8 @@
           "name": "access_door_commands_box_id_boxes_id_fk",
           "tableFrom": "access_door_commands",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -7936,14 +7042,8 @@
           "name": "access_door_commands_door_fk",
           "tableFrom": "access_door_commands",
           "tableTo": "access_doors",
-          "columnsFrom": [
-            "box_id",
-            "door_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "door_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -7953,17 +7053,12 @@
         "access_door_commands_box_id_id_unique": {
           "name": "access_door_commands_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         },
         "access_door_commands_number_unique": {
           "name": "access_door_commands_number_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "number"
-          ]
+          "columns": ["number"]
         }
       },
       "policies": {
@@ -7971,9 +7066,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"access_door_commands\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"access_door_commands\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -8049,12 +7142,8 @@
           "name": "access_door_members_box_id_boxes_id_fk",
           "tableFrom": "access_door_members",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -8062,14 +7151,8 @@
           "name": "access_door_members_door_fk",
           "tableFrom": "access_door_members",
           "tableTo": "access_doors",
-          "columnsFrom": [
-            "box_id",
-            "door_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "door_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -8077,14 +7160,8 @@
           "name": "access_door_members_member_fk",
           "tableFrom": "access_door_members",
           "tableTo": "members",
-          "columnsFrom": [
-            "box_id",
-            "member_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "member_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -8094,18 +7171,12 @@
         "access_door_members_box_id_id_unique": {
           "name": "access_door_members_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         },
         "access_door_members_door_member_unique": {
           "name": "access_door_members_door_member_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "door_id",
-            "member_id"
-          ]
+          "columns": ["door_id", "member_id"]
         }
       },
       "policies": {
@@ -8113,9 +7184,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"access_door_members\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"access_door_members\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -8288,12 +7357,8 @@
           "name": "access_doors_box_id_boxes_id_fk",
           "tableFrom": "access_doors",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -8301,14 +7366,8 @@
           "name": "access_doors_location_fk",
           "tableFrom": "access_doors",
           "tableTo": "locations",
-          "columnsFrom": [
-            "box_id",
-            "location_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "location_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -8318,18 +7377,12 @@
         "access_doors_box_id_id_unique": {
           "name": "access_doors_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         },
         "access_doors_box_id_name_unique": {
           "name": "access_doors_box_id_name_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "name"
-          ]
+          "columns": ["box_id", "name"]
         }
       },
       "policies": {
@@ -8337,9 +7390,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"access_doors\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"access_doors\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -8486,12 +7537,8 @@
           "name": "access_events_box_id_boxes_id_fk",
           "tableFrom": "access_events",
           "tableTo": "boxes",
-          "columnsFrom": [
-            "box_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["box_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -8499,12 +7546,8 @@
           "name": "access_events_user_id_users_id_fk",
           "tableFrom": "access_events",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -8512,14 +7555,8 @@
           "name": "access_events_door_fk",
           "tableFrom": "access_events",
           "tableTo": "access_doors",
-          "columnsFrom": [
-            "box_id",
-            "door_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "door_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -8527,14 +7564,8 @@
           "name": "access_events_member_fk",
           "tableFrom": "access_events",
           "tableTo": "members",
-          "columnsFrom": [
-            "box_id",
-            "member_id"
-          ],
-          "columnsTo": [
-            "box_id",
-            "id"
-          ],
+          "columnsFrom": ["box_id", "member_id"],
+          "columnsTo": ["box_id", "id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -8544,18 +7575,12 @@
         "access_events_box_id_id_unique": {
           "name": "access_events_box_id_id_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "box_id",
-            "id"
-          ]
+          "columns": ["box_id", "id"]
         },
         "access_events_door_device_key_unique": {
           "name": "access_events_door_device_key_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "door_id",
-            "device_event_key"
-          ]
+          "columns": ["door_id", "device_event_key"]
         }
       },
       "policies": {
@@ -8563,9 +7588,7 @@
           "name": "tenant_isolation",
           "as": "PERMISSIVE",
           "for": "ALL",
-          "to": [
-            "guaranix_app"
-          ],
+          "to": ["guaranix_app"],
           "using": "\"access_events\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid",
           "withCheck": "\"access_events\".\"box_id\" = nullif(current_setting('app.box_id', true), '')::uuid"
         }
@@ -8578,190 +7601,102 @@
     "public.access_command_status": {
       "name": "access_command_status",
       "schema": "public",
-      "values": [
-        "pending",
-        "sent",
-        "done",
-        "failed"
-      ]
+      "values": ["pending", "sent", "done", "failed"]
     },
     "public.access_direction": {
       "name": "access_direction",
       "schema": "public",
-      "values": [
-        "in",
-        "out",
-        "unknown"
-      ]
+      "values": ["in", "out", "unknown"]
     },
     "public.access_door_kind": {
       "name": "access_door_kind",
       "schema": "public",
-      "values": [
-        "zkteco",
-        "relay"
-      ]
+      "values": ["zkteco", "relay"]
     },
     "public.access_event_source": {
       "name": "access_event_source",
       "schema": "public",
-      "values": [
-        "device",
-        "entrance",
-        "manual"
-      ]
+      "values": ["device", "entrance", "manual"]
     },
     "public.ai_provider": {
       "name": "ai_provider",
       "schema": "public",
-      "values": [
-        "anthropic",
-        "openai",
-        "gemini"
-      ]
+      "values": ["anthropic", "openai", "gemini"]
     },
     "public.booking_status": {
       "name": "booking_status",
       "schema": "public",
-      "values": [
-        "booked",
-        "waitlisted",
-        "cancelled",
-        "late_cancelled",
-        "attended",
-        "no_show"
-      ]
+      "values": ["booked", "waitlisted", "cancelled", "late_cancelled", "attended", "no_show"]
     },
     "public.box_role": {
       "name": "box_role",
       "schema": "public",
-      "values": [
-        "box_owner",
-        "box_admin",
-        "coach",
-        "reception",
-        "member"
-      ]
+      "values": ["box_owner", "box_admin", "coach", "reception", "member"]
     },
     "public.box_status": {
       "name": "box_status",
       "schema": "public",
-      "values": [
-        "trial",
-        "active",
-        "suspended",
-        "cancelled"
-      ]
+      "values": ["trial", "active", "suspended", "cancelled"]
     },
     "public.brodi_message_role": {
       "name": "brodi_message_role",
       "schema": "public",
-      "values": [
-        "user",
-        "assistant"
-      ]
+      "values": ["user", "assistant"]
     },
     "public.brodi_summary_source": {
       "name": "brodi_summary_source",
       "schema": "public",
-      "values": [
-        "ai",
-        "template"
-      ]
+      "values": ["ai", "template"]
     },
     "public.business_type": {
       "name": "business_type",
       "schema": "public",
-      "values": [
-        "functional_box",
-        "gym",
-        "pilates_studio",
-        "combat_gym"
-      ]
+      "values": ["functional_box", "gym", "pilates_studio", "combat_gym"]
     },
     "public.charge_status": {
       "name": "charge_status",
       "schema": "public",
-      "values": [
-        "open",
-        "paid",
-        "void"
-      ]
+      "values": ["open", "paid", "void"]
     },
     "public.class_status": {
       "name": "class_status",
       "schema": "public",
-      "values": [
-        "scheduled",
-        "cancelled"
-      ]
+      "values": ["scheduled", "cancelled"]
     },
     "public.feature_flag": {
       "name": "feature_flag",
       "schema": "public",
-      "values": [
-        "ai_import",
-        "whatsapp",
-        "card_payments",
-        "brodi"
-      ]
+      "values": ["ai_import", "whatsapp", "card_payments", "brodi"]
     },
     "public.import_source": {
       "name": "import_source",
       "schema": "public",
-      "values": [
-        "spreadsheet",
-        "crosshero",
-        "ai"
-      ]
+      "values": ["spreadsheet", "crosshero", "ai"]
     },
     "public.member_plan_status": {
       "name": "member_plan_status",
       "schema": "public",
-      "values": [
-        "active",
-        "paused",
-        "expired",
-        "cancelled"
-      ]
+      "values": ["active", "paused", "expired", "cancelled"]
     },
     "public.member_status": {
       "name": "member_status",
       "schema": "public",
-      "values": [
-        "active",
-        "inactive"
-      ]
+      "values": ["active", "inactive"]
     },
     "public.movement_category": {
       "name": "movement_category",
       "schema": "public",
-      "values": [
-        "weightlifting",
-        "gymnastics",
-        "monostructural",
-        "other"
-      ]
+      "values": ["weightlifting", "gymnastics", "monostructural", "other"]
     },
     "public.notification_channel": {
       "name": "notification_channel",
       "schema": "public",
-      "values": [
-        "push",
-        "telegram",
-        "whatsapp"
-      ]
+      "values": ["push", "telegram", "whatsapp"]
     },
     "public.notification_delivery_status": {
       "name": "notification_delivery_status",
       "schema": "public",
-      "values": [
-        "queued",
-        "sending",
-        "sent",
-        "failed",
-        "skipped"
-      ]
+      "values": ["queued", "sending", "sent", "failed", "skipped"]
     },
     "public.notification_kind": {
       "name": "notification_kind",
@@ -8782,147 +7717,77 @@
     "public.notification_topic": {
       "name": "notification_topic",
       "schema": "public",
-      "values": [
-        "bookings",
-        "workouts",
-        "billing",
-        "staff"
-      ]
+      "values": ["bookings", "workouts", "billing", "staff"]
     },
     "public.payment_attempt_kind": {
       "name": "payment_attempt_kind",
       "schema": "public",
-      "values": [
-        "autopay",
-        "link"
-      ]
+      "values": ["autopay", "link"]
     },
     "public.payment_attempt_status": {
       "name": "payment_attempt_status",
       "schema": "public",
-      "values": [
-        "pending",
-        "approved",
-        "declined",
-        "failed",
-        "refunded"
-      ]
+      "values": ["pending", "approved", "declined", "failed", "refunded"]
     },
     "public.payment_method": {
       "name": "payment_method",
       "schema": "public",
-      "values": [
-        "cash",
-        "bank_transfer",
-        "qr",
-        "card"
-      ]
+      "values": ["cash", "bank_transfer", "qr", "card"]
     },
     "public.payment_provider": {
       "name": "payment_provider",
       "schema": "public",
-      "values": [
-        "bancard",
-        "mock"
-      ]
+      "values": ["bancard", "mock"]
     },
     "public.payment_provider_environment": {
       "name": "payment_provider_environment",
       "schema": "public",
-      "values": [
-        "sandbox",
-        "production"
-      ]
+      "values": ["sandbox", "production"]
     },
     "public.payment_status": {
       "name": "payment_status",
       "schema": "public",
-      "values": [
-        "pending_review",
-        "confirmed",
-        "rejected",
-        "refunded"
-      ]
+      "values": ["pending_review", "confirmed", "rejected", "refunded"]
     },
     "public.plan_kind": {
       "name": "plan_kind",
       "schema": "public",
-      "values": [
-        "unlimited",
-        "weekly_limit",
-        "class_pack",
-        "drop_in"
-      ]
+      "values": ["unlimited", "weekly_limit", "class_pack", "drop_in"]
     },
     "public.relay_provider": {
       "name": "relay_provider",
       "schema": "public",
-      "values": [
-        "shelly_cloud",
-        "webhook"
-      ]
+      "values": ["shelly_cloud", "webhook"]
     },
     "public.saved_card_status": {
       "name": "saved_card_status",
       "schema": "public",
-      "values": [
-        "pending",
-        "active",
-        "removed"
-      ]
+      "values": ["pending", "active", "removed"]
     },
     "public.scaling": {
       "name": "scaling",
       "schema": "public",
-      "values": [
-        "rx",
-        "scaled"
-      ]
+      "values": ["rx", "scaled"]
     },
     "public.score_type": {
       "name": "score_type",
       "schema": "public",
-      "values": [
-        "none",
-        "time",
-        "rounds_reps",
-        "reps",
-        "load",
-        "distance",
-        "calories",
-        "points"
-      ]
+      "values": ["none", "time", "rounds_reps", "reps", "load", "distance", "calories", "points"]
     },
     "public.timer_type": {
       "name": "timer_type",
       "schema": "public",
-      "values": [
-        "none",
-        "for_time",
-        "amrap",
-        "emom",
-        "tabata"
-      ]
+      "values": ["none", "for_time", "amrap", "emom", "tabata"]
     },
     "public.workout_component_kind": {
       "name": "workout_component_kind",
       "schema": "public",
-      "values": [
-        "warm_up",
-        "skill",
-        "strength",
-        "metcon",
-        "accessory",
-        "cool_down"
-      ]
+      "values": ["warm_up", "skill", "strength", "metcon", "accessory", "cool_down"]
     },
     "public.zkteco_dialect": {
       "name": "zkteco_dialect",
       "schema": "public",
-      "values": [
-        "acc",
-        "att"
-      ]
+      "values": ["acc", "att"]
     }
   },
   "schemas": {},
