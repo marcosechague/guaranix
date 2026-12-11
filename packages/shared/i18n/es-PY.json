@@ -455,7 +455,8 @@
       "checkIn": "Entrada",
       "myQr": "Mi QR de llegada",
       "brodi": "Brodi",
-      "more": "Más"
+      "more": "Más",
+      "access": "Accesos"
     },
     "members": {
       "title": "Alumnos",
@@ -1001,7 +1002,11 @@
       "recentDenied": "No entró",
       "recentStaff": "Staff",
       "staffArrived": "¡Hola, {name}!",
-      "staffArrivedAt": "Llegada registrada a las {time}."
+      "staffArrivedAt": "Llegada registrada a las {time}.",
+      "doorLabel": "Molinete de esta entrada",
+      "noDoor": "Ninguno (solo asistencia)",
+      "doorFailed": "El molinete no respondió: dejalo pasar a mano.",
+      "enteredWithoutClass": "Entrada libre, sin clase."
     },
     "brodi": {
       "title": "Brodi",
@@ -1063,6 +1068,130 @@
       "step2": "Tocá el enlace y permití la ubicación cuando te la pida.",
       "step3": "Listo: quedás presente en tu clase.",
       "footer": "Funciona adentro del box y en horario de clase. Si no te deja, avisale al coach."
+    },
+    "access": {
+      "title": "Accesos",
+      "subtitle": "Quién entró y salió por los molinetes hoy.",
+      "insideNow": "Adentro ahora",
+      "entries": "Entradas",
+      "exits": "Salidas",
+      "refused": "Rechazados",
+      "empty": "Todavía nadie pasó por los molinetes hoy.",
+      "noDoors": "Todavía no conectaste ningún molinete. Agregalo en Ajustes y acá vas a ver cada entrada y salida.",
+      "goToSettings": "Ir a Ajustes",
+      "allLocations": "Todas las sedes",
+      "time": "Hora",
+      "person": "Persona",
+      "door": "Molinete",
+      "result": "Resultado",
+      "manualOpen": "Apertura manual",
+      "staffEntry": "Staff",
+      "unknownCard": "Tarjeta sin asignar {card}",
+      "unknownPerson": "Persona sin identificar",
+      "in": "Entró",
+      "out": "Salió",
+      "passed": "Pasó",
+      "denied": "Rechazado",
+      "openNow": "Abrir",
+      "opened": "Molinete abierto.",
+      "openQueued": "Listo: el molinete abre en unos segundos.",
+      "sources": {
+        "device": "Tarjeta",
+        "entrance": "QR",
+        "manual": "Manual"
+      },
+      "reasons": {
+        "member_inactive": "Dado de baja",
+        "fee_overdue": "Cuota vencida",
+        "no_class_now": "Sin clase ahora",
+        "class_full": "Clase llena",
+        "waitlisted": "En lista de espera",
+        "no_valid_plan": "Sin plan vigente",
+        "plan_excludes_program": "El plan no incluye la clase",
+        "no_credits_left": "Sin clases en el plan",
+        "weekly_limit_reached": "Límite semanal",
+        "device_too_soon": "Pasó dos veces seguidas",
+        "device_outside_hours": "Fuera de horario",
+        "device_not_authorized": "Sin permiso en el molinete",
+        "device_anti_passback": "Antirretorno",
+        "device_not_registered": "Tarjeta no registrada",
+        "device_expired": "Plan vencido",
+        "device_wrong_password": "Clave incorrecta",
+        "device_refused": "Rechazado por el molinete",
+        "relay_unreachable": "El relé no respondió",
+        "relay_rejected": "El relé rechazó la orden",
+        "relay_not_configured": "Relé sin configurar"
+      }
+    },
+    "accessDoors": {
+      "title": "Molinetes y puertas",
+      "hint": "Conectá los molinetes de cada sede: se abren solos para quien tiene la cuota al día y queda registrada cada entrada y salida.",
+      "add": "Agregar molinete",
+      "newTitle": "Nuevo molinete",
+      "edit": "Editar molinete",
+      "editLabel": "Editar {name}",
+      "empty": "Sin molinetes todavía.",
+      "saved": "Molinete guardado.",
+      "name": "Nombre",
+      "namePlaceholder": "Molinete de entrada",
+      "location": "Sede",
+      "kind": "Cómo se conecta",
+      "kinds": {
+        "zkteco": "ZKTeco por red",
+        "relay": "Relé wifi"
+      },
+      "kindHints": {
+        "zkteco": "El controlador del molinete se conecta solo a GuaraniX por internet. Lee las tarjetas y decide sin depender de nadie.",
+        "relay": "Un relé wifi en el botón de apertura del molinete. Se abre cuando la tablet de la entrada lee un QR válido."
+      },
+      "serial": "Número de serie",
+      "serialHint": "Está en la etiqueta del controlador o en su menú (Info del sistema).",
+      "doorNumber": "Puerta del controlador",
+      "provider": "Relé",
+      "providers": {
+        "shelly_cloud": "Shelly (nube de Shelly)",
+        "webhook": "Otro (webhook)"
+      },
+      "endpoint": "Servidor",
+      "endpointHintShelly": "La dirección del servidor de tu cuenta Shelly, por ejemplo https://shelly-103-eu.shelly.cloud (en la app de Shelly: Configuración de usuario → Clave de autorización).",
+      "endpointHintWebhook": "La dirección a la que GuaraniX manda la orden de abrir.",
+      "deviceId": "ID del dispositivo Shelly",
+      "channel": "Canal del relé",
+      "secret": "Clave",
+      "secretHintShelly": "La clave de autorización de la nube de Shelly. No se vuelve a mostrar.",
+      "secretHintWebhook": "Se manda como token en cada orden. No se vuelve a mostrar.",
+      "secretKeep": "Dejalo vacío para mantener la clave guardada.",
+      "openSeconds": "Segundos abierto",
+      "admitWithoutClass": "Dejar entrar sin clase",
+      "admitWithoutClassHint": "Para musculación o entrenamiento libre: con plan vigente en esta sede y la cuota al día, entra aunque no haya clase.",
+      "active": "Activo",
+      "activeHint": "Apagado, el molinete no deja pasar a nadie desde GuaraniX.",
+      "inactive": "Desactivado",
+      "online": "Conectado",
+      "lastSeen": "Última conexión {time}",
+      "waiting": "Esperando la primera conexión",
+      "pending": "{count} cambios por enviar",
+      "failed": "{count} cambios rechazados",
+      "resync": "Enviar todo de nuevo",
+      "resynced": "Listo: el molinete recibe la lista completa en su próxima conexión.",
+      "relayReady": "Relé listo",
+      "setupTitle": "Configurar el controlador",
+      "setupSteps": "En el menú del molinete: Comunicación → Servidor en la nube (ADMS). Servidor: {host}. Puerto: 443 con HTTPS (o 80 si el equipo no tiene HTTPS). Activá \"Nombre de dominio\"."
+    },
+    "memberAccess": {
+      "title": "Molinete",
+      "hint": "La tarjeta que pasa por el molinete. Con la cuota al día entra solo; si vence, el molinete no lo deja pasar.",
+      "pin": "PIN {pin}",
+      "noPin": "Sin acceso al molinete todavía.",
+      "card": "Número de tarjeta",
+      "cardHint": "El número impreso en la tarjeta, o pasala por el molinete y elegila abajo.",
+      "save": "Guardar tarjeta",
+      "removeCard": "Quitar tarjeta",
+      "createPin": "Dar acceso sin tarjeta",
+      "saved": "Acceso al molinete guardado.",
+      "justTapped": "Tarjetas recién pasadas",
+      "tappedAt": "{door} · {time}",
+      "useCard": "Usar {card}"
     }
   },
   "platform": {
@@ -1324,7 +1453,12 @@
       "box_payment_qr_removed": "QR de cobro quitado",
       "box_booking_policy_updated": "Reglas de reserva",
       "box_check_in_policy_updated": "Reglas de asistencia",
-      "box_features_updated": "WOD y marcas"
+      "box_features_updated": "WOD y marcas",
+      "access_door_created": "Agregó un molinete",
+      "access_door_updated": "Cambió un molinete",
+      "access_door_opened": "Abrió un molinete a mano",
+      "access_door_resynced": "Reenvió la lista a un molinete",
+      "member_access_updated": "Cambió la tarjeta de acceso de un alumno"
     },
     "features": {
       "names": {
@@ -1656,7 +1790,17 @@
     "wall_qr_invalid": "Ese QR no es de tu box. Escaneá el cartel de la pared de tu box.",
     "wall_qr_location_missing": "Esta sede todavía no tiene cargada su ubicación. Avisale al coach para que te marque.",
     "wall_qr_inaccurate": "Tu celular no sabe bien dónde estás. Probá de nuevo en unos segundos o avisale al coach.",
-    "wall_qr_too_far": "Parece que no estás en el box. El QR de la pared solo sirve adentro; si ya estás ahí, avisale al coach."
+    "wall_qr_too_far": "Parece que no estás en el box. El QR de la pared solo sirve adentro; si ya estás ahí, avisale al coach.",
+    "access_door_not_found": "No encontramos ese molinete.",
+    "access_door_name_taken": "Ya hay un molinete con ese nombre.",
+    "device_serial_taken": "Ese número de serie ya está cargado en GuaraniX.",
+    "access_door_kind_mismatch": "Ese dato no corresponde a este tipo de molinete.",
+    "relay_device_id_required": "Falta el ID del dispositivo Shelly.",
+    "access_door_inactive": "Ese molinete está desactivado.",
+    "access_card_taken": "Esa tarjeta ya es de otra persona.",
+    "relay_unreachable": "El relé del molinete no respondió. Revisá que tenga wifi.",
+    "relay_rejected": "El relé rechazó la orden. Revisá la clave y el ID del dispositivo.",
+    "relay_not_configured": "Al relé le falta configuración."
   },
   "workout": {
     "kinds": {

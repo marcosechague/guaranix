@@ -60,6 +60,7 @@ beforeAll(async () => {
       });
       await seedCardPayment(transaction, box.boxId);
       await seedPlanLocation(transaction, box.boxId);
+      await seedAccessControl(transaction, box.boxId);
       await transaction.insert(schema.brodiMessages).values({
         boxId: box.boxId,
         userId: box.ownerId,
@@ -102,6 +103,52 @@ async function seedPlanLocation(
   await transaction
     .insert(schema.planLocations)
     .values({ boxId, planId: plan.id, locationId: location.id });
+}
+
+/** One door with a member on it, a pending command and a pass. */
+async function seedAccessControl(
+  transaction: Parameters<Parameters<typeof withSystemScope>[1]>[0],
+  boxId: string,
+) {
+  const [location] = await transaction
+    .select()
+    .from(schema.locations)
+    .where(eq(schema.locations.boxId, boxId))
+    .limit(1);
+  const [member] = await transaction
+    .select()
+    .from(schema.members)
+    .where(eq(schema.members.boxId, boxId))
+    .limit(1);
+  if (!location || !member) throw new Error('demo box has no location or member');
+  const [door] = await transaction
+    .insert(schema.accessDoors)
+    .values({
+      boxId,
+      locationId: location.id,
+      name: 'Molinete',
+      kind: 'zkteco',
+      deviceSerial: `SN${boxId.replaceAll('-', '').slice(0, 12).toUpperCase()}`,
+    })
+    .returning();
+  if (!door) throw new Error('door not created');
+  const memberId = member.id;
+  await transaction.insert(schema.accessCredentials).values({ boxId, memberId, pin: 1001 });
+  await transaction
+    .insert(schema.accessDoorMembers)
+    .values({ boxId, doorId: door.id, memberId, pin: 1001, validUntil: '2026-12-31' });
+  await transaction
+    .insert(schema.accessDoorCommands)
+    .values({ boxId, doorId: door.id, body: 'DATA DELETE user Pin=1001' });
+  await transaction.insert(schema.accessEvents).values({
+    boxId,
+    doorId: door.id,
+    memberId,
+    direction: 'in',
+    granted: true,
+    source: 'device',
+    occurredAt: new Date('2026-11-28T10:00:00Z'),
+  });
 }
 
 /** One row of each card-payment table, which the demo seed leaves empty. */
@@ -184,6 +231,11 @@ describe('tenant tables', () => {
   it('covers every table with box data', () => {
     expect(tenantTables.map(getTableName).sort()).toMatchInlineSnapshot(`
       [
+        "access_credentials",
+        "access_door_commands",
+        "access_door_members",
+        "access_doors",
+        "access_events",
         "ai_usage",
         "audit_logs",
         "bookings",
