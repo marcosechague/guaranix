@@ -63,7 +63,7 @@ export function WallPosterScreen() {
           ))}
         </ol>
         <p className="text-text-secondary">{t('admin.wallPoster.footer')}</p>
-        <GuaranixLogo variant="wordmark" size="small" />
+        <GuaranixLogo variant="lockup" size="small" />
       </main>
     </div>
   );

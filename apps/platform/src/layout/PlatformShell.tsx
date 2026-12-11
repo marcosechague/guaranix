@@ -15,7 +15,7 @@ const SECTIONS: { to: string; label: string; icon: LucideIcon }[] = [
 function BrandMark() {
   return (
     <span className="flex items-center gap-2">
-      <GuaranixLogo />
+      <GuaranixLogo variant="lockup" />
       <span className="font-display text-lg font-medium text-text-secondary">
         · {t('platform.brand')}
       </span>

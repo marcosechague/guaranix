@@ -2,12 +2,13 @@ import { t } from '@guaranix/shared';
 import { useId } from 'react';
 import { classNames } from '../lib/class-names';
 
-export type GuaranixLogoVariant = 'tagline' | 'wordmark' | 'mark';
+export type GuaranixLogoVariant = 'tagline' | 'lockup' | 'wordmark' | 'mark';
 
 export interface GuaranixLogoProps {
   /**
-   * `tagline` for brand moments (login, sign-up), `wordmark` for headers and
-   * menus, `mark` (the X tile) for collapsed menus and tight spots.
+   * `tagline` for brand moments (login, sign-up), `lockup` (X tile + name) for
+   * headers with room, `wordmark` for menus and small spots next to other text,
+   * `mark` (the X tile) for collapsed menus and tight spots.
    */
   variant?: GuaranixLogoVariant;
   size?: 'small' | 'regular' | 'large';
@@ -27,6 +28,13 @@ const MARK_SIZES = {
   small: 'size-8',
   regular: 'size-10',
   large: 'size-16',
+} as const;
+
+/** The X tile is the hero: it sits beside the name and leads it. */
+const LOCKUP_GAPS = {
+  small: 'gap-2',
+  regular: 'gap-3',
+  large: 'gap-4',
 } as const;
 
 /**
@@ -77,35 +85,46 @@ function Wordmark({ size }: { size: keyof typeof WORDMARK_SIZES }) {
   );
 }
 
+function Tagline({ size }: { size: keyof typeof WORDMARK_SIZES }) {
+  return (
+    <span
+      className={classNames(
+        'gx-tagline font-medium text-text-secondary uppercase',
+        size === 'large' ? 'text-micro' : 'text-tiny',
+      )}
+    >
+      {t('app.tagline')}
+    </span>
+  );
+}
+
 /**
  * The GuaraniX logo, drawn with live text and SVG so it reads on both themes
- * without a backing chip. The tagline is live text too. Brodi is the assistant,
- * never the logo.
+ * without a backing chip: the X tile leads, "GUARANI" follows in a light,
+ * wide-spaced cut and the bold X closes it. The tagline is live text too.
+ * Brodi is the assistant, never the logo.
  */
 export function GuaranixLogo({
   variant = 'wordmark',
   size = 'regular',
   className,
 }: GuaranixLogoProps) {
+  const withTile = variant === 'tagline' || variant === 'lockup';
+  const lockup = (
+    <span className={classNames('inline-flex items-center', withTile ? LOCKUP_GAPS[size] : null)}>
+      {withTile || variant === 'mark' ? <LogoMark size={size} /> : null}
+      {variant === 'mark' ? null : <Wordmark size={size} />}
+    </span>
+  );
   return (
     <span
       role="img"
       aria-label={t('app.name')}
       className={classNames('inline-flex shrink-0 flex-col items-center gap-3', className)}
     >
-      {/* Brand moments lead with the X tile, like an app icon over its name. */}
-      {variant === 'tagline' ? <LogoMark size={size} /> : null}
-      {variant === 'mark' ? <LogoMark size={size} /> : <Wordmark size={size} />}
-      {variant === 'tagline' ? (
-        <span
-          className={classNames(
-            'gx-tagline font-medium text-text-secondary uppercase',
-            size === 'large' ? 'text-micro' : 'text-tiny',
-          )}
-        >
-          {t('app.tagline')}
-        </span>
-      ) : null}
+      {lockup}
+      {/* Under the whole lockup, not the letters: a long slogan still fits a phone. */}
+      {variant === 'tagline' ? <Tagline size={size} /> : null}
     </span>
   );
 }

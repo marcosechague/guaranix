@@ -3,7 +3,7 @@
  * Draws the logo originals in docs/brand/ (light artwork on black, which
  * generate-brand-assets.py turns into transparent cut-outs and app icons):
  *   gx-icon-original.png           the X from guaranix-x.svg
- *   guaranix-wordmark-original.png "GUARANI" in Archivo's widest cut plus the X
+ *   guaranix-wordmark-original.png "GUARANI" in Archivo's widest, light cut plus the bold X
  * The wordmark uses the same font file the apps ship, so it matches <GuaranixLogo />.
  *
  *   node scripts/brand/render-brand-originals.mjs && python3 scripts/brand/generate-brand-assets.py
@@ -27,8 +27,8 @@ const page = (body) => `<!doctype html><html><head><style>
   @font-face { font-family: Archivo; src: url(data:font/woff2;base64,${archivo}); font-weight: 100 900; font-stretch: 62% 125%; }
   html, body { margin: 0; background: #000; }
   .stage { display: inline-flex; align-items: center; padding: 48px; color: #f4f5f2; }
-  .word { display: inline-flex; align-items: center; white-space: nowrap; font: 800 280px/1 Archivo; font-stretch: 125%; letter-spacing: -0.035em; }
-  .word svg { height: 0.72em; width: auto; margin-left: 0.06em; }
+  .word { display: inline-flex; align-items: center; white-space: nowrap; font: 300 280px/1 Archivo; font-stretch: 125%; letter-spacing: 0.12em; }
+  .word svg { height: 0.72em; width: auto; }
   .icon svg { width: 1000px; height: auto; }
 </style></head><body><div class="stage">${body}</div></body></html>`;
 
