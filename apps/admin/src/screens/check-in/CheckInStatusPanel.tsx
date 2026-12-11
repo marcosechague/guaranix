@@ -21,7 +21,12 @@ function contentOf(state: DeskState, timeZone: string): PanelContent {
   if (state.kind === 'checking')
     return { tone: 'neutral', title: t('admin.checkIn.checking'), detail: '' };
   if (state.kind === 'error') return { tone: 'warning', title: errorText(state.error), detail: '' };
-  return checkInMessage(state.result, timeZone);
+  const message = checkInMessage(state.result, timeZone);
+  // The member is in, but the turnstile did not get the order: someone has to let them through.
+  if (state.door?.status === 'failed') {
+    return { ...message, tone: 'warning', detail: t('admin.checkIn.doorFailed') };
+  }
+  return message;
 }
 
 /** The big answer at the door: green to go in, orange to stop by the front desk. */

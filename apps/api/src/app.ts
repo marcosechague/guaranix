@@ -16,6 +16,7 @@ import { onboardingRoutes } from './routes/onboarding';
 import { paymentLinkRoutes, paymentWebhookRoutes } from './routes/payments-public';
 import { platformRoutes } from './routes/platform';
 import { telegramWebhookRoutes } from './routes/telegram-webhook';
+import { zktecoDeviceRoutes } from './routes/zkteco-devices';
 import { createRuntimeServices } from './services/runtime';
 
 export interface AppOptions {
@@ -29,7 +30,7 @@ const MEGABYTE = 1024 * KILOBYTE;
 /** Spreadsheets and files for the import tools. */
 const LARGE_BODY_PATHS = ['/box/imports', '/box/ai-imports'];
 /** Raw uploads that cap their own stream with a specific error (`readUpload`). */
-const SELF_LIMITED_PATHS = ['/box/receipts'];
+const SELF_LIMITED_PATHS = ['/box/receipts', '/iclock'];
 
 const largeBodyLimit = bodyLimit({
   maxSize: 12 * MEGABYTE,
@@ -91,6 +92,7 @@ export function createApp(options: AppOptions = {}) {
   app.route('/pay', paymentLinkRoutes);
   app.route('/notifications', notificationRoutes);
   app.route('/integrations/telegram', telegramWebhookRoutes);
+  app.route('/iclock', zktecoDeviceRoutes);
   mountBoxRoutes(app);
   app.route('/box', boxRoutes);
 

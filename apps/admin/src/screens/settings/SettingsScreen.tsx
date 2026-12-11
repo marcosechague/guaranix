@@ -5,6 +5,7 @@ import { useBoxFeatures } from '../../api/box-features';
 import { useCheckInPolicy } from '../../api/check-in-settings';
 import { useBookingPolicy } from '../../api/queries';
 import { canManage } from '../../lib/roles';
+import { AccessDoorsCard } from './AccessDoorsCard';
 import { BookingPolicyCard } from './BookingPolicyCard';
 import { BoxFeaturesCard } from './BoxFeaturesCard';
 import { CardPaymentsCard } from './CardPaymentsCard';
@@ -51,6 +52,7 @@ export function SettingsScreen() {
       )}
       <ProgramsCard editable={editable} />
       <LocationsCard editable={editable} />
+      <AccessDoorsCard editable={editable} />
       <SchedulesCard editable={editable} />
       {paymentDetails.isPending ? (
         <Skeleton className="h-96 rounded-xl" />

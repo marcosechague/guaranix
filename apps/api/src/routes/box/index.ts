@@ -1,5 +1,6 @@
 import type { Hono } from 'hono';
 import type { AppEnv } from '../../env';
+import { accessRoutes } from './access';
 import { chargeRoutes, paymentRoutes, reportRoutes } from './billing';
 import { cardPaymentRoutes } from './card-payments';
 import { checkInRoutes } from './check-ins';
@@ -30,6 +31,7 @@ export function mountBoxRoutes(app: Hono<AppEnv>) {
   app.route('/box/classes', classRoutes);
   app.route('/box/bookings', bookingRoutes);
   app.route('/box/check-ins', checkInRoutes);
+  app.route('/box/access', accessRoutes);
   app.route('/box/movements', movementRoutes);
   app.route('/box/workouts', workoutRoutes);
   app.route('/box/results', resultRoutes);

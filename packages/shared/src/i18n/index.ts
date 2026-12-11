@@ -35,6 +35,16 @@ export function translateApiError(code: string): string {
   return t(`errors.${key}`);
 }
 
+type AccessReasonKey = keyof typeof esPY.admin.access.reasons;
+
+/** Why a door refused someone (a check-in denial or a device code); unknown ones say "Rechazado". */
+export function translateAccessReason(reason: string | null): string {
+  if (reason && reason in esPY.admin.access.reasons) {
+    return t(`admin.access.reasons.${reason as AccessReasonKey}`);
+  }
+  return t('admin.access.denied');
+}
+
 type ActivityKey = keyof typeof esPY.platform.activity;
 
 /** Label for an audit action such as `box.suspended`; new actions get a generic one. */

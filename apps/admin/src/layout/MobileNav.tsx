@@ -13,7 +13,8 @@ import { useBoxClock } from '@guaranix/ui/data';
 import { Ellipsis, Settings, UserRound } from 'lucide-react';
 import { useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
-import { canManage } from '../lib/roles';
+import { useShowsAccess } from '../api/access';
+import { canFrontDesk, canManage } from '../lib/roles';
 import { BRODI_NAV_ITEM, navItemsFor, splitForPhone, type NavItem } from './nav-items';
 
 function TopBarLink({ to, label, children }: { to: string; label: string; children: ReactNode }) {
@@ -99,8 +100,9 @@ function MoreSheet({
  * bar stays on one row however many sections the panel grows.
  */
 export function MobileTabBar() {
-  const { checkInModes, workoutsEnabled } = useBoxClock();
-  const { tabs, more } = splitForPhone(navItemsFor(checkInModes, workoutsEnabled));
+  const { checkInModes, workoutsEnabled, role } = useBoxClock();
+  const showsAccess = useShowsAccess(canFrontDesk(role));
+  const { tabs, more } = splitForPhone(navItemsFor(checkInModes, workoutsEnabled, showsAccess));
   const { pathname } = useLocation();
   const [moreOpen, setMoreOpen] = useState(false);
   const inMore = more.some((item) => pathname === item.to || pathname.startsWith(`${item.to}/`));

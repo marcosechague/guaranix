@@ -1,8 +1,8 @@
 import { t } from '@guaranix/shared';
 import type { Location } from '@guaranix/shared/api';
-import { Badge, Button, Card, IconButton, Skeleton } from '@guaranix/ui';
+import { Badge, Card, EditIconButton, IconButton, ListCardHeader, Skeleton } from '@guaranix/ui';
 import { LoadError, useBoxClock, useLocations } from '@guaranix/ui/data';
-import { MapPin, Pencil, Plus, Printer } from 'lucide-react';
+import { MapPin, Printer } from 'lucide-react';
 import { useNavigate } from 'react-router';
 import { useState } from 'react';
 import { LocationFormSheet } from './LocationFormSheet';
@@ -46,13 +46,10 @@ function LocationRow({
         </IconButton>
       ) : null}
       {onEdit ? (
-        <IconButton
-          variant="ghost"
+        <EditIconButton
           label={t('locations.editLabel', { name: location.name })}
           onClick={onEdit}
-        >
-          <Pencil aria-hidden="true" size={17} />
-        </IconButton>
+        />
       ) : null}
     </li>
   );
@@ -67,20 +64,12 @@ export function LocationsCard({ editable }: { editable: boolean }) {
 
   return (
     <Card as="section">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex flex-col gap-1">
-          <h2 className="font-display text-lg font-bold">{t('locations.title')}</h2>
-          <p className="text-sm text-text-secondary">
-            {rows.length === 1 ? t('locations.single') : t('locations.hint')}
-          </p>
-        </div>
-        {editable ? (
-          <Button variant="secondary" onClick={() => setEditing(null)}>
-            <Plus aria-hidden="true" size={18} />
-            {t('locations.add')}
-          </Button>
-        ) : null}
-      </div>
+      <ListCardHeader
+        title={t('locations.title')}
+        description={rows.length === 1 ? t('locations.single') : t('locations.hint')}
+        addLabel={t('locations.add')}
+        onAdd={editable ? () => setEditing(null) : null}
+      />
       {locations.isPending ? (
         <Skeleton className="h-16" />
       ) : locations.isError ? (

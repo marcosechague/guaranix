@@ -1,4 +1,10 @@
 import {
+  ACCESS_COMMAND_STATUSES,
+  ACCESS_DIRECTIONS,
+  ACCESS_DOOR_KINDS,
+  ACCESS_EVENT_SOURCES,
+  RELAY_PROVIDERS,
+  ZKTECO_DIALECTS,
   BOOKING_STATUSES,
   BOX_ROLES,
   BOX_STATUSES,
@@ -68,3 +74,9 @@ export const notificationDeliveryStatusEnum = pgEnum(
   'notification_delivery_status',
   NOTIFICATION_DELIVERY_STATUSES,
 );
+export const accessDoorKindEnum = pgEnum('access_door_kind', ACCESS_DOOR_KINDS);
+export const relayProviderEnum = pgEnum('relay_provider', RELAY_PROVIDERS);
+export const zktecoDialectEnum = pgEnum('zkteco_dialect', ZKTECO_DIALECTS);
+export const accessDirectionEnum = pgEnum('access_direction', ACCESS_DIRECTIONS);
+export const accessEventSourceEnum = pgEnum('access_event_source', ACCESS_EVENT_SOURCES);
+export const accessCommandStatusEnum = pgEnum('access_command_status', ACCESS_COMMAND_STATUSES);

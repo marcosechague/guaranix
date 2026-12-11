@@ -21,6 +21,7 @@ import type { Session } from '@guaranix/shared';
 import { createApp } from '../app';
 import type { Bindings, Services } from '../env';
 import { createMemoryFileStorage } from '../integrations/file-storage';
+import { DoorRelayError, type RelayTarget } from '../integrations/door-relay';
 import type { GoogleIdentity, GoogleOAuth } from '../integrations/google-oauth';
 import { createMemoryPaymentNotifier } from '../services/payment-notifier';
 import { createMemoryQueue, type NotificationServices } from '../services/notifications/queue';
@@ -110,6 +111,12 @@ export async function createHarness() {
     },
   };
 
+  const relay = {
+    /** Every pulse sent, with the opened secret. */
+    pulses: [] as { target: RelayTarget; seconds: number }[],
+    fail: false,
+  };
+
   const services: Services = {
     database: () => testDatabase.database,
     emailSender: emails,
@@ -133,6 +140,12 @@ export async function createHarness() {
       );
     },
     notifications,
+    doorRelay: {
+      async pulse(target, seconds) {
+        if (relay.fail) throw new DoorRelayError('relay_unreachable');
+        relay.pulses.push({ target, seconds });
+      },
+    },
   };
   const app = createApp({ services: () => services });
 
@@ -152,6 +165,7 @@ export async function createHarness() {
     notificationQueue,
     channels,
     notifications,
+    relay,
     close: testDatabase.close,
   };
 }

@@ -15,6 +15,8 @@ import {
   memberView,
   planDenial,
 } from './admission';
+import { planValidUntilAt } from './access-allow-list';
+import { boxToday } from './box-calendar';
 import { assertCheckInModeEnabled } from './box-settings';
 import { SPOT_STATUSES, bookClass, takenSpots } from './bookings';
 import { isStaffPass, signCheckInPass, verifyCheckInPass } from './check-in-pass';
@@ -123,12 +125,59 @@ export async function checkInWithPass(
   context: ServiceContext,
   secret: string,
   pass: string,
+  door: EntranceDoor | null = null,
 ): Promise<EntranceResult> {
   assertRole(context.auth.role, CLASS_STAFF_ROLES);
   await assertCheckInModeEnabled(context, 'desk');
   if (isStaffPass(pass)) return recordStaffArrival(context, secret, pass);
   const memberId = await verifyCheckInPass(secret, context.auth.boxId, pass, context.now);
-  return checkInMember(context, await getMember(context, memberId), null);
+  const member = await getMember(context, memberId);
+  const result = await checkInMember(context, member, door?.locationId ?? null);
+  if (
+    door?.admitWithoutClass &&
+    result.outcome === 'denied' &&
+    CLASS_DENIALS.has(result.reason) &&
+    (await planValidUntilAt(context, [member.id], door.locationId, await boxToday(context))).has(
+      member.id,
+    )
+  ) {
+    return { outcome: 'entered', member: result.member };
+  }
+  return result;
+}
+
+/** The door an entrance device opens: its location narrows the classes, and it may admit without one. */
+export interface EntranceDoor {
+  locationId: string;
+  admitWithoutClass: boolean;
+}
+
+/**
+ * Denials about the class, not the member: at a door that admits without a
+ * class (open gym), a member with a valid plan there still gets in.
+ */
+const CLASS_DENIALS = new Set<CheckInDenial>([
+  'no_class_now',
+  'class_full',
+  'waitlisted',
+  'plan_excludes_program',
+]);
+
+/**
+ * A member who passed a turnstile by themselves (card on a ZKTeco reader):
+ * if they hold a spot in a class there that is open for check-in, it counts as
+ * attended. Never books anyone: the device already let them in.
+ */
+export async function markBookedAttendance(
+  context: ServiceContext,
+  memberId: string,
+  locationId: string,
+): Promise<boolean> {
+  const candidates = await candidateClasses(context, memberId, locationId);
+  const booked = bookedCandidate(candidates, context.now);
+  if (!booked || booked.booking?.status === 'attended') return false;
+  await admit(context, booked);
+  return true;
 }
 
 /**

@@ -17,7 +17,7 @@ Gimnasios con calistenia, boxeo u otras clases quieren GuaraniX para reservas, c
 
 ## Clases sin reserva (por tipo de clase)
 
-- `programs.booking_required` (migración `0030`, por defecto `true`). El dueño o un admin lo cambia en Ajustes > "Tipos de clase"; queda auditado como `program.updated`.
+- `programs.booking_required` (migración `0032`, por defecto `true`). El dueño o un admin lo cambia en Ajustes > "Tipos de clase"; queda auditado como `program.updated`.
 - Un alumno no puede reservar una clase sin reserva (`walk_in_only`); en la app aparece como "Sin reserva · Vení directo". El staff sí puede anotar a alguien.
 - En la entrada (tablet o QR de la pared) el alumno que llega sin reserva entra a esa clase aunque ya haya empezado, hasta que termina, con las mismas reglas: cuota al día, plan que cubra la clase y lugar libre. Para las clases con reserva no cambia nada: sin reserva solo entra a una que todavía no empezó.
 

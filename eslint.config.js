@@ -26,6 +26,8 @@ const PUBLIC_ROUTE_FILES = [
   'apps/api/src/routes/payments-public.ts',
   // Called by Telegram's servers; authenticated by the webhook secret header.
   'apps/api/src/routes/telegram-webhook.ts',
+  // ZKTeco turnstiles dialing in (ADMS); the handler finds the door by the device's serial.
+  'apps/api/src/routes/zkteco-devices.ts',
 ];
 // Code allowed to read the request directly: the Zod helpers, and the Google callback's OAuth params.
 const RAW_INPUT_FILES = [
@@ -61,6 +63,9 @@ const SYSTEM_SCOPE_FILES = [
   'apps/api/src/services/notifications/telegram-webhook.ts',
   'apps/api/src/jobs/notification-sweeper.ts',
   'apps/api/src/jobs/notifying-boxes.ts',
+  // ZKTeco turnstiles send only their serial: it says which box's door, and everything
+  // after that runs inside the box's scope.
+  'apps/api/src/services/zkteco-device.ts',
 ];
 
 export default tseslint.config(

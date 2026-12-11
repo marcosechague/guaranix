@@ -13,6 +13,8 @@ export const checkInSchema = z.object({
     .min(1)
     .max(200)
     .regex(/^[A-Za-z0-9._-]+$/),
+  /** The turnstile this entrance device opens when the answer is yes (decision 0019). */
+  doorId: idSchema.optional(),
 });
 
 export type CheckInInput = z.infer<typeof checkInSchema>;
@@ -117,5 +119,14 @@ export interface StaffArrivalResult {
   arrivedAt: string;
 }
 
+/**
+ * A door that admits without a class (open gym) let the member in: active,
+ * fee up to date and a plan valid at that location, but no class to mark.
+ */
+export interface DoorEntryResult {
+  outcome: 'entered';
+  member: CheckInMember;
+}
+
 /** Everything the entrance device can read: a member coming to class, or staff arriving. */
-export type EntranceResult = CheckInResult | StaffArrivalResult;
+export type EntranceResult = CheckInResult | StaffArrivalResult | DoorEntryResult;
