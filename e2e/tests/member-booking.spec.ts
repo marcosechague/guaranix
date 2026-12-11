@@ -9,13 +9,12 @@ import { goToTab } from '../support/member';
 
 test.use({ storageState: SIGNED_IN.member });
 
-// At least two days ahead: never "today", whose classes may already be over when CI
-// runs at night. The seed has no classes on some weekdays (Sunday), so the first day
-// from there that has classes is picked in beforeAll.
+// At least two days ahead: never "today", whose classes may already be over when CI runs
+// at night. The seed has no Sunday classes, so the first later day with classes is used.
 const FIRST_DAY_INDEX = 2;
 const LAST_DAY_INDEX = 6;
-let DAY_INDEX = FIRST_DAY_INDEX;
-let date = boxDate(DAY_INDEX);
+let dayIndex = FIRST_DAY_INDEX;
+let date = boxDate(dayIndex);
 
 let owner: StaffApi;
 let member: StaffApi;
@@ -28,9 +27,10 @@ test.beforeAll(async () => {
   const { policy } = await owner.get<{ policy: Record<string, unknown> }>('/box/settings/booking');
   await owner.patch('/box/settings/booking', { ...policy, bookingOpensHoursBefore: 24 * 7 });
   for (let index = FIRST_DAY_INDEX; index <= LAST_DAY_INDEX; index += 1) {
-    DAY_INDEX = index;
+    dayIndex = index;
     date = boxDate(index);
-    if ((await classesOfTheDay()).length > 0) break;
+    const bookable = (await classesOfTheDay()).some((item) => item.ownBooking === null);
+    if (bookable) break;
   }
 });
 
@@ -54,7 +54,7 @@ test('a member books a class in two taps and cancels it', async ({ page }) => {
   await page
     .getByRole('radiogroup', { name: t('member.book.days') })
     .getByRole('radio')
-    .nth(DAY_INDEX)
+    .nth(dayIndex)
     .click();
 
   const row = page
@@ -80,7 +80,7 @@ test('a full class offers the waitlist with your position, and you can leave it'
   const target = (await classesOfTheDay()).find(
     (item) => item.takenSpots > 0 && item.waitlistCount === 0 && item.ownBooking === null,
   );
-  test.skip(!target, 'No class with bookings by others on the picked day in the seed');
+  test.skip(!target, 'No class with bookings by others in the chosen day of the seed');
   if (!target) return;
   filled = { id: target.id, capacity: target.capacity };
   await owner.patch(`/box/classes/${target.id}`, { capacity: target.takenSpots });
@@ -90,7 +90,7 @@ test('a full class offers the waitlist with your position, and you can leave it'
   await page
     .getByRole('radiogroup', { name: t('member.book.days') })
     .getByRole('radio')
-    .nth(DAY_INDEX)
+    .nth(dayIndex)
     .click();
   const row = page
     .getByRole('listitem')
