@@ -32,7 +32,7 @@ export function MarkRow({ icon: Icon, title, meta, value, onSelect }: MarkRowPro
         <MarkMeta>{meta}</MarkMeta>
       </span>
       {value === undefined ? null : (
-        <span className="shrink-0 text-right font-display text-xl font-bold tabular-nums">
+        <span className="max-w-1/2 shrink-0 text-right font-display text-xl leading-tight font-bold text-balance tabular-nums">
           {value}
         </span>
       )}

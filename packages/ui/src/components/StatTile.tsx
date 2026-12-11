@@ -5,12 +5,18 @@ export interface StatTileProps {
   value: ReactNode;
   label: string;
   hint?: ReactNode;
-  /** `md` for long values such as amounts in guaraníes. */
-  size?: 'md' | 'lg';
+  /** `md` for long values such as amounts in guaraníes; `sm` for words that may wrap ("Recogido avanzado"). */
+  size?: 'sm' | 'md' | 'lg';
   /** Puts the label above the value, as in panel KPIs. */
   labelFirst?: boolean;
   className?: string;
 }
+
+const SIZE_CLASSES = {
+  sm: 'text-lg leading-tight',
+  md: 'text-xl whitespace-nowrap sm:text-2xl',
+  lg: 'text-3xl whitespace-nowrap',
+} as const;
 
 /** Big number with a short label ("12 · días de racha"). */
 export function StatTile({
@@ -31,8 +37,8 @@ export function StatTile({
     >
       <span
         className={classNames(
-          'gx-text-gradient font-display leading-none font-bold tracking-tight whitespace-nowrap tabular-nums',
-          size === 'lg' ? 'text-3xl' : 'text-xl sm:text-2xl',
+          'gx-text-gradient font-display leading-none font-bold tracking-tight tabular-nums',
+          SIZE_CLASSES[size],
           labelFirst && 'order-2',
         )}
       >

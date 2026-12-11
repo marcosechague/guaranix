@@ -13,6 +13,16 @@ export interface ProgressExerciseRowProps {
   onSelect?: (() => void) | undefined;
 }
 
+/**
+ * A level name ("Recogido avanzado · 12 s") doesn't fit where a number goes, so
+ * progressions show "Nivel 2/5" big and the level's name in the line below.
+ */
+function headline(exercise: ProgressExercise, best: ProgressEntry): string {
+  if (exercise.measure !== 'level' || best.level === null)
+    return formatProgressValue(exercise, best);
+  return t('progress.levelOf', { number: best.level + 1, total: exercise.levels.length });
+}
+
 /** One exercise with its best mark, for the member's Progreso and the staff's member sheet. */
 export function ProgressExerciseRow({
   exercise,
@@ -27,13 +37,15 @@ export function ProgressExerciseRow({
       title={exercise.name}
       meta={
         <>
-          {latest
-            ? `${t('progress.latest')}: ${formatShortDate(latest.performedOn)}`
-            : t('progress.noEntries')}
+          {exercise.measure === 'level' && best
+            ? formatProgressValue(exercise, best)
+            : latest
+              ? `${t('progress.latest')}: ${formatShortDate(latest.performedOn)}`
+              : t('progress.noEntries')}
           {badge}
         </>
       }
-      value={best ? formatProgressValue(exercise, best) : undefined}
+      value={best ? headline(exercise, best) : undefined}
       onSelect={onSelect}
     />
   );

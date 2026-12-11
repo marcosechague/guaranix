@@ -2229,7 +2229,7 @@
     "deleteLabel": "Borrar la marca del {date}",
     "deleted": "Marca borrada.",
     "byCoach": "Cargada por el coach",
-    "levelOf": "Nivel {number} de {total}",
+    "levelOf": "Nivel {number}/{total}",
     "measure": {
       "load": "Peso × repeticiones",
       "reps": "Repeticiones máximas",

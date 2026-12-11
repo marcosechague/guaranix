@@ -78,6 +78,8 @@ function ExerciseDetail({
   const best = summary?.best;
   const latest = summary?.latest;
   const deleteEntry = useDeleteProgressEntry('me');
+  // Level names are words, not numbers, so they wrap instead of overflowing.
+  const valueSize = exercise.measure === 'level' ? 'sm' : 'md';
   const toast = useToast();
   const points = history.flatMap((entry) => {
     const score = progressScore(exercise.measure, entry);
@@ -112,7 +114,7 @@ function ExerciseDetail({
             {best ? (
               <StatTile
                 labelFirst
-                size="md"
+                size={valueSize}
                 label={t('progress.best')}
                 value={formatProgressValue(exercise, best)}
                 hint={formatShortDate(best.performedOn)}
@@ -121,7 +123,7 @@ function ExerciseDetail({
             {latest ? (
               <StatTile
                 labelFirst
-                size="md"
+                size={valueSize}
                 label={t('progress.latest')}
                 value={formatProgressValue(exercise, latest)}
                 hint={formatShortDate(latest.performedOn)}
@@ -137,36 +139,37 @@ function ExerciseDetail({
               />
             ) : null}
           </div>
-          <Card spacing="compact">
-            <Eyebrow>{t('progress.chartTitle')}</Eyebrow>
-            {points.length >= 2 ? (
-              <ProgressChart
-                className="max-w-xl"
-                points={points}
-                label={t('progress.chartLabel', { exercise: exercise.name })}
+          <div className="grid items-start gap-4 lg:grid-cols-2">
+            <Card spacing="compact">
+              <Eyebrow>{t('progress.chartTitle')}</Eyebrow>
+              {points.length >= 2 ? (
+                <ProgressChart
+                  points={points}
+                  label={t('progress.chartLabel', { exercise: exercise.name })}
+                />
+              ) : (
+                <p className="text-sm text-text-secondary">{t('progress.chartEmpty')}</p>
+              )}
+            </Card>
+            <section className="flex flex-col gap-2.5" aria-labelledby="progress-history">
+              <h2 id="progress-history" className="font-display text-lg font-bold">
+                {t('progress.history')}
+              </h2>
+              <ProgressHistoryList
+                exercise={exercise}
+                entries={[...history].reverse()}
+                bestId={best?.id}
+                canDelete={(entry) => entry.loggedByUserId === null}
+                deleting={deleteEntry.isPending}
+                onDelete={(entry) =>
+                  deleteEntry.mutate(entry.id, {
+                    onSuccess: () => toast.show(t('progress.deleted')),
+                    onError: (error) => toast.show(errorText(error), 'error'),
+                  })
+                }
               />
-            ) : (
-              <p className="text-sm text-text-secondary">{t('progress.chartEmpty')}</p>
-            )}
-          </Card>
-          <section className="flex flex-col gap-2.5" aria-labelledby="progress-history">
-            <h2 id="progress-history" className="font-display text-lg font-bold">
-              {t('progress.history')}
-            </h2>
-            <ProgressHistoryList
-              exercise={exercise}
-              entries={[...history].reverse()}
-              bestId={best?.id}
-              canDelete={(entry) => entry.loggedByUserId === null}
-              deleting={deleteEntry.isPending}
-              onDelete={(entry) =>
-                deleteEntry.mutate(entry.id, {
-                  onSuccess: () => toast.show(t('progress.deleted')),
-                  onError: (error) => toast.show(errorText(error), 'error'),
-                })
-              }
-            />
-          </section>
+            </section>
+          </div>
         </>
       )}
     </>
