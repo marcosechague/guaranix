@@ -13,6 +13,7 @@ export interface UpdateProgramInput {
   description?: string | null | undefined;
   color?: string | null | undefined;
   isActive?: boolean | undefined;
+  bookingRequired?: boolean | undefined;
 }
 
 function translateUniqueViolation(error: unknown): never {

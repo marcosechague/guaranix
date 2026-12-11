@@ -29,6 +29,15 @@ function ActionButton({
       <span className="text-sm font-semibold text-warning">{t('member.book.cancelledClass')}</span>
     );
   }
+  if (!item.bookingRequired) {
+    // Nothing to book: the member comes and checks in at the entrance.
+    return (
+      <span className="flex flex-col items-end text-right">
+        <span className="text-sm font-semibold">{t('member.book.walkIn')}</span>
+        <span className="text-xs text-text-secondary">{t('member.book.walkInHint')}</span>
+      </span>
+    );
+  }
   if (started) {
     return <span className="text-sm text-text-secondary">{t('member.book.past')}</span>;
   }

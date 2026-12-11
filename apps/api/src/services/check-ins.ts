@@ -33,7 +33,12 @@ async function candidateClasses(
 ): Promise<Candidate[]> {
   const opensBy = checkInOpensBy(context.now);
   const rows = await context.transaction
-    .select({ class: classes, programName: programs.name, booking: bookings })
+    .select({
+      class: classes,
+      programName: programs.name,
+      bookingRequired: programs.bookingRequired,
+      booking: bookings,
+    })
     .from(classes)
     .innerJoin(programs, eq(programs.id, classes.programId))
     .leftJoin(bookings, and(eq(bookings.classId, classes.id), eq(bookings.memberId, memberId)))
@@ -61,8 +66,8 @@ function bookedCandidate(candidates: Candidate[], now: Date): Candidate | undefi
 }
 
 /**
- * A member without a booking gets the next class that hasn't started, has a
- * free spot and is covered by their plan. Returns the denial that explains
+ * A member without a booking gets the next class that hasn't started (or one
+ * that doesn't take bookings, until it ends), has a free spot and is covered by their plan. Returns the denial that explains
  * why none worked, most specific first.
  */
 async function walkIn(
@@ -70,7 +75,9 @@ async function walkIn(
   memberId: string,
   candidates: Candidate[],
 ): Promise<{ booked: Candidate } | { reason: CheckInDenial; candidate: Candidate | null }> {
-  const upcoming = candidates.filter((candidate) => candidate.class.startsAt > context.now);
+  const upcoming = candidates.filter(
+    (candidate) => !candidate.bookingRequired || candidate.class.startsAt > context.now,
+  );
   let reason: CheckInDenial = 'no_class_now';
   let reasonClass: Candidate | null = null;
   for (const candidate of upcoming) {
@@ -97,7 +104,7 @@ async function walkIn(
     const booking = await bookClass(
       context,
       { classId: candidate.class.id, memberId },
-      { notify: false },
+      { notify: false, walkIn: true, allowStarted: !candidate.bookingRequired },
     );
     // Someone took the last spot between the count and the booking: undo it all.
     if (booking.status !== 'booked') throw unprocessable('class_full');

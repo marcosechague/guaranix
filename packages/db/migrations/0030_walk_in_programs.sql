@@ -1,0 +1,1 @@
+ALTER TABLE "programs" ADD COLUMN "booking_required" boolean DEFAULT true NOT NULL;

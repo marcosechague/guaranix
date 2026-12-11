@@ -1,5 +1,5 @@
 import { and, asc, count, eq, gte, inArray, max } from 'drizzle-orm';
-import { bookings, classes, members } from '@guaranix/db/schema';
+import { bookings, classes, members, programs } from '@guaranix/db/schema';
 import type { BookingStatus } from '@guaranix/shared/domain';
 import { currentBox } from './box-calendar';
 import { findPlanForClass, type BookingPolicy } from './booking-eligibility';
@@ -42,23 +42,34 @@ function assertBookable(
   context: ServiceContext,
   classRow: ClassRow,
   box: Box,
-  allowStarted: boolean,
+  /** `dropIn`: a member at the door of a class that takes no bookings. */
+  options: { allowStarted: boolean; dropIn: boolean },
 ) {
   if (classRow.status === 'cancelled') throw unprocessable('class_cancelled');
   const startsAt = classRow.startsAt.getTime();
   const now = context.now.getTime();
   if (now >= classRow.endsAt.getTime()) throw unprocessable('class_started');
-  if (now >= startsAt && !(allowStarted && isStaff(context.auth.role))) {
+  const mayJoinStarted = isStaff(context.auth.role) || options.dropIn;
+  if (now >= startsAt && !(options.allowStarted && mayJoinStarted)) {
     throw unprocessable('class_started');
   }
-  // Staff can add someone outside the window (a walk-in, a phone call).
-  if (isStaff(context.auth.role)) return;
+  // Staff can add someone outside the window (a walk-in, a phone call); a class
+  // without bookings has no window.
+  if (isStaff(context.auth.role) || options.dropIn) return;
   if (now < startsAt - box.bookingOpensHoursBefore * 60 * MINUTE_MS) {
     throw unprocessable('booking_not_open');
   }
   if (now > startsAt - box.bookingClosesMinutesBefore * MINUTE_MS) {
     throw unprocessable('booking_closed');
   }
+}
+
+async function bookingRequired(context: ServiceContext, classRow: ClassRow): Promise<boolean> {
+  const [program] = await context.transaction
+    .select({ bookingRequired: programs.bookingRequired })
+    .from(programs)
+    .where(eq(programs.id, classRow.programId));
+  return program?.bookingRequired ?? true;
 }
 
 /** Members book for themselves; staff must say who. */
@@ -102,12 +113,19 @@ async function nextWaitlistPosition(context: ServiceContext, classId: string): P
 export async function bookClass(
   context: ServiceContext,
   input: { classId: string; memberId?: string | undefined },
-  options: { notify?: boolean; allowStarted?: boolean } = {},
+  /** `walkIn`: the member is checking in at the door, not booking ahead. */
+  options: { notify?: boolean; allowStarted?: boolean; walkIn?: boolean } = {},
 ): Promise<BookingRow> {
   const box = await currentBox(context);
   const memberId = await resolveMemberId(context, input.memberId);
   const classRow = await lockClass(context, input.classId);
-  assertBookable(context, classRow, box, options.allowStarted ?? false);
+  const walkIn = options.walkIn ?? false;
+  const required = await bookingRequired(context, classRow);
+  if (!required && !walkIn && !isStaff(context.auth.role)) throw unprocessable('walk_in_only');
+  assertBookable(context, classRow, box, {
+    allowStarted: options.allowStarted ?? false,
+    dropIn: walkIn && !required,
+  });
 
   const [existing] = await context.transaction
     .select()

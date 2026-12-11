@@ -11,6 +11,7 @@ import { CardPaymentsCard } from './CardPaymentsCard';
 import { CheckInModesCard } from './CheckInModesCard';
 import { LocationsCard } from './LocationsCard';
 import { PaymentDetailsCard } from './PaymentDetailsCard';
+import { ProgramsCard } from './ProgramsCard';
 import { SchedulesCard } from './SchedulesCard';
 
 export function SettingsScreen() {
@@ -48,6 +49,7 @@ export function SettingsScreen() {
       ) : (
         <BoxFeaturesCard features={features.data} editable={editable} />
       )}
+      <ProgramsCard editable={editable} />
       <LocationsCard editable={editable} />
       <SchedulesCard editable={editable} />
       {paymentDetails.isPending ? (

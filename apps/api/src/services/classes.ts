@@ -38,6 +38,7 @@ export async function listClasses(
       class: classes,
       programName: programs.name,
       programColor: programs.color,
+      bookingRequired: programs.bookingRequired,
       locationName: locations.name,
     })
     .from(classes)
@@ -71,26 +72,29 @@ export async function listClasses(
           ),
         );
 
-  return rows.map(({ class: classRow, programName, programColor, locationName }) => {
-    const totalFor = (statuses: readonly string[]) =>
-      counts
-        .filter((row) => row.classId === classRow.id && statuses.includes(row.status))
-        .reduce((sum, row) => sum + row.total, 0);
-    const taken = totalFor(SPOT_STATUSES);
-    const own = ownBookings.find((booking) => booking.classId === classRow.id);
-    return {
-      ...classRow,
-      programName,
-      programColor,
-      locationName,
-      takenSpots: taken,
-      spotsLeft: Math.max(classRow.capacity - taken, 0),
-      waitlistCount: totalFor(['waitlisted']),
-      ownBooking: own
-        ? { id: own.id, status: own.status, waitlistPosition: own.waitlistPosition }
-        : null,
-    };
-  });
+  return rows.map(
+    ({ class: classRow, programName, programColor, bookingRequired, locationName }) => {
+      const totalFor = (statuses: readonly string[]) =>
+        counts
+          .filter((row) => row.classId === classRow.id && statuses.includes(row.status))
+          .reduce((sum, row) => sum + row.total, 0);
+      const taken = totalFor(SPOT_STATUSES);
+      const own = ownBookings.find((booking) => booking.classId === classRow.id);
+      return {
+        ...classRow,
+        programName,
+        programColor,
+        bookingRequired,
+        locationName,
+        takenSpots: taken,
+        spotsLeft: Math.max(classRow.capacity - taken, 0),
+        waitlistCount: totalFor(['waitlisted']),
+        ownBooking: own
+          ? { id: own.id, status: own.status, waitlistPosition: own.waitlistPosition }
+          : null,
+      };
+    },
+  );
 }
 
 /** Who is booked or waiting, for the coach's attendance screen. */
