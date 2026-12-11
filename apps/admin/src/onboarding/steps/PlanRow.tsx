@@ -1,6 +1,7 @@
-import { PLAN_KINDS, type PlanKind, type SetupIssue, t } from '@guaranix/shared';
-import { IconButton, MoneyField, SelectField, TextField } from '@guaranix/ui';
+import { PLAN_KINDS, type PlanKind, type SetupIssue, type SetupProgram, t } from '@guaranix/shared';
+import { Card, IconButton, MoneyField, SelectField, TextField } from '@guaranix/ui';
 import { Trash2 } from 'lucide-react';
+import { PlanProgramsPicker } from '../../screens/plans/PlanProgramsField';
 import { IssueNotes } from '../IssueNotes';
 import type { DraftPlan } from '../signup-draft';
 
@@ -18,14 +19,16 @@ function changeKind(plan: DraftPlan, kind: PlanKind): Partial<DraftPlan> {
 
 export interface PlanRowProps {
   plan: DraftPlan;
+  programs: readonly SetupProgram[];
   issues: readonly SetupIssue[];
   onChange: (changes: Partial<DraftPlan>) => void;
   onRemove: () => void;
 }
 
-export function PlanRow({ plan, issues, onChange, onRemove }: PlanRowProps) {
+/** One plan as its own card: name on top, then price and rules, then the classes it covers. */
+export function PlanRow({ plan, programs, issues, onChange, onRemove }: PlanRowProps) {
   return (
-    <li className="flex flex-col gap-3 py-4">
+    <Card as="li" spacing="compact">
       <div className="flex items-end gap-2">
         <TextField
           className="flex-1"
@@ -41,7 +44,7 @@ export function PlanRow({ plan, issues, onChange, onRemove }: PlanRowProps) {
           <Trash2 aria-hidden="true" className="size-5" />
         </IconButton>
       </div>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3">
         <SelectField
           label={t('onboarding.plans.kind')}
           value={plan.kind}
@@ -81,7 +84,12 @@ export function PlanRow({ plan, issues, onChange, onRemove }: PlanRowProps) {
           onChange={(event) => onChange({ durationDays: toNumber(event.target.value) })}
         />
       </div>
+      <PlanProgramsPicker
+        value={plan.programKeys ?? []}
+        onChange={(programKeys) => onChange({ programKeys })}
+        options={programs.map((program) => ({ value: program.key, label: program.name }))}
+      />
       <IssueNotes issues={issues} />
-    </li>
+    </Card>
   );
 }

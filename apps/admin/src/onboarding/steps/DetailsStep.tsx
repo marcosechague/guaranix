@@ -23,7 +23,7 @@ export function DetailsStep({ draft, problems, onChange }: DetailsStepProps) {
           error={problems.name}
           onChange={(event) => onChange({ name: event.target.value })}
         />
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <CitySelectField
             label={t('onboarding.details.city')}
             value={draft.city}

@@ -1953,7 +1953,7 @@
     "back": "Atrás",
     "logout": "Salir",
     "steps": {
-      "type": "Rubro",
+      "type": "Tipo",
       "details": "Datos",
       "schedule": "Horarios",
       "plans": "Planes",
@@ -1961,30 +1961,30 @@
     },
     "type": {
       "title": "¿Qué tipo de centro tenés?",
-      "subtitle": "Te cargamos horarios y planes de ejemplo para que arranques en minutos. Después cambiás lo que quieras.",
+      "subtitle": "Te cargamos clases, horarios y planes de ejemplo para que arranques en minutos. Después cambiás todo lo que quieras.",
       "options": {
         "functional_box": {
-          "title": "Box de CrossFit o funcional",
-          "description": "CrossFit y Open Box, de lunes a sábado."
+          "title": "Box de CrossFit",
+          "description": "CrossFit y Open Box, con WOD del día, timer y marcas personales."
         },
         "gym": {
-          "title": "Gimnasio",
-          "description": "Funcional, calistenia y boxeo, sin WOD de CrossFit."
+          "title": "Gimnasio o centro de entrenamiento",
+          "description": "Varias disciplinas, como calistenia, funcional y boxeo, cada una con sus horarios y planes."
         },
         "pilates_studio": {
           "title": "Estudio de pilates",
-          "description": "Reformer y mat, en grupos chicos."
+          "description": "Reformer y mat, en grupos chicos con cupo."
         },
         "combat_gym": {
           "title": "Boxeo y artes marciales",
-          "description": "Boxeo y kickboxing, mañana y noche."
+          "description": "Boxeo, kickboxing y artes marciales, de mañana y de noche."
         }
       },
-      "sample": "{programs} · {slots} horarios · {plans} planes"
+      "sample": "{slots} horarios y {plans} planes de ejemplo"
     },
     "details": {
       "title": "Contanos de tu box",
-      "subtitle": "Así lo van a ver tus alumnos en la app.",
+      "subtitle": "Así te van a ver tus alumnos en la app.",
       "name": "Nombre del box",
       "namePlaceholder": "Ej.: Box Mburuvicha",
       "nameRequired": "Poné el nombre del box.",
@@ -2011,7 +2011,7 @@
     },
     "schedule": {
       "title": "Tus horarios",
-      "subtitle": "Cada fila es una clase que se repite los días que marques. El cupo es cuántos alumnos entran.",
+      "subtitle": "Cada fila es una clase que se repite los días que marques. Cupo: cuántos alumnos entran por clase.",
       "start": "Hora",
       "duration": "Minutos",
       "capacity": "Cupo",
@@ -2019,11 +2019,11 @@
       "add": "Sumar horario",
       "remove": "Quitar la clase de las {time}",
       "perWeek": "{count} clases por semana",
-      "empty": "Sin horarios. Sumá uno o dejalo vacío si este programa arranca después."
+      "empty": "Sin horarios todavía. Sumá uno, o dejalo vacío si este programa arranca más adelante."
     },
     "plans": {
       "title": "Tus planes",
-      "subtitle": "Son precios de referencia para Gran Asunción. Ajustalos a los tuyos.",
+      "subtitle": "Precios de referencia para Gran Asunción. Ajustalos a los tuyos y elegí qué clases incluye cada plan.",
       "name": "Nombre",
       "kind": "Tipo",
       "price": "Precio",

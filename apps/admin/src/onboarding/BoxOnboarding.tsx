@@ -63,7 +63,7 @@ export function BoxOnboarding() {
 
   return (
     <Page layout="panel" className="pb-28">
-      <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
         <StepHeader step={step} />
         <motion.div
           key={step}
@@ -93,7 +93,7 @@ export function BoxOnboarding() {
           ) : null}
         </motion.div>
       </div>
-      <ActionBar>
+      <ActionBar wide>
         {index > 0 ? (
           <Button variant="ghost" onClick={() => goTo(ONBOARDING_STEPS[index - 1] ?? 'type')}>
             <ArrowLeft aria-hidden="true" className="size-4" />

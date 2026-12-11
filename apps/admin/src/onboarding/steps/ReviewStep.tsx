@@ -16,6 +16,14 @@ export interface ReviewStepProps {
   onFix: (step: OnboardingStep) => void;
 }
 
+/** "Solo Boxeo" for a one-discipline plan; nothing when it covers every class. */
+function programsOf(plan: SignupDraft['plans'][number], draft: SignupDraft): string | null {
+  const names = draft.programs
+    .filter((program) => (plan.programKeys ?? []).includes(program.key))
+    .map((program) => program.name);
+  return names.length > 0 ? t('admin.plans.onlyPrograms', { programs: names.join(', ') }) : null;
+}
+
 const stepOf = (issue: SetupIssue): OnboardingStep =>
   issue.path.startsWith('plans') ? 'plans' : 'schedule';
 
@@ -103,18 +111,23 @@ export function ReviewStep({
         </div>
         <ul className="flex flex-col divide-y divide-divider">
           {draft.plans.map((plan) => (
-            <li key={plan.id} className="flex items-baseline justify-between gap-3 py-2.5">
+            <li key={plan.id} className="flex items-baseline justify-between gap-4 py-3">
               <span className="flex min-w-0 flex-col">
-                <span className="truncate font-medium">{plan.name}</span>
+                <span className="font-medium">{plan.name}</span>
                 <span className="text-sm text-text-secondary">
-                  {planRule({
-                    kind: plan.kind,
-                    classesPerWeek: plan.classesPerWeek ?? null,
-                    classCount: plan.classCount ?? null,
-                  })}
+                  {[
+                    planRule({
+                      kind: plan.kind,
+                      classesPerWeek: plan.classesPerWeek ?? null,
+                      classCount: plan.classCount ?? null,
+                    }),
+                    programsOf(plan, draft),
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
                 </span>
               </span>
-              <span className="font-display font-bold whitespace-nowrap tabular-nums">
+              <span className="font-display text-lg font-bold whitespace-nowrap tabular-nums">
                 {formatGuarani(plan.priceGs)}
               </span>
             </li>

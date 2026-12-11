@@ -138,6 +138,18 @@
       "acceptHint": "Podés crear el gimnasio igual: son cosas raras, no errores.",
       "create": "Crear mi gimnasio",
       "creating": "Creando tu gimnasio…"
+    },
+    "issues": {
+      "programs_name_repeated": "Ya tenés una disciplina con ese nombre.",
+      "slot_unknown_program": "Elegí una disciplina para este horario.",
+      "slot_repeated": "Ya hay una clase de esta disciplina a las {time} esos días.",
+      "plan_unknown_program": "Este plan usa una disciplina que ya no está."
+    },
+    "where": {
+      "program": "Disciplina {name}"
+    },
+    "schedule": {
+      "empty": "Sin horarios todavía. Sumá uno, o dejalo vacío si esta disciplina arranca más adelante."
     }
   }
 }
