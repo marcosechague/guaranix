@@ -21,13 +21,20 @@ export function BottomBar({ as: Element = 'footer', className, ...props }: Botto
 export interface ActionBarProps {
   /** Usually "Atrás" at the start and the main action at the end. */
   children: ReactNode;
+  /** Match a flow laid out at `max-w-5xl` instead of the default `max-w-3xl`. */
+  wide?: boolean;
 }
 
 /** Actions of a step-by-step flow, always within thumb reach. */
-export function ActionBar({ children }: ActionBarProps) {
+export function ActionBar({ children, wide = false }: ActionBarProps) {
   return (
     <BottomBar>
-      <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-6 py-3 md:px-8">
+      <div
+        className={classNames(
+          'mx-auto flex items-center justify-between gap-3 px-6 py-3 md:px-8',
+          wide ? 'max-w-5xl' : 'max-w-3xl',
+        )}
+      >
         {children}
       </div>
     </BottomBar>

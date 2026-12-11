@@ -1,6 +1,6 @@
 import { BOX_TEMPLATES, BUSINESS_TYPES, type BusinessType, t } from '@guaranix/shared';
-import { TileButton } from '@guaranix/ui';
-import { Dumbbell, type LucideIcon, Sparkles, Swords, Users } from 'lucide-react';
+import { Badge, classNames, TileButton } from '@guaranix/ui';
+import { CircleCheck, Dumbbell, type LucideIcon, Sparkles, Swords, Users } from 'lucide-react';
 import { weeklyClassCount } from '../signup-draft';
 
 const ICONS: Record<BusinessType, LucideIcon> = {
@@ -15,10 +15,14 @@ export interface BusinessTypeStepProps {
   onChoose: (businessType: BusinessType) => void;
 }
 
-/** One tap picks the rubro and loads its template; the owner reviews it in the next steps. */
+/** One tap picks the kind of center and loads its template; the owner reviews it next. */
 export function BusinessTypeStep({ value, onChoose }: BusinessTypeStepProps) {
   return (
-    <div role="radiogroup" aria-label={t('onboarding.type.title')} className="grid gap-3">
+    <div
+      role="radiogroup"
+      aria-label={t('onboarding.type.title')}
+      className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4"
+    >
       {BUSINESS_TYPES.map((businessType) => {
         const Icon = ICONS[businessType];
         const template = BOX_TEMPLATES[businessType];
@@ -30,32 +34,42 @@ export function BusinessTypeStep({ value, onChoose }: BusinessTypeStepProps) {
             aria-checked={selected}
             selected={selected}
             onClick={() => onChoose(businessType)}
-            className="flex-row items-center gap-4 p-4"
+            className="gx-card gap-3 p-5"
           >
-            <span
-              aria-hidden="true"
-              className={
-                selected
-                  ? 'flex size-12 shrink-0 items-center justify-center rounded-md bg-accent text-on-accent'
-                  : 'flex size-12 shrink-0 items-center justify-center rounded-md bg-surface-sunken text-text'
-              }
-            >
-              <Icon className="size-6" />
+            <span className="flex w-full items-start justify-between gap-3">
+              <span
+                aria-hidden="true"
+                className={classNames(
+                  'flex size-12 shrink-0 items-center justify-center rounded-md',
+                  selected ? 'gx-button-primary bg-accent text-on-accent' : 'bg-surface-sunken',
+                )}
+              >
+                <Icon className="size-6" strokeWidth={1.75} />
+              </span>
+              {selected ? (
+                <CircleCheck aria-hidden="true" className="size-6 text-accent-strong" />
+              ) : null}
             </span>
-            <span className="flex min-w-0 flex-col gap-0.5">
-              <span className="font-display text-lg font-bold">
+            <span className="flex min-w-0 flex-col gap-1">
+              <span className="font-display text-lg leading-tight font-bold">
                 {t(`onboarding.type.options.${businessType}.title`)}
               </span>
               <span className="text-sm text-text-secondary">
                 {t(`onboarding.type.options.${businessType}.description`)}
               </span>
-              <span className="text-micro text-text-secondary">
-                {t('onboarding.type.sample', {
-                  programs: template.programs.map((program) => program.name).join(' y '),
-                  slots: weeklyClassCount(template.slots),
-                  plans: template.plans.length,
-                })}
-              </span>
+            </span>
+            <span className="mt-auto flex flex-wrap gap-1.5">
+              {template.programs.map((program) => (
+                <Badge key={program.key} tone="outline">
+                  {program.name}
+                </Badge>
+              ))}
+            </span>
+            <span className="text-xs text-text-secondary">
+              {t('onboarding.type.sample', {
+                slots: weeklyClassCount(template.slots),
+                plans: template.plans.length,
+              })}
             </span>
           </TileButton>
         );

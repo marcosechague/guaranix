@@ -44,6 +44,7 @@ export function StepBody(props: StepBodyProps) {
       return (
         <PlansStep
           plans={draft.plans}
+          programs={draft.programs}
           issues={issues}
           onPlansChange={(plans) => onDraftChange({ plans })}
         />
