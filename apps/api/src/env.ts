@@ -5,6 +5,7 @@ import type { PaymentNotifier } from './services/payment-notifier';
 import type { AiProviderFactory } from './services/ai-runtime';
 import type { NotificationJob, NotificationServices } from './services/notifications/queue';
 import type { CaptchaVerifier } from './integrations/captcha';
+import type { DoorRelay } from './integrations/door-relay';
 import type { FileStorage } from './integrations/file-storage';
 import type { GoogleOAuth } from './integrations/google-oauth';
 
@@ -90,6 +91,8 @@ export interface Services {
   paymentNotifier: PaymentNotifier;
   /** Queue, channels and settings for push, Telegram and WhatsApp. */
   notifications: NotificationServices;
+  /** Pulses the wifi relay of a door (Shelly Cloud or a webhook); tests record the calls. */
+  doorRelay: DoorRelay;
 }
 
 export interface AuthenticatedSession {

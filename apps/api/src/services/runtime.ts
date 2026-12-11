@@ -8,6 +8,7 @@ import {
 } from '@guaranix/messaging';
 import type { Bindings, Services } from '../env';
 import { createTurnstileVerifier } from '../integrations/captcha';
+import { createDoorRelay } from '../integrations/door-relay';
 import { createR2FileStorage } from '../integrations/file-storage';
 import { createGoogleOAuth } from '../integrations/google-oauth';
 import { createLoggingPaymentNotifier } from './payment-notifier';
@@ -73,6 +74,7 @@ export function createRuntimeServices(env: Bindings): {
     paymentProviderFactory: createPaymentProvider,
     paymentNotifier: createLoggingPaymentNotifier(),
     notifications: createNotificationServices(env),
+    doorRelay: createDoorRelay(),
   };
   return {
     services,

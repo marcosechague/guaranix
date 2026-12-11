@@ -13,10 +13,17 @@ const API_PREFIX = '/api';
 // (an old hashed bundle, a typo), never a client-side route.
 const LOOKS_LIKE_FILE = /\/[^/]+\.[a-z0-9]+$/i;
 
+/**
+ * ZKTeco turnstiles only take a server address: the `/iclock/...` paths are
+ * fixed in their firmware, so they reach the API as they are (decision 0019).
+ */
+const DEVICE_PATH = /^\/iclock\/[a-z]+(\.aspx)?$/;
+
 export function routeFor(method: string, pathname: string): Route {
   if (pathname === API_PREFIX || pathname.startsWith(`${API_PREFIX}/`)) {
     return { kind: 'api', path: pathname.slice(API_PREFIX.length) || '/' };
   }
+  if (DEVICE_PATH.test(pathname)) return { kind: 'api', path: pathname };
   if (method !== 'GET' && method !== 'HEAD') return { kind: 'not_found' };
   if (LOOKS_LIKE_FILE.test(pathname)) return { kind: 'not_found' };
   for (const prefix of PREFIXED_APPS) {

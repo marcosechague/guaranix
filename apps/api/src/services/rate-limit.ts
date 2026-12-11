@@ -21,6 +21,8 @@ export const RATE_LIMITS = {
   aiImportByUser: { name: 'ai-import:user', limit: 5, windowSeconds: 60 },
   brodiByUser: { name: 'brodi:user', limit: 10, windowSeconds: 60 },
   paymentLinkByIp: { name: 'payment-link:ip', limit: 60, windowSeconds: 15 * 60 },
+  // A turnstile's serial is its only identity: slow down anyone trying serials until one answers.
+  unknownDeviceByIp: { name: 'unknown-device:ip', limit: 20, windowSeconds: 15 * 60 },
 } as const satisfies Record<string, RateLimitRule>;
 
 export interface RateLimitResult {

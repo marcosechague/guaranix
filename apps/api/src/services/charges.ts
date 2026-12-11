@@ -109,6 +109,23 @@ export async function overdueOwedBy(
   return balances.reduce((total, charge) => total + charge.outstandingGs, 0);
 }
 
+/** Overdue debt of every member who has some, for checks over the whole box at once. */
+export async function overdueByMember(
+  context: ServiceContext,
+  today: string,
+): Promise<Map<string, number>> {
+  const rows = await context.transaction
+    .select()
+    .from(charges)
+    .where(and(eq(charges.status, 'open'), lt(charges.dueOn, today)));
+  const owed = new Map<string, number>();
+  for (const charge of await withBalances(context, rows)) {
+    if (charge.outstandingGs === 0) continue;
+    owed.set(charge.memberId, (owed.get(charge.memberId) ?? 0) + charge.outstandingGs);
+  }
+  return owed;
+}
+
 export async function createCharge(
   context: ServiceContext,
   input: ChargeInput,
