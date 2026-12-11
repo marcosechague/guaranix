@@ -1,5 +1,5 @@
 import { t } from '@guaranix/shared';
-import { classNames } from '@guaranix/ui';
+import { BottomBar, classNames } from '@guaranix/ui';
 import { NavLink } from 'react-router';
 import { useBoxClock } from '@guaranix/ui/data';
 import { NAV_ITEMS, navItemsFor } from './nav-items';
@@ -10,10 +10,7 @@ const NAV_ITEMS_FULL = NAV_ITEMS.length;
 export function TabBar() {
   const items = navItemsFor(useBoxClock().workoutsEnabled);
   return (
-    <nav
-      aria-label={t('member.nav.label')}
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 pb-safe backdrop-blur md:hidden"
-    >
+    <BottomBar as="nav" aria-label={t('member.nav.label')} className="md:hidden">
       <ul
         className={classNames(
           'mx-auto grid max-w-md',
@@ -39,6 +36,6 @@ export function TabBar() {
           </li>
         ))}
       </ul>
-    </nav>
+    </BottomBar>
   );
 }

@@ -17,8 +17,8 @@ const baseClasses =
   'disabled:pointer-events-none disabled:opacity-50';
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: 'bg-accent text-on-accent hover:bg-accent-hover',
-  secondary: 'border border-border bg-surface text-text hover:bg-surface-sunken',
+  primary: 'gx-button-primary bg-accent text-on-accent hover:brightness-105',
+  secondary: 'gx-button-raised border border-border bg-surface text-text hover:bg-surface-sunken',
   ghost: 'text-text hover:bg-surface',
   inverse: 'bg-text text-background hover:bg-text-soft',
   danger: 'bg-warning text-background hover:opacity-90',

@@ -13,7 +13,7 @@ export interface CardProps extends HTMLAttributes<HTMLElement> {
 
 const spacingClasses = { compact: 'gap-2', regular: 'gap-4' } as const;
 const variantClasses = {
-  raised: 'rounded-xl border border-border bg-surface p-5',
+  raised: 'gx-card rounded-xl border border-border bg-surface p-5',
   nested: 'gap-3 rounded-lg border border-border p-4',
 } as const;
 

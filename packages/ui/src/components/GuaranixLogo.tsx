@@ -1,8 +1,5 @@
 import { t } from '@guaranix/shared';
-import markPng from '../assets/gx-mark.png';
-import markWebp from '../assets/gx-mark.webp';
-import wordmarkPng from '../assets/guaranix-wordmark.png';
-import wordmarkWebp from '../assets/guaranix-wordmark.webp';
+import { useId } from 'react';
 import { classNames } from '../lib/class-names';
 
 export type GuaranixLogoVariant = 'tagline' | 'wordmark' | 'mark';
@@ -10,53 +7,99 @@ export type GuaranixLogoVariant = 'tagline' | 'wordmark' | 'mark';
 export interface GuaranixLogoProps {
   /**
    * `tagline` for brand moments (login, sign-up), `wordmark` for headers and
-   * menus, `mark` (the GX icon) for collapsed menus and tight spots.
+   * menus, `mark` (the X tile) for collapsed menus and tight spots.
    */
   variant?: GuaranixLogoVariant;
   size?: 'small' | 'regular' | 'large';
   className?: string;
 }
 
-const HEIGHTS = {
-  small: 'h-4',
-  regular: 'h-6',
-  large: 'h-10',
+const WORDMARK_SIZES = {
+  small: 'gx-wordmark-small',
+  regular: 'text-xl',
+  large: 'gx-wordmark-large',
+} as const;
+
+/** Artwork, not copy: the logo's letters stay the same in every language. */
+const WORDMARK_LETTERS = 'GUARANI';
+
+const MARK_SIZES = {
+  small: 'size-8',
+  regular: 'size-10',
+  large: 'size-16',
 } as const;
 
 /**
- * The GuaraniX logo. The artwork is steel and lime on black, so on light
- * surfaces it sits on a dark chip; on dark ones it goes on the surface itself.
- * The tagline is live text: in the artwork it is too small to read at app sizes.
- * Brodi is the assistant, never the logo.
+ * The X of the logo: a lime stroke crossing a stroke in the text color, with the
+ * lime one on top. Vector, so it stays sharp at every size and follows the theme.
+ */
+function LogoX({ className }: { className?: string }) {
+  const gradient = `gx-logo-lime-${useId()}`;
+  return (
+    <svg viewBox="0 0 112 100" aria-hidden="true" className={className}>
+      <defs>
+        <linearGradient id={gradient} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" style={{ stopColor: 'var(--gx-logo-lime-from)' }} />
+          <stop offset="0.55" style={{ stopColor: 'var(--gx-logo-lime-mid)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--gx-logo-lime-to)' }} />
+        </linearGradient>
+      </defs>
+      <path d="M112 0H82L0 100h30z" fill="currentColor" />
+      <path d="M0 0h30l82 100H82z" fill={`url(#${gradient})`} />
+    </svg>
+  );
+}
+
+function LogoMark({ size }: { size: keyof typeof MARK_SIZES }) {
+  return (
+    <span
+      className={classNames(
+        'gx-logo-tile flex shrink-0 items-center justify-center',
+        MARK_SIZES[size],
+      )}
+    >
+      <LogoX className="w-1/2" />
+    </span>
+  );
+}
+
+function Wordmark({ size }: { size: keyof typeof WORDMARK_SIZES }) {
+  return (
+    <span
+      className={classNames(
+        'gx-wordmark inline-flex items-center leading-none text-text',
+        WORDMARK_SIZES[size],
+      )}
+    >
+      {WORDMARK_LETTERS}
+      <LogoX className="gx-wordmark-x" />
+    </span>
+  );
+}
+
+/**
+ * The GuaraniX logo, drawn with live text and SVG so it reads on both themes
+ * without a backing chip. The tagline is live text too. Brodi is the assistant,
+ * never the logo.
  */
 export function GuaranixLogo({
   variant = 'wordmark',
   size = 'regular',
   className,
 }: GuaranixLogoProps) {
-  const isMark = variant === 'mark';
   return (
     <span
-      className={classNames(
-        'inline-flex shrink-0 flex-col items-center gap-1 rounded-md bg-text dark:bg-transparent',
-        size === 'large' ? 'px-4 py-3 dark:p-0' : 'px-2 py-1 dark:p-0',
-        className,
-      )}
+      role="img"
+      aria-label={t('app.name')}
+      className={classNames('inline-flex shrink-0 flex-col items-center gap-3', className)}
     >
-      <picture className={HEIGHTS[size]}>
-        <source srcSet={isMark ? markWebp : wordmarkWebp} type="image/webp" />
-        <img
-          src={isMark ? markPng : wordmarkPng}
-          alt={t('app.name')}
-          className="h-full w-auto"
-          decoding="async"
-        />
-      </picture>
+      {/* Brand moments lead with the X tile, like an app icon over its name. */}
+      {variant === 'tagline' ? <LogoMark size={size} /> : null}
+      {variant === 'mark' ? <LogoMark size={size} /> : <Wordmark size={size} />}
       {variant === 'tagline' ? (
         <span
           className={classNames(
-            // Light text on the light theme's dark chip.
-            'font-display font-semibold tracking-widest text-surface-sunken uppercase dark:text-text-secondary',
+            'gx-tagline font-medium text-text-secondary uppercase',
             size === 'large' ? 'text-micro' : 'text-tiny',
           )}
         >

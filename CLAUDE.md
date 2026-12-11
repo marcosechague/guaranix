@@ -78,15 +78,16 @@ Cada pantalla se arma con `Page` (layout `mobile`, `panel` o `centered`), `PageH
 ### Identidad
 
 - Marca: **GuaraniX**. Asistente/mascota: **Brodi** (una pesa rusa con vincha, entrenada y simpática). Imagen en `packages/ui/src/assets/` (componente `<Brodi />`); original en `docs/brand/`.
-- **Logo**: siempre con `<GuaranixLogo />` de `packages/ui`, nunca la imagen suelta. Variantes: `tagline` (logo con el slogan, para login y registro del box), `wordmark` (sin slogan: menús, encabezados, todo lo chico) y `mark` (el ícono GX: menú colapsado o poco espacio). El slogan es texto, no imagen, para que se lea en tamaños chicos. En modo claro el logo va sobre una pastilla oscura (el acero no se ve sobre blanco). Brodi es el asistente, **nunca el logo**.
-- Originales del logo e ícono en `docs/brand/`. Los recortes sin fondo, favicons, íconos de la PWA (incluido el maskable), `apple-touch-icon` y pantallas de inicio de iOS de las tres apps se generan con `python3 scripts/brand/generate-brand-assets.py` (necesita Pillow); no se editan a mano.
+- **Logo**: siempre con `<GuaranixLogo />` de `packages/ui`, nunca la imagen suelta. Es vectorial: "GUARANI" en Archivo expandida más la X (un trazo lima cruzando uno del color del texto), así se ve nítido en los dos modos sin pastilla de fondo. Variantes: `tagline` (la baldosa con la X, el logo y el slogan, para login y registro del box), `wordmark` (sin slogan: menús, encabezados, todo lo chico) y `mark` (la baldosa con la X: menú colapsado o poco espacio). El slogan es texto, no imagen. Brodi es el asistente, **nunca el logo** (ver `docs/decisions/0019`).
+- La X está en `docs/brand/guaranix-x.svg`. Los originales en PNG se dibujan con `node scripts/brand/render-brand-originals.mjs`, y los favicons, íconos de la PWA (incluido el maskable), `apple-touch-icon`, pantallas de inicio de iOS y el logo de la tarjeta para compartir se generan con `python3 scripts/brand/generate-brand-assets.py` (necesita Pillow); no se editan a mano.
 - Colores base (tokens en `packages/ui/src/tokens`, expuestos a Tailwind en `packages/ui/src/styles/theme.css`):
-  - Fondo oscuro `#0E0F11`, superficie `#17181B`, borde `#2A2C30`
-  - Texto `#F4F5F2`, texto secundario `#A3A69E`
+  - Fondo oscuro `#0A0B0D`, superficie `#141518`, borde `#26282D`
+  - Texto `#F5F6F2`, texto secundario `#9FA39A`
   - Acento lima `#D9F24A` (acción principal, estados activos)
   - Éxito `#6EE7A0`, alerta `#FF8A5B`
   - Modo claro y oscuro con los mismos tokens (`data-theme` en `<html>`). La app del alumno y el panel del box siguen al sistema y cada usuario puede elegir en Perfil/Cuenta o con el botón del menú (`useTheme`, `ThemePicker`, `ThemeToggleButton` en `packages/ui`). Platform sigue en claro.
-- Tipografía: **Space Grotesk** para títulos y números grandes, **Inter** para texto.
+- Tipografía: **Archivo** en su corte expandido (`font-display`, `font-stretch: 112%`) para títulos y números grandes, **Geist** para texto. El `₲` sale de Inter en las dos (`fonts.ts`), porque Geist no lo tiene y el de Archivo parece una G.
+- Efectos (clases `gx-*` en `theme.css`, que respetan el acento del box): brillo suave del acento detrás de cada pantalla, tarjetas con borde fino, reflejo arriba y sombra (`Card`, `StatTile`), botón principal iluminado (`gx-button-primary`), menús y barras esmerilados (`gx-glass`) y el ítem activo del menú con un tinte lima (`gx-nav-active`). Las tarjetas entran una tras otra (`gx-rise`, hasta 150 ms de retraso). Nada de esto se arma con clases sueltas en una pantalla: si falta un efecto, va a `theme.css`.
 - Cada box puede cambiar el color de acento y subir su logo (white-label liviano).
 
 ### Principios

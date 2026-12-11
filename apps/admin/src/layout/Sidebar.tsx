@@ -41,7 +41,7 @@ function SidebarLink({
           'transition-press active:scale-98',
           collapsed ? 'justify-center px-0' : 'px-3',
           isActive
-            ? 'bg-text text-background'
+            ? 'gx-nav-active text-text'
             : 'text-text-soft hover:bg-surface-sunken hover:text-text',
         )
       }
@@ -60,7 +60,7 @@ export function Sidebar() {
   return (
     <aside
       className={classNames(
-        'sticky top-0 hidden h-dvh shrink-0 flex-col gap-6 border-r border-border bg-surface py-6 md:flex',
+        'sticky top-0 hidden h-dvh shrink-0 flex-col gap-6 gx-glass border-r border-border py-6 md:flex',
         collapsed ? 'w-20 px-3' : 'w-64 px-4',
       )}
     >

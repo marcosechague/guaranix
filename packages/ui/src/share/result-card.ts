@@ -1,6 +1,7 @@
 import brodiUrl from '../assets/brodi.png';
 import wordmarkUrl from '../assets/guaranix-wordmark.png';
 import { darkColors } from '../tokens/colors';
+import { fontFamilies } from '../tokens/typography';
 
 /** Everything on the card comes in already translated and formatted. */
 export interface ResultCardContent {
@@ -18,8 +19,8 @@ export interface ResultCardContent {
 export const CARD_WIDTH = 1080;
 export const CARD_HEIGHT = 1920;
 const MARGIN = 96;
-const DISPLAY_FONT = "'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif";
-const TEXT_FONT = "'Inter Variable', Inter, system-ui, sans-serif";
+const DISPLAY_FONT = fontFamilies.display;
+const TEXT_FONT = fontFamilies.sans;
 
 function loadImage(url: string): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {

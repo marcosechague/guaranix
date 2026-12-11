@@ -23,7 +23,7 @@ export function BottomBarTabContent({ icon: Icon, label, active }: BottomBarTabC
       <span
         className={classNames(
           'flex h-7 w-12 items-center justify-center rounded-pill',
-          active && 'bg-accent text-on-accent',
+          active && 'gx-button-primary bg-accent text-on-accent',
         )}
       >
         <Icon aria-hidden="true" size={19} strokeWidth={1.75} />
