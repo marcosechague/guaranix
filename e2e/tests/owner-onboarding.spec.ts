@@ -33,3 +33,35 @@ test('a new owner signs up and creates their box in five steps', async ({ page }
   ).toBeVisible();
   await expect(page.getByText(boxName).first()).toBeVisible();
 });
+
+test('a gym owner signs up with gym wording and without the WOD', async ({ page }) => {
+  const stamp = Date.now();
+  const gymName = `Gimnasio E2E ${stamp}`;
+  await page.goto(APPS.admin);
+  await page.getByRole('button', { name: t('auth.login.signupLink') }).click();
+  await page.getByLabel(t('auth.signup.fullName')).fill('Hugo Duarte');
+  await page.getByLabel('Email').fill(`gym-${stamp}@e2e.guaranix.test`);
+  await page.getByLabel('Contraseña').fill('una frase larga y segura');
+  await page.getByRole('button', { name: t('auth.signup.submit') }).click();
+
+  await page
+    .getByRole('radio', { name: new RegExp(t('onboarding.type.options.gym.title')) })
+    .click();
+  // From here on the steps say "gimnasio", like the panel will.
+  await page.getByLabel('Nombre del gimnasio').fill(gymName);
+  await expect(page.getByText(t('onboarding.details.name'))).toBeHidden();
+  for (const step of [3, 4]) {
+    await page.getByRole('button', { name: t('onboarding.next') }).click();
+    await expect(
+      page.getByText(t('onboarding.stepCount', { current: step, total: 5 })),
+    ).toBeVisible();
+  }
+  await page.getByRole('button', { name: t('onboarding.next') }).click();
+  await page.getByRole('button', { name: 'Crear mi gimnasio' }).click();
+
+  await expect(
+    page.getByRole('heading', { name: t('admin.home.greeting', { name: 'Hugo' }) }),
+  ).toBeVisible();
+  await expect(page.getByRole('link', { name: t('admin.nav.classes') }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: t('admin.nav.wod') })).toHaveCount(0);
+});
