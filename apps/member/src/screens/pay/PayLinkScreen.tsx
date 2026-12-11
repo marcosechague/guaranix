@@ -53,7 +53,7 @@ function PayLink({ token }: { token: string }) {
 
   return (
     <Page layout="mobile">
-      <GuaranixLogo />
+      <GuaranixLogo variant="lockup" />
       <PageHeader
         title={data ? data.boxName : t('member.pay.title')}
         subtitle={data ? t('member.pay.greeting', { name: data.firstName }) : undefined}

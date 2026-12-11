@@ -304,23 +304,27 @@
 /* Logo. Live text in Archivo's widest cut, with the vector X. */
 .gx-wordmark {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 300;
   font-stretch: 125%;
-  letter-spacing: -0.035em;
+  letter-spacing: 0.12em;
 }
+/* At menu size the light cut gets too faint, so it gains a little weight. */
 .gx-wordmark-small {
   font-size: 0.9375rem;
+  font-weight: 400;
 }
 .gx-wordmark-large {
-  font-size: 2.125rem;
+  font-size: 2rem;
 }
+/* The bold X closes the light letters; the I's tracking already spaces it. */
 .gx-wordmark-x {
   height: 0.72em;
   width: auto;
-  margin-left: 0.06em;
 }
 .gx-tagline {
-  letter-spacing: 0.2em;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-wrap: balance;
 }
 .gx-logo-tile {
   border-radius: 28%;
