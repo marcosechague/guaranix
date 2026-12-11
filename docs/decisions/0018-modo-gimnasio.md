@@ -21,8 +21,6 @@ Gimnasios con calistenia, boxeo u otras clases quieren GuaraniX para reservas, c
 - Un alumno no puede reservar una clase sin reserva (`walk_in_only`); en la app aparece como "Sin reserva · Vení directo". El staff sí puede anotar a alguien.
 - En la entrada (tablet o QR de la pared) el alumno que llega sin reserva entra a esa clase aunque ya haya empezado, hasta que termina, con las mismas reglas: cuota al día, plan que cubra la clase y lugar libre. Para las clases con reserva no cambia nada: sin reserva solo entra a una que todavía no empezó.
 
-
-
 - Las notificaciones (push, WhatsApp) usan el nombre del box, no la palabra, así que no cambian; si algún texto nuevo del servidor dice "box", hay que sumar su versión para gimnasios.
 - Platform sigue diciendo "box" (es la pantalla del equipo de GuaraniX).
 - Un texto nuevo del panel o la app que diga "box" tiene que sumar su versión en `es-PY.gym.json`.
