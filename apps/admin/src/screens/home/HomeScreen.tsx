@@ -44,7 +44,7 @@ export function HomeScreen() {
         }
       />
       <KpiRow showMoney={canManage(role)} />
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <TodayClassesCard className="lg:col-span-2" />
         <div className="flex flex-col gap-6">
           {canManage(role) ? <BrodiHomeCard /> : null}

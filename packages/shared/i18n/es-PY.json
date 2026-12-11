@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "GuaraniX",
-    "tagline": "Gestión para boxes y entrenamiento"
+    "tagline": "Gestión de centros de entrenamiento"
   },
   "common": {
     "chooseCity": "Elegí la ciudad",
@@ -1803,7 +1803,7 @@
       "plan_weekly_above_unlimited": "Este plan sale más que el ilimitado.",
       "plan_pack_above_drop_in": "Cada clase del pack sale más que la clase suelta."
     },
-    "eyebrow": "Creá tu box",
+    "eyebrow": "Creá tu centro",
     "stepCount": "Paso {current} de {total}",
     "next": "Siguiente",
     "back": "Atrás",

@@ -1,13 +1,17 @@
 {
   "member": {
-    "home": { "planMissingMeta": "Pasá por recepción o hablá con el gimnasio." },
+    "home": {
+      "planMissingMeta": "Pasá por recepción o hablá con el gimnasio."
+    },
     "cards": {
       "unavailableTitle": "Tu gimnasio todavía no cobra con tarjeta",
       "consent": "Autorizo a mi gimnasio a cobrar mis cuotas de esta tarjeta cada vez que vencen. Puedo quitarla cuando quiera.",
       "safety": "Los datos de la tarjeta se cargan en el formulario seguro de Bancard. GuaraniX y tu gimnasio nunca los ven.",
       "autopayOffHint": "Tu gimnasio todavía no activó el débito automático. Cuando lo active, tu cuota se va a cobrar de esta tarjeta."
     },
-    "checkIn": { "qrLabel": "Código QR para entrar al gimnasio" },
+    "checkIn": {
+      "qrLabel": "Código QR para entrar al gimnasio"
+    },
     "wallCheckIn": {
       "locatingHint": "Usamos tu ubicación una sola vez para confirmar que estás en el gimnasio. No la guardamos.",
       "position": {
@@ -18,16 +22,24 @@
     }
   },
   "admin": {
-    "home": { "title": "Panel del gimnasio" },
-    "members": { "subtitle": "{count} alumnos en el gimnasio" },
-    "plans": { "subtitle": "Lo que vendés en el gimnasio" },
+    "home": {
+      "title": "Panel del gimnasio"
+    },
+    "members": {
+      "subtitle": "{count} alumnos en el gimnasio"
+    },
+    "plans": {
+      "subtitle": "Lo que vendés en el gimnasio"
+    },
     "classes": {
       "attendanceOff": "Este gimnasio no usa la lista del coach. La asistencia se marca en la entrada o con el QR de la pared."
     },
     "settings": {
       "title": "Ajustes del gimnasio",
       "bookingHint": "Estas reglas valen para todos los alumnos del gimnasio.",
-      "cards": { "ownerConnects": "Solo el dueño del gimnasio puede conectar la cuenta de cobro." },
+      "cards": {
+        "ownerConnects": "Solo el dueño del gimnasio puede conectar la cuenta de cobro."
+      },
       "checkIn": {
         "wallQrHint": "El alumno escanea el cartel con su celular. Solo cuenta si está en el gimnasio y en horario de clase.",
         "radiusHint": "Cargá la ubicación de cada sede en Sedes. 150 m alcanza para la mayoría de los gimnasios."
@@ -47,12 +59,18 @@
         "missingHint": "Estos planes aparecen en el archivo pero no existen en el gimnasio. Crealos y volvemos a revisar.",
         "nothingNew": "No hay nada nuevo para importar: todos estos alumnos, planes y saldos ya están en el gimnasio."
       },
-      "done": { "title": "Listo, ya están en el gimnasio" },
+      "done": {
+        "title": "Listo, ya están en el gimnasio"
+      },
       "ai": {
         "privacy": "Solo enviamos el archivo al proveedor de IA, sin otros datos del gimnasio. Nada se guarda hasta que confirmes."
       }
     },
-    "checkIn": { "reasons": { "member_inactive": "Tu cuenta en el gimnasio está dada de baja." } },
+    "checkIn": {
+      "reasons": {
+        "member_inactive": "Tu cuenta en el gimnasio está dada de baja."
+      }
+    },
     "brodi": {
       "subtitle": "Preguntale lo que quieras saber de tu gimnasio: cobros, alumnos, asistencia.",
       "readOnly": "Brodi solo mira los datos de tu gimnasio, no cambia nada.",
@@ -104,6 +122,22 @@
       "qrAlt": "Código QR para pagar al gimnasio",
       "noTransfer": "El gimnasio todavía no cargó su cuenta. Consultá en recepción.",
       "noQr": "El gimnasio todavía no subió su QR. Consultá en recepción o pagá por transferencia."
+    }
+  },
+  "onboarding": {
+    "details": {
+      "title": "Contanos de tu gimnasio",
+      "name": "Nombre del gimnasio",
+      "namePlaceholder": "Ej.: Gimnasio Mburuvicha",
+      "nameRequired": "Poné el nombre del gimnasio.",
+      "phone": "WhatsApp del gimnasio"
+    },
+    "review": {
+      "title": "Revisá y creá tu gimnasio",
+      "errorsTitle": "Antes de crear tu gimnasio, corregí esto",
+      "acceptHint": "Podés crear el gimnasio igual: son cosas raras, no errores.",
+      "create": "Crear mi gimnasio",
+      "creating": "Creando tu gimnasio…"
     }
   }
 }
