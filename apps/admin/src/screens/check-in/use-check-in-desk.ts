@@ -1,4 +1,4 @@
-import type { EntranceResult } from '@guaranix/shared';
+import type { DoorOpenOutcome, EntranceResult } from '@guaranix/shared';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useCheckIn } from '../../api/mutations';
 
@@ -11,7 +11,7 @@ const RECENT_LIMIT = 8;
 export type DeskState =
   | { kind: 'waiting' }
   | { kind: 'checking' }
-  | { kind: 'result'; result: EntranceResult }
+  | { kind: 'result'; result: EntranceResult; door: DoorOpenOutcome | null }
   | { kind: 'error'; error: unknown };
 
 export interface RecentEntry {
@@ -19,8 +19,11 @@ export interface RecentEntry {
   result: EntranceResult;
 }
 
-/** Turns camera reads into check-ins, one at a time, and keeps the last few on screen. */
-export function useCheckInDesk() {
+/**
+ * Turns camera reads into check-ins, one at a time, and keeps the last few on
+ * screen. With a door chosen, a yes also opens it.
+ */
+export function useCheckInDesk(doorId: string | null) {
   const checkIn = useCheckIn();
   const [state, setState] = useState<DeskState>({ kind: 'waiting' });
   const [recent, setRecent] = useState<RecentEntry[]>([]);
@@ -41,18 +44,21 @@ export function useCheckInDesk() {
       busy.current = true;
       lastPass.current = { pass, at: now };
       setState({ kind: 'checking' });
-      checkIn.mutate(pass, {
-        onSuccess: (result) => {
-          setState({ kind: 'result', result });
-          setRecent((entries) => [{ at: Date.now(), result }, ...entries].slice(0, RECENT_LIMIT));
+      checkIn.mutate(
+        { pass, doorId },
+        {
+          onSuccess: ({ result, door }) => {
+            setState({ kind: 'result', result, door });
+            setRecent((entries) => [{ at: Date.now(), result }, ...entries].slice(0, RECENT_LIMIT));
+          },
+          onError: (error) => setState({ kind: 'error', error }),
+          onSettled: () => {
+            busy.current = false;
+          },
         },
-        onError: (error) => setState({ kind: 'error', error }),
-        onSettled: () => {
-          busy.current = false;
-        },
-      });
+      );
     },
-    [checkIn],
+    [checkIn, doorId],
   );
 
   return { state, recent, onCode };

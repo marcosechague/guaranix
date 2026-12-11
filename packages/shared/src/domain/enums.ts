@@ -60,6 +60,17 @@ export const CHARGE_STATUSES = ['open', 'paid', 'void'] as const;
 export const PAYMENT_METHODS = ['cash', 'bank_transfer', 'qr', 'card'] as const;
 export const PAYMENT_STATUSES = ['pending_review', 'confirmed', 'rejected', 'refunded'] as const;
 
+/** How a turnstile or door talks to GuaraniX (decision 0019). */
+export const ACCESS_DOOR_KINDS = ['zkteco', 'relay'] as const;
+/** What a relay door calls to pulse its relay. */
+export const RELAY_PROVIDERS = ['shelly_cloud', 'webhook'] as const;
+/** ZKTeco firmware speaks one of two dialects: access control or time attendance. */
+export const ZKTECO_DIALECTS = ['acc', 'att'] as const;
+export const ACCESS_DIRECTIONS = ['in', 'out', 'unknown'] as const;
+/** Who decided a pass: the turnstile itself, the entrance tablet, or staff with the open button. */
+export const ACCESS_EVENT_SOURCES = ['device', 'entrance', 'manual'] as const;
+export const ACCESS_COMMAND_STATUSES = ['pending', 'sent', 'done', 'failed'] as const;
+
 /** Paid extras a GuaraniX plan includes, each overridable per box from the superadmin. */
 export const FEATURE_FLAGS = ['ai_import', 'whatsapp', 'card_payments', 'brodi'] as const;
 /** Push and Telegram are free; WhatsApp costs per message, so it is a plan feature with a quota. */
@@ -126,6 +137,12 @@ export type ChargeStatus = (typeof CHARGE_STATUSES)[number];
 export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
 export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];
 export type FeatureFlag = (typeof FEATURE_FLAGS)[number];
+export type AccessDoorKind = (typeof ACCESS_DOOR_KINDS)[number];
+export type RelayProvider = (typeof RELAY_PROVIDERS)[number];
+export type ZktecoDialect = (typeof ZKTECO_DIALECTS)[number];
+export type AccessDirection = (typeof ACCESS_DIRECTIONS)[number];
+export type AccessEventSource = (typeof ACCESS_EVENT_SOURCES)[number];
+export type AccessCommandStatus = (typeof ACCESS_COMMAND_STATUSES)[number];
 export type BrodiMessageRole = (typeof BRODI_MESSAGE_ROLES)[number];
 export type BrodiSummarySource = (typeof BRODI_SUMMARY_SOURCES)[number];
 export type NotificationChannel = (typeof NOTIFICATION_CHANNELS)[number];

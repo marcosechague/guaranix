@@ -41,6 +41,7 @@ const SCREENS = {
       '/cobros',
       '/planes',
       '/ajustes',
+      '/accesos',
       '/importar',
       '/brodi',
       '/cuenta',

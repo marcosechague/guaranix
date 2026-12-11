@@ -4,10 +4,13 @@ import { useBoxClock } from '@guaranix/ui/data';
 import { SwitchCamera, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
+import { useAccessDoors } from '../../api/access';
 import { CheckInStatusPanel } from './CheckInStatusPanel';
+import { EntranceDoorBar } from './EntranceDoorBar';
 import { RecentCheckIns } from './RecentCheckIns';
 import { playEntranceFeedback } from './entrance-feedback';
 import { useCheckInDesk } from './use-check-in-desk';
+import { useEntranceDoor } from './use-entrance-door';
 import { type ScannerStatus, useQrScanner } from './use-qr-scanner';
 
 function CameraProblem({ status, onRetry }: { status: ScannerStatus; onRetry: () => void }) {
@@ -35,7 +38,13 @@ export function CheckInScreen() {
   const videoRef = useRef<HTMLVideoElement>(null);
   // A tablet on a stand faces the people coming in: the front camera by default.
   const [facing, setFacing] = useState<'user' | 'environment'>('user');
-  const desk = useCheckInDesk();
+  const doors = useAccessDoors();
+  const [storedDoorId, setDoorId] = useEntranceDoor();
+  // A door deleted or switched off since this tablet chose it opens nothing.
+  const doorId = doors.data?.some((door) => door.id === storedDoorId && door.isActive)
+    ? storedDoorId
+    : null;
+  const desk = useCheckInDesk(doorId);
   const scanner = useQrScanner(videoRef, facing, desk.onCode);
   useWakeLock(true);
 
@@ -79,6 +88,9 @@ export function CheckInScreen() {
           <CameraProblem status={scanner.status} onRetry={scanner.retry} />
         </div>
         <div className="flex flex-col gap-5">
+          {doors.data ? (
+            <EntranceDoorBar doors={doors.data} doorId={doorId} onDoorChange={setDoorId} />
+          ) : null}
           <CheckInStatusPanel state={desk.state} />
           <RecentCheckIns entries={desk.recent} />
         </div>

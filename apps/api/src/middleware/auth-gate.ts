@@ -26,6 +26,11 @@ export const PUBLIC_ROUTES = new Set([
  * card processor's signature, checked first thing in its handler.
  */
 export const WEBHOOK_ROUTES = new Set(['POST /integrations/telegram/webhook']);
+/**
+ * ZKTeco controllers (`/iclock/cdata`, `/iclock/getrequest.aspx`, …): no
+ * browser, no cookie. The handler finds the door by the device's serial.
+ */
+const DEVICE_ROUTE = /^(GET|POST) \/iclock\/[a-z]+(\.aspx)?$/;
 /** Card processor confirmations, one URL per box account. Exact shape, so nothing else slips in. */
 const PAYMENT_WEBHOOK = /^POST \/webhooks\/payments\/[0-9a-f-]{36}$/;
 
@@ -45,7 +50,7 @@ const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 export const authGate: MiddlewareHandler<AppEnv> = async (context, next) => {
   const method = context.req.method;
   const route = `${method} ${context.req.path}`;
-  if (WEBHOOK_ROUTES.has(route) || PAYMENT_WEBHOOK.test(route)) {
+  if (WEBHOOK_ROUTES.has(route) || PAYMENT_WEBHOOK.test(route) || DEVICE_ROUTE.test(route)) {
     context.set('session', null);
     return next();
   }
