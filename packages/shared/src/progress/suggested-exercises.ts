@@ -61,11 +61,7 @@ export const SUGGESTED_PROGRESS_EXERCISES: readonly SuggestedExerciseGroup[] = [
 ];
 
 export function normalizeProgramName(name: string): string {
-  return name
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .trim()
-    .toLowerCase();
+  return name.normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase();
 }
 
 export interface ProgramRef {
@@ -85,7 +81,9 @@ export function suggestedExercisesFor(
     const program = programs.find((candidate) =>
       group.programNames.includes(normalizeProgramName(candidate.name)),
     );
-    return program ? group.exercises.map((exercise) => ({ ...exercise, programId: program.id })) : [];
+    return program
+      ? group.exercises.map((exercise) => ({ ...exercise, programId: program.id }))
+      : [];
   });
   if (matched.length > 0) return matched;
   return SUGGESTED_PROGRESS_EXERCISES.flatMap((group) =>

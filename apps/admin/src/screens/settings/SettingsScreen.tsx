@@ -4,7 +4,7 @@ import { LoadError, useBoxClock, usePaymentDetails } from '@guaranix/ui/data';
 import { useBoxFeatures } from '../../api/box-features';
 import { useCheckInPolicy } from '../../api/check-in-settings';
 import { useBookingPolicy } from '../../api/queries';
-import { canManage } from '../../lib/roles';
+import { canCoach, canManage } from '../../lib/roles';
 import { AccessDoorsCard } from './AccessDoorsCard';
 import { BookingPolicyCard } from './BookingPolicyCard';
 import { BoxFeaturesCard } from './BoxFeaturesCard';
@@ -13,10 +13,11 @@ import { CheckInModesCard } from './CheckInModesCard';
 import { LocationsCard } from './LocationsCard';
 import { PaymentDetailsCard } from './PaymentDetailsCard';
 import { ProgramsCard } from './ProgramsCard';
+import { ProgressExercisesCard } from './ProgressExercisesCard';
 import { SchedulesCard } from './SchedulesCard';
 
 export function SettingsScreen() {
-  const { role } = useBoxClock();
+  const { role, progressEnabled } = useBoxClock();
   const policy = useBookingPolicy();
   const checkIn = useCheckInPolicy();
   const features = useBoxFeatures();
@@ -50,6 +51,7 @@ export function SettingsScreen() {
       ) : (
         <BoxFeaturesCard features={features.data} editable={editable} />
       )}
+      {progressEnabled ? <ProgressExercisesCard editable={canCoach(role)} /> : null}
       <ProgramsCard editable={editable} />
       <LocationsCard editable={editable} />
       <AccessDoorsCard editable={editable} />

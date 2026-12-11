@@ -1,5 +1,6 @@
 import { createBrowserRouter } from 'react-router';
 import { AppShell } from './layout/AppShell';
+import { ProgressRoute } from './layout/ProgressRoute';
 import { WorkoutsRoute } from './layout/WorkoutsRoute';
 
 // Each screen is its own chunk so the first load on 3G only brings the home.
@@ -57,10 +58,22 @@ export const router = createBrowserRouter([
               Component: (await import('./screens/wod/WodScreen')).WodScreen,
             }),
           },
+        ],
+      },
+      {
+        Component: ProgressRoute,
+        children: [
           {
             path: 'progreso',
             lazy: async () => ({
               Component: (await import('./screens/progress/ProgressScreen')).ProgressScreen,
+            }),
+          },
+          {
+            path: 'progreso/:exerciseId',
+            lazy: async () => ({
+              Component: (await import('./screens/progress/ExerciseProgressScreen'))
+                .ExerciseProgressScreen,
             }),
           },
         ],

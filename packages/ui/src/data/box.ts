@@ -34,5 +34,7 @@ export function useBoxClock() {
     checkInModes: data?.box?.checkInModes,
     /** WOD, timer and marks. Undefined until the box loads, so nothing flashes off and on. */
     workoutsEnabled: data?.box?.workoutsEnabled,
+    /** Exercise progress for gyms. Undefined until the box loads. */
+    progressEnabled: data?.box?.progressEnabled,
   };
 }

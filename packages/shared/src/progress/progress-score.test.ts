@@ -72,7 +72,9 @@ describe('suggestedExercisesFor', () => {
       { id: 'box', name: 'Boxeo' },
     ]);
     expect(suggested.find((exercise) => exercise.name === 'Front lever')?.programId).toBe('cal');
-    expect(suggested.find((exercise) => exercise.name === 'Rounds en bolsa')?.programId).toBe('box');
+    expect(suggested.find((exercise) => exercise.name === 'Rounds en bolsa')?.programId).toBe(
+      'box',
+    );
     expect(suggested.some((exercise) => exercise.name === 'Sentadilla')).toBe(false);
   });
 

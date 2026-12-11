@@ -32,8 +32,8 @@ afterAll(async () => {
 });
 
 const exercise = (input: ProgressExerciseInput) => progressExerciseSchema.parse(input);
-const entry = (input: ProgressEntryInput) =>
-  progressEntrySchema.parse({ performedOn: TODAY, ...input });
+const entry = (input: Omit<ProgressEntryInput, 'performedOn'>) =>
+  progressEntrySchema.parse({ ...input, performedOn: TODAY });
 
 function createExercise(input: ProgressExerciseInput) {
   return world.as('coach', (context) => createProgressExercise(context, exercise(input)));

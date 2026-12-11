@@ -50,7 +50,13 @@ export const progressEntrySchema = z.object({
   reps: z.number().int().min(1).max(10_000).nullable().default(null),
   seconds: z.number().int().min(1).max(MAX_SECONDS).nullable().default(null),
   /** Index into the exercise's `levels`, easiest = 0. */
-  level: z.number().int().min(0).max(PROGRESS_LEVELS.max - 1).nullable().default(null),
+  level: z
+    .number()
+    .int()
+    .min(0)
+    .max(PROGRESS_LEVELS.max - 1)
+    .nullable()
+    .default(null),
   notes: z.string().trim().max(500).nullable().default(null),
 });
 

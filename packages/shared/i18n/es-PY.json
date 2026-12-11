@@ -195,7 +195,19 @@
       "repMax": "{count}RM",
       "achievedOn": "{date}",
       "seeWod": "Ir al WOD",
-      "newThisMonth": "Este mes"
+      "newThisMonth": "Este mes",
+      "subtitleExercises": "Tus ejercicios y mejores marcas",
+      "exercisesTitle": "Tus ejercicios",
+      "wodRecordsTitle": "Marcas del WOD",
+      "noExercisesTitle": "Todavía no hay ejercicios para seguir",
+      "noExercisesBody": "Tu coach los suma desde el panel. Cuando estén, cargás tus marcas acá.",
+      "back": "Progreso",
+      "exerciseNotFound": "No encontramos ese ejercicio",
+      "exerciseNotFoundBody": "Puede que tu coach lo haya sacado de la lista. Volvé a Progreso para ver los demás.",
+      "firstEntryTitle": "Cargá tu primera marca",
+      "firstEntryBody": "Tocá \"Cargar marca\" después de entrenar y vas a ver acá cómo venís.",
+      "estimatedMax": "1RM estimado",
+      "estimatedMaxHint": "Lo que alzarías a una repetición"
     },
     "profile": {
       "title": "Perfil",
@@ -513,7 +525,10 @@
       "edit": "Editar datos",
       "saved": "Datos guardados.",
       "statusChanged": "Estado actualizado.",
-      "planState": "Plan"
+      "planState": "Plan",
+      "progress": "Progreso",
+      "noProgress": "Todavía no cargó marcas.",
+      "logProgress": "Cargar marca"
     },
     "plans": {
       "title": "Planes",
@@ -737,10 +752,12 @@
         "radiusInvalid": "Poné un número entre 30 y 1000."
       },
       "workouts": {
-        "title": "WOD y marcas",
-        "hint": "Para boxes de CrossFit. Si tu centro da clases como calistenia o boxeo, apagalo y la app queda solo con clases, reservas, cuotas y asistencia.",
-        "enabled": "Usar WOD, timer y marcas",
-        "enabledHint": "Muestra el WOD del día, el timer, los resultados, la pizarra y los PRs en el panel y en la app del alumno."
+        "title": "Entrenamiento",
+        "hint": "Elegí qué ve el alumno de su entrenamiento. Apagar algo no borra nada: solo lo esconde.",
+        "enabled": "WOD, timer y marcas",
+        "enabledHint": "Para CrossFit: el WOD del día, el timer, los resultados, la pizarra y los PRs en el panel y en la app del alumno.",
+        "progressEnabled": "Progreso de ejercicios",
+        "progressEnabledHint": "Para musculación, calistenia y boxeo: cada alumno carga pesos, repeticiones, tiempos y niveles de sus ejercicios y ve su historial con un gráfico. Los coaches lo ven y lo cargan desde la ficha del alumno."
       },
       "programs": {
         "title": "Tipos de clase",
@@ -749,6 +766,30 @@
         "walkIn": "Sin reserva: vienen directo",
         "saved": "Guardado.",
         "empty": "Todavía no hay tipos de clase."
+      },
+      "progressExercises": {
+        "title": "Ejercicios de progreso",
+        "hint": "Lo que tus alumnos pueden cargar y seguir, por tipo de clase.",
+        "readOnlyHint": "Los ejercicios que tus alumnos pueden cargar y seguir.",
+        "add": "Agregar ejercicio",
+        "addSuggested": "Agregar la lista sugerida",
+        "addedSuggested": "Listo, sumamos {count} ejercicios.",
+        "emptyTitle": "Todavía no hay ejercicios",
+        "emptyBody": "Sumá la lista sugerida (dominadas, front lever, press de banca, rounds en bolsa…) y después ajustala, o creá los tuyos.",
+        "edit": "Editar {name}",
+        "archive": "Quitar {name}",
+        "archived": "Lo sacamos de la lista. Las marcas cargadas quedan guardadas.",
+        "saved": "Ejercicio guardado.",
+        "newTitle": "Nuevo ejercicio",
+        "editTitle": "Editar ejercicio",
+        "name": "Nombre",
+        "namePlaceholder": "Dominadas",
+        "program": "Tipo de clase",
+        "measure": "Cómo se mide",
+        "measureLocked": "No se puede cambiar: las marcas cargadas dejarían de tener sentido.",
+        "levels": "Niveles, del más fácil al más difícil",
+        "levelsHint": "Uno por línea. Por ejemplo: Recogido, Recogido avanzado, Straddle, Completo.",
+        "levelsInvalid": "Escribí entre 2 y 10 niveles, uno por línea."
       }
     },
     "payments": {
@@ -2165,5 +2206,51 @@
   },
   "cardPayments": {
     "whatsappMessage": "Hola {name}, no pudimos cobrar {description} ({amount}) con tu tarjeta. Podés pagar acá: {url}"
+  },
+  "progress": {
+    "seconds": "{seconds} s",
+    "reps": "{reps} reps",
+    "loadTimesReps": "{load} × {reps}",
+    "estimatedMax": "1RM estimado: {load}",
+    "general": "General",
+    "best": "Mejor marca",
+    "latest": "Última",
+    "noEntries": "Sin marcas todavía",
+    "history": "Historial",
+    "chartLabel": "Evolución de {exercise}",
+    "chartEmpty": "Con dos marcas o más vas a ver acá cómo venís.",
+    "log": "Cargar marca",
+    "logTitle": "Nueva marca",
+    "logFor": "Nueva marca de {name}",
+    "save": "Guardar marca",
+    "saved": "Marca guardada.",
+    "newRecord": "¡Nueva mejor marca!",
+    "delete": "Borrar",
+    "deleteLabel": "Borrar la marca del {date}",
+    "deleted": "Marca borrada.",
+    "byCoach": "Cargada por el coach",
+    "levelOf": "Nivel {number} de {total}",
+    "measure": {
+      "load": "Peso × repeticiones",
+      "reps": "Repeticiones máximas",
+      "duration": "Tiempo sostenido",
+      "time": "Tiempo (menos es mejor)",
+      "level": "Niveles de progresión"
+    },
+    "field": {
+      "exercise": "Ejercicio",
+      "date": "Fecha",
+      "load": "Peso (kg)",
+      "reps": "Repeticiones",
+      "repsOptional": "Repeticiones (si no, 1)",
+      "seconds": "Segundos",
+      "secondsOptional": "Segundos sostenidos (opcional)",
+      "time": "Tiempo (m:ss)",
+      "level": "Nivel",
+      "notes": "Nota (opcional)",
+      "invalid": "Revisá este dato.",
+      "levelPlaceholder": "Elegí un nivel"
+    },
+    "chartTitle": "Cómo venís"
   }
 }

@@ -28,7 +28,10 @@ export const progressExercises = pgTable(
     programId: uuid(),
     measure: progressMeasureEnum().notNull(),
     /** Steps of a `level` progression, easiest first; empty for other measures. */
-    levels: text().array().notNull().default(sql`'{}'::text[]`),
+    levels: text()
+      .array()
+      .notNull()
+      .default(sql`'{}'::text[]`),
     archivedAt: timestamp({ withTimezone: true }),
   },
   (table) => [
