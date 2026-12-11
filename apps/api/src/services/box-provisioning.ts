@@ -1,10 +1,16 @@
-import { applyBoxTemplate, boxTemplateFromSetup, type ScopedTransaction } from '@guaranix/db';
+import {
+  applyBoxTemplate,
+  boxTemplateFromSetup,
+  insertSuggestedProgressExercises,
+  type ScopedTransaction,
+} from '@guaranix/db';
 import { boxUsers, boxes } from '@guaranix/db/schema';
 import {
   type BoxSetup,
   type BusinessType,
   calendarDateIn,
   slugFromName,
+  progressEnabledByDefault,
   workoutsEnabledByDefault,
 } from '@guaranix/shared';
 import { like } from 'drizzle-orm';
@@ -66,6 +72,7 @@ export async function provisionBox(
         : {}),
       businessType: input.businessType,
       workoutsEnabled: workoutsEnabledByDefault(input.businessType),
+      progressEnabled: progressEnabledByDefault(input.businessType),
       platformPlanId: input.platformPlanId,
       status: 'trial',
       statusChangedAt: now,
@@ -81,6 +88,7 @@ export async function provisionBox(
       validFrom: calendarDateIn(DEFAULT_TIMEZONE, now),
       template: boxTemplateFromSetup(input.setup),
     });
+    if (box.progressEnabled) await insertSuggestedProgressExercises(transaction, box.id);
   }
   return box;
 }

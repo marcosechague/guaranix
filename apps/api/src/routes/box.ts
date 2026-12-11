@@ -16,6 +16,7 @@ box.get('/current', BOX_ROLES, async (context) => {
       timezone: boxes.timezone,
       businessType: boxes.businessType,
       workoutsEnabled: boxes.workoutsEnabled,
+      progressEnabled: boxes.progressEnabled,
       checkInDeskEnabled: boxes.checkInDeskEnabled,
       checkInCoachEnabled: boxes.checkInCoachEnabled,
       checkInWallQrEnabled: boxes.checkInWallQrEnabled,

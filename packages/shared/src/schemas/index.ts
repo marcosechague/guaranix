@@ -19,3 +19,4 @@ export * from './notifications';
 export * from './check-in';
 export * from './brodi';
 export * from './access';
+export * from './progress';

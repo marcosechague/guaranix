@@ -14,4 +14,5 @@ export {
   PARAGUAYAN_BOX_TEMPLATE,
 } from './templates/paraguayan-box';
 export type { BoxTemplate } from './templates/paraguayan-box';
+export { insertSuggestedProgressExercises } from './templates/progress-exercises';
 export { rowsOf } from './rows';

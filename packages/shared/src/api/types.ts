@@ -12,6 +12,7 @@ import type {
   PaymentProviderName,
   PaymentStatus,
   PlanKind,
+  ProgressMeasure,
   SavedCardStatus,
   Scaling,
   ScoreType,
@@ -31,6 +32,8 @@ export interface BoxProfile {
   businessType: BusinessType;
   /** WOD, timer, results and marks; off for gyms that do not program a WOD. */
   workoutsEnabled: boolean;
+  /** Exercise progress for gyms: lifts, calisthenics skills, boxing tests. */
+  progressEnabled: boolean;
   checkInModes: CheckInModes;
 }
 
@@ -260,6 +263,37 @@ export interface PersonalRecord {
   timeSeconds: number | null;
   reps: number | null;
   achievedOn: string;
+}
+
+/** An exercise a gym follows over time: a lift, a calisthenics skill, a boxing test. */
+export interface ProgressExercise {
+  id: string;
+  name: string;
+  programId: string | null;
+  measure: ProgressMeasure;
+  /** Progression steps, easiest first; empty unless `measure` is `level`. */
+  levels: string[];
+}
+
+/** One logged attempt; every entry is kept so the history can be charted. */
+export interface ProgressEntry {
+  id: string;
+  exerciseId: string;
+  memberId: string;
+  performedOn: string;
+  loadGrams: number | null;
+  reps: number | null;
+  seconds: number | null;
+  level: number | null;
+  notes: string | null;
+  /** Staff who logged it; null when the member did. */
+  loggedByUserId: string | null;
+  createdAt: string;
+}
+
+export interface LoggedProgress {
+  entry: ProgressEntry;
+  isPersonalRecord: boolean;
 }
 
 export interface DashboardReport {

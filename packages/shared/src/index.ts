@@ -13,3 +13,4 @@ export * from './guided';
 export * from './geo/paraguay-cities';
 export * from './geo/distance';
 export * from './features/feature-drafts';
+export * from './progress';

@@ -17,6 +17,7 @@ import {
 } from '../schema';
 import type { ScopedTransaction } from '../scope';
 import { localDate } from './calendar';
+import { seedProgress } from './demo-progress';
 
 /** Bookings, a pause, a WOD with results and PRs, charges, a payment, an audit entry and an import. */
 export async function seedActivity(
@@ -111,6 +112,7 @@ export async function seedActivity(
     loadGrams: 120_000,
     achievedOn: localDate(),
   });
+  await seedProgress(transaction, { boxId, coachId, memberId: firstMember });
 
   const [charge] = await transaction
     .insert(charges)

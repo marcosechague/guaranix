@@ -38,7 +38,7 @@ function pick<Fields extends readonly string[], Row extends Record<Fields[number
   >;
 }
 
-const FEATURE_FIELDS = ['workoutsEnabled'] as const satisfies readonly (keyof BoxFeatures)[];
+const FEATURE_FIELDS = ['workoutsEnabled', 'progressEnabled'] as const satisfies readonly (keyof BoxFeatures)[];
 
 const pickPolicy = (row: BookingPolicy): BookingPolicy => pick(row, POLICY_FIELDS);
 const pickCheckIn = (row: CheckInPolicy): CheckInPolicy => pick(row, CHECK_IN_FIELDS);

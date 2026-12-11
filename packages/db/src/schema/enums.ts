@@ -28,6 +28,7 @@ import {
   MEMBER_PLAN_STATUSES,
   MEMBER_STATUSES,
   MOVEMENT_CATEGORIES,
+  PROGRESS_MEASURES,
   PAYMENT_METHODS,
   PAYMENT_STATUSES,
   PLAN_KINDS,
@@ -51,6 +52,7 @@ export const scoreTypeEnum = pgEnum('score_type', SCORE_TYPES);
 export const timerTypeEnum = pgEnum('timer_type', TIMER_TYPES);
 export const scalingEnum = pgEnum('scaling', SCALINGS);
 export const movementCategoryEnum = pgEnum('movement_category', MOVEMENT_CATEGORIES);
+export const progressMeasureEnum = pgEnum('progress_measure', PROGRESS_MEASURES);
 export const chargeStatusEnum = pgEnum('charge_status', CHARGE_STATUSES);
 export const paymentMethodEnum = pgEnum('payment_method', PAYMENT_METHODS);
 export const paymentStatusEnum = pgEnum('payment_status', PAYMENT_STATUSES);
