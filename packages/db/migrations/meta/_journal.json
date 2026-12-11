@@ -232,6 +232,20 @@
       "when": 1797013455846,
       "tag": "0032_walk_in_programs",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1797027677892,
+      "tag": "0033_exercise_progress",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1797027684768,
+      "tag": "0034_exercise_progress_grants",
+      "breakpoints": true
     }
   ]
 }

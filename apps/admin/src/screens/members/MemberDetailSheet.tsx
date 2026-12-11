@@ -8,6 +8,7 @@ import { useAccessDoors } from '../../api/access';
 import { AssignPlanForm } from './AssignPlanForm';
 import { MemberAccessSection } from './MemberAccessSection';
 import { MemberPlansList } from './MemberPlansList';
+import { MemberProgressSection } from './MemberProgressSection';
 
 export interface MemberDetailSheetProps {
   memberId: string | null;
@@ -24,7 +25,7 @@ function Detail({ label, value }: { label: string; value: string | null }) {
 }
 
 export function MemberDetailSheet({ memberId, onClose }: MemberDetailSheetProps) {
-  const { role } = useBoxClock();
+  const { role, workoutsEnabled, progressEnabled } = useBoxClock();
   const member = useMember(memberId);
   const records = useMemberRecords(memberId);
   const movements = useMovements();
@@ -100,28 +101,41 @@ export function MemberDetailSheet({ memberId, onClose }: MemberDetailSheetProps)
           {frontDesk && (doors.data ?? []).length > 0 ? (
             <MemberAccessSection memberId={data.id} />
           ) : null}
-          <section className="flex flex-col gap-3">
-            <Eyebrow>{t('admin.members.records')}</Eyebrow>
-            {(records.data ?? []).length === 0 ? (
-              <p className="text-sm text-text-secondary">{t('admin.members.noRecords')}</p>
-            ) : (
-              <ul className="grid grid-cols-2 gap-2">
-                {(records.data ?? []).slice(0, 6).map((record) => (
-                  <li
-                    key={record.id}
-                    className="flex flex-col rounded-md border border-border px-3 py-2"
-                  >
-                    <span className="truncate text-xs text-text-secondary">
-                      {movements.data?.find((movement) => movement.id === record.movementId)?.name}
-                    </span>
-                    <span className="font-display text-lg font-bold tabular-nums">
-                      {record.loadGrams === null ? record.reps : formatKilograms(record.loadGrams)}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
+          {progressEnabled ? (
+            <MemberProgressSection
+              memberId={data.id}
+              memberName={`${data.firstName} ${data.lastName}`}
+            />
+          ) : null}
+          {workoutsEnabled === false ? null : (
+            <section className="flex flex-col gap-3">
+              <Eyebrow>{t('admin.members.records')}</Eyebrow>
+              {(records.data ?? []).length === 0 ? (
+                <p className="text-sm text-text-secondary">{t('admin.members.noRecords')}</p>
+              ) : (
+                <ul className="grid grid-cols-2 gap-2">
+                  {(records.data ?? []).slice(0, 6).map((record) => (
+                    <li
+                      key={record.id}
+                      className="flex flex-col rounded-md border border-border px-3 py-2"
+                    >
+                      <span className="truncate text-xs text-text-secondary">
+                        {
+                          movements.data?.find((movement) => movement.id === record.movementId)
+                            ?.name
+                        }
+                      </span>
+                      <span className="font-display text-lg font-bold tabular-nums">
+                        {record.loadGrams === null
+                          ? record.reps
+                          : formatKilograms(record.loadGrams)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          )}
         </div>
       )}
     </Sheet>

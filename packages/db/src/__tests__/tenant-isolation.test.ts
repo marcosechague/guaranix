@@ -265,6 +265,8 @@ describe('tenant tables', () => {
         "plan_programs",
         "plans",
         "programs",
+        "progress_entries",
+        "progress_exercises",
         "result_fist_bumps",
         "saved_cards",
         "staff_arrivals",

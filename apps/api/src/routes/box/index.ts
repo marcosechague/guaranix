@@ -13,6 +13,7 @@ import { locationRoutes } from './locations';
 import { memberRoutes } from './members';
 import { memberPlanRoutes, planRoutes } from './plans';
 import { paymentDetailsRoutes } from './payment-details';
+import { progressRoutes } from './progress';
 import { receiptRoutes } from './receipts';
 import { settingsRoutes } from './settings';
 import { componentRoutes, movementRoutes, resultRoutes, workoutRoutes } from './workouts';
@@ -36,6 +37,7 @@ export function mountBoxRoutes(app: Hono<AppEnv>) {
   app.route('/box/workouts', workoutRoutes);
   app.route('/box/results', resultRoutes);
   app.route('/box/components', componentRoutes);
+  app.route('/box/progress', progressRoutes);
   app.route('/box/charges', chargeRoutes);
   app.route('/box/payments', paymentRoutes);
   app.route('/box/card-payments', cardPaymentRoutes);

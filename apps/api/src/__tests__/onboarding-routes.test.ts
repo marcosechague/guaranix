@@ -91,7 +91,14 @@ describe('box sign-up', () => {
     );
     expect(response.status).toBe(201);
     const current = await (await browser.get('/box/current')).json();
-    expect(current).toMatchObject({ box: { businessType: 'gym', workoutsEnabled: false } });
+    expect(current).toMatchObject({
+      box: { businessType: 'gym', workoutsEnabled: false, progressEnabled: true },
+    });
+    const { exercises } = (await (await browser.get('/box/progress/exercises')).json()) as {
+      exercises: { name: string; programId: string | null }[];
+    };
+    const frontLever = exercises.find((exercise) => exercise.name === 'Front lever');
+    expect(frontLever?.programId).not.toBeNull();
     const boxPlans = (await (await browser.get('/box/plans')).json()) as {
       plans: { name: string; programIds: string[] }[];
     };

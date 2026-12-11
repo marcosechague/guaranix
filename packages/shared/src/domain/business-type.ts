@@ -15,3 +15,11 @@ export function vocabularyFor(businessType: BusinessType): Vocabulary {
 export function workoutsEnabledByDefault(businessType: BusinessType): boolean {
   return businessType === 'functional_box';
 }
+
+/**
+ * Whether a new center starts with exercise progress (decision 0020): gyms and
+ * combat gyms follow lifts, skills and tests instead of WOD marks.
+ */
+export function progressEnabledByDefault(businessType: BusinessType): boolean {
+  return businessType === 'gym' || businessType === 'combat_gym';
+}

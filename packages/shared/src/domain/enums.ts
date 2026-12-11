@@ -55,6 +55,12 @@ export const MOVEMENT_CATEGORIES = [
   'monostructural',
   'other',
 ] as const;
+/**
+ * How a progress exercise is measured (gyms, calisthenics, boxing): weight × reps,
+ * max reps, how long it lasts (more is better), a timed test (less is better), or
+ * a step of a skill progression (tuck → straddle → full front lever).
+ */
+export const PROGRESS_MEASURES = ['load', 'reps', 'duration', 'time', 'level'] as const;
 
 export const CHARGE_STATUSES = ['open', 'paid', 'void'] as const;
 export const PAYMENT_METHODS = ['cash', 'bank_transfer', 'qr', 'card'] as const;
@@ -133,6 +139,7 @@ export type ScoreType = (typeof SCORE_TYPES)[number];
 export type TimerType = (typeof TIMER_TYPES)[number];
 export type Scaling = (typeof SCALINGS)[number];
 export type MovementCategory = (typeof MOVEMENT_CATEGORIES)[number];
+export type ProgressMeasure = (typeof PROGRESS_MEASURES)[number];
 export type ChargeStatus = (typeof CHARGE_STATUSES)[number];
 export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
 export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];

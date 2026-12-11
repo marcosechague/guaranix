@@ -2,20 +2,21 @@ import { t } from '@guaranix/shared';
 import { BottomBar, classNames } from '@guaranix/ui';
 import { NavLink } from 'react-router';
 import { useBoxClock } from '@guaranix/ui/data';
-import { NAV_ITEMS, navItemsFor } from './nav-items';
+import { navItemsFor } from './nav-items';
 
-const NAV_ITEMS_FULL = NAV_ITEMS.length;
+const GRID_COLUMNS: Record<number, string> = {
+  3: 'grid-cols-3',
+  4: 'grid-cols-4',
+  5: 'grid-cols-5',
+};
 
 /** Bottom tabs on phones; tablets and desktops use the side rail instead. */
 export function TabBar() {
-  const items = navItemsFor(useBoxClock().workoutsEnabled);
+  const items = navItemsFor(useBoxClock());
   return (
     <BottomBar as="nav" aria-label={t('member.nav.label')} className="md:hidden">
       <ul
-        className={classNames(
-          'mx-auto grid max-w-md',
-          items.length === NAV_ITEMS_FULL ? 'grid-cols-5' : 'grid-cols-3',
-        )}
+        className={classNames('mx-auto grid max-w-md', GRID_COLUMNS[items.length] ?? 'grid-cols-5')}
       >
         {items.map(({ to, label, icon: Icon }) => (
           <li key={to}>

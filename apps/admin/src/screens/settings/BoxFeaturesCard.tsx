@@ -11,7 +11,23 @@ export interface BoxFeaturesCardProps {
   editable: boolean;
 }
 
-/** WOD, timer and marks on or off: gyms without CrossFit keep only classes, fees and attendance. */
+const SWITCHES = [
+  {
+    name: 'workoutsEnabled',
+    label: 'admin.settings.workouts.enabled',
+    hint: 'admin.settings.workouts.enabledHint',
+  },
+  {
+    name: 'progressEnabled',
+    label: 'admin.settings.workouts.progressEnabled',
+    hint: 'admin.settings.workouts.progressEnabledHint',
+  },
+] as const;
+
+/**
+ * What members see of their training: the CrossFit WOD with its marks, and
+ * exercise progress for gyms (decisions 0018 and 0020). Off only hides.
+ */
 export function BoxFeaturesCard({ features, editable }: BoxFeaturesCardProps) {
   const save = useSaveBoxFeatures();
   const { form, cardProps } = useSettingsForm(boxFeaturesSchema, features, save);
@@ -22,19 +38,22 @@ export function BoxFeaturesCard({ features, editable }: BoxFeaturesCardProps) {
       editable={editable}
       {...cardProps}
     >
-      <Controller
-        control={form.control}
-        name="workoutsEnabled"
-        render={({ field }) => (
-          <SwitchField
-            label={t('admin.settings.workouts.enabled')}
-            description={t('admin.settings.workouts.enabledHint')}
-            checked={field.value}
-            onChange={field.onChange}
-            disabled={!editable}
-          />
-        )}
-      />
+      {SWITCHES.map(({ name, label, hint }) => (
+        <Controller
+          key={name}
+          control={form.control}
+          name={name}
+          render={({ field }) => (
+            <SwitchField
+              label={t(label)}
+              description={t(hint)}
+              checked={field.value}
+              onChange={field.onChange}
+              disabled={!editable}
+            />
+          )}
+        />
+      ))}
     </SettingsFormCard>
   );
 }

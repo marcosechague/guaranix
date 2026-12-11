@@ -50,6 +50,8 @@ export const checkInPolicySchema = z.object({
 /** Optional modules a box turns on or off in Ajustes. */
 export const boxFeaturesSchema = z.object({
   workoutsEnabled: z.boolean(),
+  /** Exercise progress (lifts, calisthenics skills, boxing tests), apart from the WOD. */
+  progressEnabled: z.boolean(),
 });
 
 export const boxSchema = z.object({

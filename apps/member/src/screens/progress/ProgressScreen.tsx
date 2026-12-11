@@ -1,34 +1,33 @@
-import { formatDuration, formatKilograms, formatShortDate, t } from '@guaranix/shared';
-import type { PersonalRecord } from '@guaranix/shared/api';
-import { Badge, Button, EmptyState, Page, PageHeader, Skeleton } from '@guaranix/ui';
-import { Trophy } from 'lucide-react';
+import { t } from '@guaranix/shared';
+import { Button, EmptyState, Page, PageHeader, Skeleton } from '@guaranix/ui';
+import {
+  LoadError,
+  useBoxClock,
+  useProgressEntries,
+  useProgressExercises,
+  usePrograms,
+} from '@guaranix/ui/data';
 import { Link } from 'react-router';
 import { useMovements, useMyRecords } from '../../api/queries';
-import { LoadError, useBoxClock } from '@guaranix/ui/data';
+import { ExerciseProgressSection } from './ExerciseProgressSection';
+import { ProgressLogger } from './ProgressLogger';
+import { WodRecordsList } from './WodRecordsList';
 
-function recordValue(record: PersonalRecord): string {
-  if (record.loadGrams !== null) return formatKilograms(record.loadGrams);
-  if (record.timeSeconds !== null) return formatDuration(record.timeSeconds);
-  return String(record.reps ?? 0);
+function ListSkeleton() {
+  return (
+    <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 md:gap-3">
+      {[0, 1, 2, 3].map((index) => (
+        <Skeleton key={index} className="h-20 rounded-xl" />
+      ))}
+    </div>
+  );
 }
 
-/** Best mark per movement and rep max; the API returns them newest first. */
-function bestPerMovement(records: readonly PersonalRecord[]): PersonalRecord[] {
-  const seen = new Set<string>();
-  return records.filter((record) => {
-    const key = `${record.movementId}-${record.repMax ?? ''}`;
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
-}
-
+/** Exercise progress (gyms) and WOD marks (CrossFit), each shown while the box uses it. */
 export function ProgressScreen() {
-  const { today } = useBoxClock();
-  const records = useMyRecords();
-  const movements = useMovements();
-  const nameOf = (movementId: string) =>
-    movements.data?.find((movement) => movement.id === movementId)?.name ?? '';
+  const { today, workoutsEnabled, progressEnabled } = useBoxClock();
+  const showExercises = progressEnabled === true;
+  const showWodRecords = workoutsEnabled !== false;
   const month = today.slice(0, 7);
 
   return (
@@ -36,56 +35,81 @@ export function ProgressScreen() {
       <PageHeader
         size="large"
         title={t('member.progress.title')}
-        subtitle={t('member.progress.subtitle')}
+        subtitle={
+          showExercises ? t('member.progress.subtitleExercises') : t('member.progress.subtitle')
+        }
+        actions={showExercises ? <ProgressLogger /> : undefined}
       />
-      {records.isPending ? (
-        [0, 1, 2, 3].map((index) => <Skeleton key={index} className="h-20 rounded-xl" />)
-      ) : records.isError ? (
-        <LoadError error={records.error} onRetry={() => void records.refetch()} />
-      ) : records.data.length === 0 ? (
-        <EmptyState
-          framed
-          title={t('member.progress.emptyTitle')}
-          description={t('member.progress.emptyBody')}
-          action={
-            <Button asChild>
-              <Link to="/wod">{t('member.progress.seeWod')}</Link>
-            </Button>
-          }
-        />
-      ) : (
-        <ul className="grid grid-cols-1 gap-2.5 md:grid-cols-2 md:gap-3">
-          {bestPerMovement(records.data).map((record) => (
-            <li
-              key={record.id}
-              className="flex items-center gap-4 rounded-xl border border-border bg-surface px-4 py-3.5"
-            >
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-pill bg-accent-soft text-accent-text">
-                <Trophy aria-hidden="true" size={20} />
-              </span>
-              <span className="flex min-w-0 flex-1 flex-col gap-1">
-                <span className="truncate font-semibold">{nameOf(record.movementId)}</span>
-                <span className="flex flex-wrap items-center gap-2 text-sm text-text-secondary">
-                  {record.repMax ? (
-                    <Badge tone="outline" className="px-2 py-0.5 text-tiny">
-                      {t('member.progress.repMax', { count: record.repMax })}
-                    </Badge>
-                  ) : null}
-                  {formatShortDate(record.achievedOn)}
-                  {record.achievedOn.startsWith(month) ? (
-                    <Badge tone="accent" className="px-2 py-0.5 text-tiny">
-                      {t('member.progress.newThisMonth')}
-                    </Badge>
-                  ) : null}
-                </span>
-              </span>
-              <span className="shrink-0 font-display text-2xl font-bold tabular-nums">
-                {recordValue(record)}
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
+      {showExercises ? (
+        <section className="flex flex-col gap-3" aria-labelledby="progress-exercises">
+          {/* With a single section the page title already names it. */}
+          <h2
+            id="progress-exercises"
+            className={showWodRecords ? 'font-display text-lg font-bold' : 'sr-only'}
+          >
+            {t('member.progress.exercisesTitle')}
+          </h2>
+          <ExercisesBlock month={month} />
+        </section>
+      ) : null}
+      {showWodRecords ? (
+        <section className="flex flex-col gap-3" aria-labelledby="progress-wod">
+          <h2
+            id="progress-wod"
+            className={showExercises ? 'font-display text-lg font-bold' : 'sr-only'}
+          >
+            {t('member.progress.wodRecordsTitle')}
+          </h2>
+          <WodRecordsBlock month={month} />
+        </section>
+      ) : null}
     </Page>
   );
+}
+
+function ExercisesBlock({ month }: { month: string }) {
+  const exercises = useProgressExercises();
+  const entries = useProgressEntries('me');
+  const programs = usePrograms();
+  if (exercises.isPending || entries.isPending) return <ListSkeleton />;
+  if (exercises.isError) {
+    return <LoadError error={exercises.error} onRetry={() => void exercises.refetch()} />;
+  }
+  if (entries.isError) {
+    return <LoadError error={entries.error} onRetry={() => void entries.refetch()} />;
+  }
+  return (
+    <ExerciseProgressSection
+      exercises={exercises.data}
+      entries={entries.data}
+      programs={programs.data ?? []}
+      month={month}
+    />
+  );
+}
+
+function WodRecordsBlock({ month }: { month: string }) {
+  const records = useMyRecords();
+  const movements = useMovements();
+  const movementName = (movementId: string) =>
+    movements.data?.find((movement) => movement.id === movementId)?.name ?? '';
+  if (records.isPending) return <ListSkeleton />;
+  if (records.isError) {
+    return <LoadError error={records.error} onRetry={() => void records.refetch()} />;
+  }
+  if (records.data.length === 0) {
+    return (
+      <EmptyState
+        framed
+        title={t('member.progress.emptyTitle')}
+        description={t('member.progress.emptyBody')}
+        action={
+          <Button asChild>
+            <Link to="/wod">{t('member.progress.seeWod')}</Link>
+          </Button>
+        }
+      />
+    );
+  }
+  return <WodRecordsList records={records.data} movementName={movementName} month={month} />;
 }

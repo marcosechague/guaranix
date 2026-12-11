@@ -154,21 +154,23 @@ describe('box features', () => {
     for (const role of ['coach', 'reception', 'member'] as const) {
       await expectServiceError(
         fixture.as(fixture.boxA, role, (context) =>
-          updateBoxFeatures(context, { workoutsEnabled: false }),
+          updateBoxFeatures(context, { workoutsEnabled: false, progressEnabled: true }),
         ),
         'forbidden',
       );
     }
     const saved = await fixture.as(fixture.boxA, 'box_admin', (context) =>
-      updateBoxFeatures(context, { workoutsEnabled: false }),
+      updateBoxFeatures(context, { workoutsEnabled: false, progressEnabled: true }),
     );
-    expect(saved).toEqual({ workoutsEnabled: false });
+    expect(saved).toEqual({ workoutsEnabled: false, progressEnabled: true });
     expect(await fixture.as(fixture.boxA, 'coach', getBoxFeatures)).toEqual({
       workoutsEnabled: false,
+      progressEnabled: true,
     });
     // The other box keeps its own setting.
     expect(await fixture.as(fixture.boxB, 'coach', getBoxFeatures)).toEqual({
       workoutsEnabled: true,
+      progressEnabled: false,
     });
     const [entry] = await fixture.system((transaction) =>
       transaction
@@ -181,9 +183,12 @@ describe('box features', () => {
           ),
         ),
     );
-    expect(entry?.changes).toMatchObject({ workoutsEnabled: { from: true, to: false } });
+    expect(entry?.changes).toMatchObject({
+      workoutsEnabled: { from: true, to: false },
+      progressEnabled: { from: false, to: true },
+    });
     await fixture.as(fixture.boxA, 'box_owner', (context) =>
-      updateBoxFeatures(context, { workoutsEnabled: true }),
+      updateBoxFeatures(context, { workoutsEnabled: true, progressEnabled: false }),
     );
   });
 });

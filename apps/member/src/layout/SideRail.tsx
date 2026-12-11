@@ -17,7 +17,8 @@ import { navItemsFor } from './nav-items';
  * use the bottom tabs.
  */
 export function SideRail() {
-  const { boxName, workoutsEnabled } = useBoxClock();
+  const clock = useBoxClock();
+  const { boxName } = clock;
   const [collapsed, setCollapsed] = useStoredFlag('gx-member-nav-collapsed');
   // Only desktops expand; `wide` adds the lg: classes that turn the rail into a sidebar.
   const wide = (classes: string) => (collapsed ? '' : classes);
@@ -41,7 +42,7 @@ export function SideRail() {
       </div>
       <nav aria-label={t('member.nav.label')} className="w-full flex-1">
         <ul className={classNames('flex flex-col gap-1 px-2', wide('lg:px-0'))}>
-          {navItemsFor(workoutsEnabled).map(({ to, label, icon: Icon }) => (
+          {navItemsFor(clock).map(({ to, label, icon: Icon }) => (
             <li key={to}>
               <NavLink
                 to={to}
