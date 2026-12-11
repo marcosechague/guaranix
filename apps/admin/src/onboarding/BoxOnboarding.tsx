@@ -1,4 +1,10 @@
-import { blockingIssues, type BusinessType, t } from '@guaranix/shared';
+import {
+  blockingIssues,
+  type BusinessType,
+  setVocabulary,
+  t,
+  vocabularyFor,
+} from '@guaranix/shared';
 import { ActionBar, Button, FormMessage, Page, PageHeader } from '@guaranix/ui';
 import { useAuth } from '@guaranix/ui/auth';
 import { errorText } from '@guaranix/ui/data';
@@ -37,6 +43,8 @@ export function BoxOnboarding() {
     window.scrollTo({ top: 0 });
   };
   const chooseType = (businessType: BusinessType) => {
+    // The next steps already talk about a "gimnasio" or a "box", like the panel will.
+    setVocabulary(vocabularyFor(businessType));
     // Switching rubro reloads its template; keep what was typed in the details.
     if (businessType !== draft.businessType) setDraft(draftWithTemplate(draft, businessType));
     goTo('details');

@@ -21,7 +21,7 @@ export function BrodiScreen() {
           description={t('admin.brodi.managersOnlyBody')}
         />
       ) : overview.isPending ? (
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <Skeleton className="h-96 lg:col-span-2" />
           <Skeleton className="h-72" />
         </div>
