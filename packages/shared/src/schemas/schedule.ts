@@ -17,11 +17,13 @@ export const programSchema = z.object({
   description: z.string().trim().max(500).nullable(),
   color: hexColorSchema.nullable(),
   isActive: z.boolean(),
+  /** False: members walk in without booking and check in at the entrance. */
+  bookingRequired: z.boolean(),
 });
 
 export const createProgramSchema = programSchema
-  .pick({ name: true, description: true, color: true })
-  .partial({ description: true, color: true });
+  .pick({ name: true, description: true, color: true, bookingRequired: true })
+  .partial({ description: true, color: true, bookingRequired: true });
 
 const capacitySchema = z.number().int().min(1).max(200);
 const durationMinutesSchema = z.number().int().min(15).max(240);
@@ -94,6 +96,7 @@ export const updateProgramSchema = z
     description: z.string().trim().max(500).nullable(),
     color: hexColorSchema.nullable(),
     isActive: z.boolean(),
+    bookingRequired: z.boolean(),
   })
   .partial();
 

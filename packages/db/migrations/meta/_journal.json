@@ -225,6 +225,13 @@
       "when": 1797008287201,
       "tag": "0031_access_control_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1797013455846,
+      "tag": "0032_walk_in_programs",
+      "breakpoints": true
     }
   ]
 }

@@ -1,4 +1,11 @@
-import type { ClassSchedule, Member, MemberPlan, Plan, Workout } from '@guaranix/shared/api';
+import type {
+  ClassSchedule,
+  Member,
+  MemberPlan,
+  Plan,
+  Program,
+  Workout,
+} from '@guaranix/shared/api';
 import type {
   BookingPolicy,
   DoorOpenOutcome,
@@ -182,6 +189,24 @@ export function useCheckIn() {
       if (result.outcome === 'denied' || result.outcome === 'entered') return;
       void queryClient.invalidateQueries({ queryKey: queryKeys.roster(result.class.id) });
       void queryClient.invalidateQueries({ queryKey: queryKeys.allClasses });
+    },
+  });
+}
+
+/** Whether members book a class type or just walk in; refreshes classes, which show it. */
+export function useSetProgramBooking() {
+  const api = useApi();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: { programId: string; bookingRequired: boolean }) =>
+      (
+        await api.patch<{ program: Program }>(`/box/programs/${input.programId}`, {
+          bookingRequired: input.bookingRequired,
+        })
+      ).program,
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: queryKeys.programs });
+      await queryClient.invalidateQueries({ queryKey: queryKeys.allClasses });
     },
   });
 }

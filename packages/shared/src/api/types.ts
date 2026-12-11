@@ -111,6 +111,8 @@ export interface Program {
   name: string;
   color: string;
   isActive: boolean;
+  /** False: members walk in without booking and check in at the entrance. */
+  bookingRequired: boolean;
 }
 
 export interface ClassSchedule {
@@ -148,6 +150,8 @@ export interface ClassSession {
 export interface ClassListItem extends ClassSession {
   programName: string;
   programColor: string;
+  /** False: nothing to book, members come and check in at the entrance. */
+  bookingRequired: boolean;
   locationName: string;
   takenSpots: number;
   spotsLeft: number;

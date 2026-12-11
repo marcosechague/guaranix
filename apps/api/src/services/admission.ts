@@ -19,7 +19,13 @@ const MINUTE_MS = 60_000;
 type ClassRow = typeof classes.$inferSelect;
 type BookingRow = typeof bookings.$inferSelect;
 type MemberRow = typeof members.$inferSelect;
-export type Candidate = { class: ClassRow; programName: string; booking: BookingRow | null };
+export type Candidate = {
+  class: ClassRow;
+  programName: string;
+  /** False: members walk in, so the class takes them even after it started. */
+  bookingRequired: boolean;
+  booking: BookingRow | null;
+};
 
 const PLAN_DENIALS = new Set<string>([
   'no_valid_plan',

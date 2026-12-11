@@ -29,7 +29,9 @@ test.beforeAll(async () => {
   for (let index = FIRST_DAY_INDEX; index <= LAST_DAY_INDEX; index += 1) {
     dayIndex = index;
     date = boxDate(index);
-    const bookable = (await classesOfTheDay()).some((item) => item.ownBooking === null);
+    const bookable = (await classesOfTheDay()).some(
+      (item) => item.bookingRequired && item.ownBooking === null,
+    );
     if (bookable) break;
   }
 });

@@ -138,6 +138,8 @@
       "waitlisted": "En espera #{position}",
       "past": "Terminó",
       "cancelledClass": "Suspendida",
+      "walkIn": "Sin reserva",
+      "walkInHint": "Vení directo",
       "full": "{count} en espera",
       "bookedToast": "Listo, reservaste {time}.",
       "waitlistedToast": "Estás #{position} en la lista de espera.",
@@ -739,6 +741,14 @@
         "hint": "Para boxes de CrossFit. Si tu centro da clases como calistenia o boxeo, apagalo y la app queda solo con clases, reservas, cuotas y asistencia.",
         "enabled": "Usar WOD, timer y marcas",
         "enabledHint": "Muestra el WOD del día, el timer, los resultados, la pizarra y los PRs en el panel y en la app del alumno."
+      },
+      "programs": {
+        "title": "Tipos de clase",
+        "hint": "Elegí qué clases se reservan. Las que no, los alumnos vienen directo y la asistencia se marca en la entrada con el QR.",
+        "bookingRequired": "Se reserva",
+        "walkIn": "Sin reserva: vienen directo",
+        "saved": "Guardado.",
+        "empty": "Todavía no hay tipos de clase."
       }
     },
     "payments": {
@@ -1784,6 +1794,7 @@
     "check_in_pass_invalid": "Ese QR no es de GuaraniX o no es de este box.",
     "check_in_pass_expired": "Ese QR ya venció. Pedile al alumno que abra su QR de nuevo.",
     "check_in_not_open": "Todavía no se puede marcar: se abre 30 minutos antes de la clase.",
+    "walk_in_only": "Esta clase no se reserva: vení directo y marcá tu llegada en la entrada.",
     "check_in_mode_disabled": "El box no usa esta forma de marcar asistencia. Se activa en Ajustes.",
     "staff_inactive": "Ese QR es de alguien que ya no trabaja en el box.",
     "class_full": "La clase se llenó. Probá con la siguiente.",

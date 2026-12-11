@@ -36,7 +36,12 @@ async function classCandidate(
   memberId: string,
 ): Promise<Candidate> {
   const [row] = await context.transaction
-    .select({ class: classes, programName: programs.name, booking: bookings })
+    .select({
+      class: classes,
+      programName: programs.name,
+      bookingRequired: programs.bookingRequired,
+      booking: bookings,
+    })
     .from(classes)
     .innerJoin(programs, eq(programs.id, classes.programId))
     .leftJoin(bookings, and(eq(bookings.classId, classes.id), eq(bookings.memberId, memberId)))

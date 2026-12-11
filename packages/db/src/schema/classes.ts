@@ -29,6 +29,8 @@ export const programs = pgTable(
     description: text(),
     color: text(),
     isActive: boolean().notNull().default(true),
+    /** False for classes members just walk into: no booking, attendance at the entrance. */
+    bookingRequired: boolean().notNull().default(true),
   },
   (table) => [
     tenantKey('programs', table.boxId, table.id),
