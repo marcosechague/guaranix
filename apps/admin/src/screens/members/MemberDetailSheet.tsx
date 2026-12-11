@@ -4,7 +4,9 @@ import { errorText, useBoxClock } from '@guaranix/ui/data';
 import { useMember, useMemberRecords, useMovements } from '../../api/queries';
 import { useUpdateMember } from '../../api/mutations';
 import { canFrontDesk } from '../../lib/roles';
+import { useAccessDoors } from '../../api/access';
 import { AssignPlanForm } from './AssignPlanForm';
+import { MemberAccessSection } from './MemberAccessSection';
 import { MemberPlansList } from './MemberPlansList';
 
 export interface MemberDetailSheetProps {
@@ -30,6 +32,7 @@ export function MemberDetailSheet({ memberId, onClose }: MemberDetailSheetProps)
   const toast = useToast();
   const data = member.data;
   const frontDesk = canFrontDesk(role);
+  const doors = useAccessDoors(frontDesk);
 
   const toggleStatus = () =>
     data &&
@@ -94,6 +97,9 @@ export function MemberDetailSheet({ memberId, onClose }: MemberDetailSheetProps)
             <MemberPlansList memberId={data.id} />
             {frontDesk ? <AssignPlanForm memberId={data.id} /> : null}
           </section>
+          {frontDesk && (doors.data ?? []).length > 0 ? (
+            <MemberAccessSection memberId={data.id} />
+          ) : null}
           <section className="flex flex-col gap-3">
             <Eyebrow>{t('admin.members.records')}</Eyebrow>
             {(records.data ?? []).length === 0 ? (

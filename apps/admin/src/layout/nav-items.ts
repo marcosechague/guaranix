@@ -2,6 +2,7 @@ import { t } from '@guaranix/shared';
 import type { CheckInModes } from '@guaranix/shared/api';
 import {
   CalendarDays,
+  DoorOpen,
   Dumbbell,
   LayoutDashboard,
   ScanLine,
@@ -23,6 +24,8 @@ export interface NavItem {
   checkInMode?: keyof CheckInModes;
   /** Shown only while the box uses WOD and marks. */
   workouts?: true;
+  /** Shown only once the box has a turnstile or door (decision 0019). */
+  accessDoors?: true;
 }
 
 /** Tabs that fit in one row on a 360 px phone, next to "Más". */
@@ -36,6 +39,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { to: '/wod', label: t('admin.nav.wod'), icon: Dumbbell, workouts: true },
   { to: '/cobros', label: t('admin.nav.payments'), icon: Wallet, phoneTab: true },
   { to: '/planes', label: t('admin.nav.plans'), icon: Ticket },
+  { to: '/accesos', label: t('admin.nav.access'), icon: DoorOpen, accessDoors: true },
   { to: '/mi-qr', label: t('admin.nav.myQr'), icon: QrCode, checkInMode: 'staff' },
 ];
 
@@ -56,10 +60,12 @@ export function splitForPhone(items: readonly NavItem[]) {
 export function navItemsFor(
   modes: CheckInModes | undefined,
   workoutsEnabled?: boolean,
+  hasAccessDoors = false,
 ): readonly NavItem[] {
   return NAV_ITEMS.filter(
     (item) =>
       (!item.checkInMode || !modes || modes[item.checkInMode]) &&
-      (!item.workouts || workoutsEnabled !== false),
+      (!item.workouts || workoutsEnabled !== false) &&
+      (!item.accessDoors || hasAccessDoors),
   );
 }

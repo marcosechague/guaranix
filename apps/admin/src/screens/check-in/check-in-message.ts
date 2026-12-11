@@ -16,6 +16,13 @@ export function checkInMessage(result: EntranceResult, timeZone: string): CheckI
       detail: t('admin.checkIn.staffArrivedAt', { time: formatTimeIn(timeZone, result.arrivedAt) }),
     };
   }
+  if (result.outcome === 'entered') {
+    return {
+      tone: 'success',
+      title: t('admin.checkIn.welcome', { name }),
+      detail: t('admin.checkIn.enteredWithoutClass'),
+    };
+  }
   const classLine = result.class
     ? t('admin.checkIn.classLine', {
         program: result.class.programName,

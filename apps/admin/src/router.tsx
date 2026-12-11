@@ -68,6 +68,12 @@ export const router = createBrowserRouter(
           }),
         },
         {
+          path: 'accesos',
+          lazy: async () => ({
+            Component: (await import('./screens/access/AccessScreen')).AccessScreen,
+          }),
+        },
+        {
           path: 'ajustes',
           lazy: async () => ({
             Component: (await import('./screens/settings/SettingsScreen')).SettingsScreen,

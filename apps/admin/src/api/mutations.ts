@@ -1,6 +1,7 @@
 import type { ClassSchedule, Member, MemberPlan, Plan, Workout } from '@guaranix/shared/api';
 import type {
   BookingPolicy,
+  DoorOpenOutcome,
   EntranceResult,
   CreateMemberInput,
   CreatePlanInput,
@@ -160,19 +161,25 @@ export function useReviewPayment() {
   });
 }
 
-/** Sends a QR read at the entrance; a check-in changes rosters and the day's numbers. */
+/**
+ * Sends a QR read at the entrance, and the door it should open on a yes; a
+ * check-in changes rosters and the day's numbers.
+ */
 export function useCheckIn() {
   const api = useApi();
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (pass: string) =>
-      (await api.post<{ result: EntranceResult }>('/box/check-ins', { pass })).result,
-    onSuccess: (result) => {
+    mutationFn: ({ pass, doorId }: { pass: string; doorId: string | null }) =>
+      api.post<{ result: EntranceResult; door: DoorOpenOutcome | null }>('/box/check-ins', {
+        pass,
+        ...(doorId ? { doorId } : {}),
+      }),
+    onSuccess: ({ result }) => {
       if (result.outcome === 'staff_arrived') {
         void queryClient.invalidateQueries({ queryKey: queryKeys.staffArrivals });
         return;
       }
-      if (result.outcome === 'denied') return;
+      if (result.outcome === 'denied' || result.outcome === 'entered') return;
       void queryClient.invalidateQueries({ queryKey: queryKeys.roster(result.class.id) });
       void queryClient.invalidateQueries({ queryKey: queryKeys.allClasses });
     },
