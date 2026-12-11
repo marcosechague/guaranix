@@ -43,7 +43,7 @@ Quedan en `.claude/screenshots/` (celular 390 px, tablet 834 px, escritorio 1440
 **Consistencia y reuso**
 
 - Mismos componentes para lo mismo en las tres apps (`Page`, `PageHeader`, `Card`, `Button`, `TextField`, `FormMessage`). Si ves estilos repetidos o un componente que debería estar en `packages/ui`, pedí extraerlo.
-- Colores, radios, tipografía y duraciones solo de los tokens. Space Grotesk para títulos y números grandes, Inter para texto.
+- Colores, radios, tipografía y duraciones solo de los tokens. Archivo expandida (`font-display`) para títulos y números grandes, Geist para texto. Efectos solo con las clases `gx-*` de `theme.css`.
 
 **Estados**
 

@@ -24,14 +24,14 @@ export function StatTile({
   return (
     <div
       className={classNames(
-        'flex flex-col gap-1 rounded-xl border border-border bg-surface p-4',
+        'gx-card flex flex-col gap-1 rounded-xl border border-border bg-surface p-4',
         labelFirst && 'gap-2 p-5',
         className,
       )}
     >
       <span
         className={classNames(
-          'font-display leading-none font-bold whitespace-nowrap tabular-nums',
+          'gx-text-gradient font-display leading-none font-bold tracking-tight whitespace-nowrap tabular-nums',
           size === 'lg' ? 'text-3xl' : 'text-xl sm:text-2xl',
           labelFirst && 'order-2',
         )}

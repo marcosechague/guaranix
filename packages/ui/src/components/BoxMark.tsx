@@ -9,7 +9,7 @@ export function BoxMark({ name }: { name: string }) {
   return (
     <span
       aria-hidden="true"
-      className="flex size-10 shrink-0 items-center justify-center rounded-md bg-accent font-display font-bold text-on-accent"
+      className="gx-button-primary flex size-10 shrink-0 items-center justify-center rounded-md bg-accent font-display font-bold text-on-accent"
     >
       {initials}
     </span>

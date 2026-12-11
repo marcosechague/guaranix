@@ -1,6 +1,9 @@
+/** Lends Inter's ₲ to both stacks (see fonts.ts): Geist has none and Archivo's looks like a G. */
+export const GUARANI_SIGN_FONT = 'GX Guarani Sign';
+
 export const fontFamilies = {
-  /** Headings and big numbers (times, kilos, prices). */
-  display: "'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif",
+  /** Headings, big numbers (times, kilos, prices) and the logo, in the expanded cut. */
+  display: `'${GUARANI_SIGN_FONT}', 'Archivo Variable', Archivo, system-ui, sans-serif`,
   /** Body text and UI. */
-  sans: "'Inter Variable', Inter, system-ui, sans-serif",
+  sans: `'${GUARANI_SIGN_FONT}', 'Geist Variable', Geist, system-ui, sans-serif`,
 } as const;

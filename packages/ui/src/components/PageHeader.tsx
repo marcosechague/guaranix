@@ -23,11 +23,13 @@ export function PageHeader({
 }: PageHeaderProps) {
   const heading = (
     <div className="flex min-w-0 flex-col gap-1">
-      {eyebrow ? <span className="truncate text-sm text-text-secondary">{eyebrow}</span> : null}
+      {eyebrow ? (
+        <span className="truncate text-sm font-medium text-text-secondary">{eyebrow}</span>
+      ) : null}
       <h1
         className={classNames(
           'font-display font-bold tracking-tight',
-          size === 'large' ? 'text-3xl' : 'text-2xl',
+          size === 'large' ? 'text-3xl md:text-4xl' : 'text-2xl',
         )}
       >
         {title}

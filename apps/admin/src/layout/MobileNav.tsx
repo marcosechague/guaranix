@@ -33,7 +33,7 @@ export function MobileTopBar() {
   const { boxName, role } = useBoxClock();
   const BrodiIcon = BRODI_NAV_ITEM.icon;
   return (
-    <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-border bg-background/95 px-4 py-3 backdrop-blur md:hidden">
+    <header className="sticky top-0 z-30 flex items-center justify-between gap-3 gx-glass border-b border-border px-4 py-3 md:hidden">
       <div className="flex min-w-0 items-center gap-3">
         <BoxMark name={boxName ?? ''} />
         <span className="truncate font-display font-bold">{boxName}</span>
@@ -81,7 +81,7 @@ function MoreSheet({
               className={({ isActive }) =>
                 classNames(
                   'flex min-h-touch items-center gap-3 rounded-md px-3 font-semibold transition-press',
-                  isActive ? 'bg-accent text-on-accent' : 'text-text hover:bg-surface',
+                  isActive ? 'gx-nav-active text-text' : 'text-text hover:bg-surface',
                 )
               }
             >

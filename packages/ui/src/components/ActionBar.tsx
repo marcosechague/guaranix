@@ -10,7 +10,7 @@ export function BottomBar({ as: Element = 'footer', className, ...props }: Botto
   return (
     <Element
       className={classNames(
-        'fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface pb-safe',
+        'gx-glass fixed inset-x-0 bottom-0 z-30 border-t border-border pb-safe',
         className,
       )}
       {...props}

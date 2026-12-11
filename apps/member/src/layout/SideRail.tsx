@@ -24,7 +24,7 @@ export function SideRail() {
   return (
     <aside
       className={classNames(
-        'sticky top-0 hidden h-dvh w-24 shrink-0 flex-col items-center gap-8 border-r border-border bg-surface py-6 md:flex',
+        'sticky top-0 hidden h-dvh w-24 shrink-0 flex-col items-center gap-8 gx-glass border-r border-border py-6 md:flex',
         wide('lg:w-60 lg:items-stretch lg:px-4'),
       )}
     >
@@ -52,7 +52,7 @@ export function SideRail() {
                     'transition-press active:scale-98',
                     wide('lg:flex-row lg:justify-start lg:gap-3 lg:px-3 lg:text-sm'),
                     isActive
-                      ? 'bg-accent text-on-accent'
+                      ? 'gx-nav-active text-text'
                       : 'text-text-secondary hover:bg-surface-sunken hover:text-text',
                   )
                 }
