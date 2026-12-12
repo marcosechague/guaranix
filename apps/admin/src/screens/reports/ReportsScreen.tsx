@@ -1,18 +1,22 @@
 import { t } from '@guaranix/shared';
-import { Page, PageHeader, SegmentedControl, Skeleton } from '@guaranix/ui';
+import {
+  Page,
+  PageHeader,
+  SegmentedControl,
+  Skeleton,
+  TabBar,
+  tabId,
+  tabPanelId,
+} from '@guaranix/ui';
 import { LoadError, useBoxClock } from '@guaranix/ui/data';
 import { useState } from 'react';
+import { useSearchParams } from 'react-router';
 import { useClassReport, useCollectionReport, useEntryReport } from '../../api/reports';
-import { CollectionsCard } from './CollectionsCard';
-import { EntriesByHourCard } from './EntriesByHourCard';
-import { EntriesCard } from './EntriesCard';
-import { InsightsCard } from './InsightsCard';
-import { OccupancyHeatmapCard } from './OccupancyHeatmapCard';
-import { PaymentMethodsCard } from './PaymentMethodsCard';
-import { ProgramsCard } from './ProgramsCard';
 import { REPORT_PERIODS, collectionMonths, periodRange, type ReportPeriod } from './report-period';
-import { ReportKpis } from './ReportKpis';
-import { SlotsCard } from './SlotsCard';
+import { SECTION_OPTIONS, isReportSection } from './report-sections';
+import { ReportSectionPanel } from './ReportSectionPanel';
+
+const ID_PREFIX = 'reports';
 
 function ReportsSkeleton() {
   return (
@@ -32,11 +36,14 @@ function ReportsSkeleton() {
 }
 
 /**
- * Reportes: which classes work and which don't, when people come in and how
- * the fees are being paid, with the takeaways in plain words on top.
+ * Reportes: a summary with the takeaways in plain words, then one section
+ * each for classes, entries and fees. The period applies to all of them.
  */
 export function ReportsScreen() {
   const { today } = useBoxClock();
+  const [params, setParams] = useSearchParams();
+  const requested = params.get('seccion');
+  const section = isReportSection(requested) ? requested : 'resumen';
   const [period, setPeriod] = useState<ReportPeriod>('4');
   const range = periodRange(today, period);
   const months = collectionMonths(period);
@@ -59,34 +66,37 @@ export function ReportsScreen() {
           />
         }
       />
-      {failed ? (
-        <LoadError error={failed.error} onRetry={() => void failed.refetch()} />
-      ) : !classes.data || !entries.data || !collections.data ? (
-        <ReportsSkeleton />
-      ) : (
-        <>
-          <ReportKpis
-            classes={classes.data}
-            entries={entries.data}
-            collections={collections.data}
-            months={months}
+      <TabBar
+        label={t('admin.reports.sections.label')}
+        idPrefix={ID_PREFIX}
+        tabs={SECTION_OPTIONS}
+        value={section}
+        onChange={(next) =>
+          setParams(next === 'resumen' ? {} : { seccion: next }, { replace: true })
+        }
+      />
+      <div
+        role="tabpanel"
+        id={tabPanelId(ID_PREFIX, section)}
+        aria-labelledby={tabId(ID_PREFIX, section)}
+        className="flex flex-col gap-6"
+      >
+        {failed ? (
+          <LoadError error={failed.error} onRetry={() => void failed.refetch()} />
+        ) : !classes.data || !entries.data || !collections.data ? (
+          <ReportsSkeleton />
+        ) : (
+          <ReportSectionPanel
+            section={section}
+            data={{
+              classes: classes.data,
+              entries: entries.data,
+              collections: collections.data,
+              months,
+            }}
           />
-          <InsightsCard classes={classes.data} entries={entries.data} />
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            <ProgramsCard report={classes.data} />
-            <OccupancyHeatmapCard report={classes.data} className="lg:col-span-2" />
-          </div>
-          <SlotsCard report={classes.data} />
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <EntriesCard report={entries.data} />
-            <EntriesByHourCard report={entries.data} />
-          </div>
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            <CollectionsCard report={collections.data} className="lg:col-span-2" />
-            <PaymentMethodsCard report={collections.data} />
-          </div>
-        </>
-      )}
+        )}
+      </div>
     </Page>
   );
 }

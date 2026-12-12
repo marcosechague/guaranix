@@ -1288,7 +1288,15 @@
       "table": {
         "show": "Ver como tabla",
         "hide": "Ocultar la tabla"
-      }
+      },
+      "sections": {
+        "label": "Secciones de los reportes",
+        "summary": "Resumen",
+        "classes": "Clases",
+        "entries": "Entradas",
+        "collections": "Cobros"
+      },
+      "seeSection": "Ver {section}"
     }
   },
   "platform": {
