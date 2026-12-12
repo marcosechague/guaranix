@@ -442,7 +442,8 @@
       "classesTodayHint": "{bookings} reservas · {occupancy}% de ocupación",
       "waitlist": "{count} en espera",
       "seeAll": "Ver todo",
-      "wodTitle": "WOD de hoy"
+      "wodTitle": "WOD de hoy",
+      "seeReports": "Ver reportes"
     },
     "nav": {
       "label": "Secciones del panel",
@@ -458,7 +459,8 @@
       "myQr": "Mi QR de llegada",
       "brodi": "Brodi",
       "more": "Más",
-      "access": "Accesos"
+      "access": "Accesos",
+      "reports": "Reportes"
     },
     "members": {
       "title": "Alumnos",
@@ -1202,6 +1204,91 @@
       "justTapped": "Tarjetas recién pasadas",
       "tappedAt": "{door} · {time}",
       "useCard": "Usar {card}"
+    },
+    "reports": {
+      "title": "Reportes",
+      "subtitle": "Qué clases convienen, a qué hora viene la gente y cómo vienen los cobros.",
+      "range": {
+        "label": "Período",
+        "fourWeeks": "Último mes",
+        "twelveWeeks": "3 meses"
+      },
+      "insightsTitle": "Lo que dicen tus números",
+      "insightsEmpty": "Cuando tengas algunas semanas de clases y entradas, acá vas a ver qué conviene cambiar.",
+      "insights": {
+        "topProgram": "{program} es lo que más gusta",
+        "topProgramVs": "{attended} asistencias y {occupancy}% de ocupación, contra {otherOccupancy}% de {other}.",
+        "topProgramAlone": "{attended} asistencias y {occupancy}% de ocupación.",
+        "fullSlot": "{weekday} {time} de {program} se llena",
+        "fullSlotDetail": "Ocupación del {occupancy}%. Hay {count} horarios así: sumá otro horario o más cupos.",
+        "weakSlot": "{weekday} {time} de {program} queda flojo",
+        "weakSlotDetail": "Ocupación del {occupancy}% ({people} personas por clase). Conviene moverlo o juntarlo con otro.",
+        "peakHours": "La hora pico es de {from} a {to}",
+        "peakHoursDetail": "Ahí entra el {share}% de la gente. Es el mejor momento para tener más profes en el piso.",
+        "busiestDay": "El {weekday} es el día que más gente viene",
+        "busiestDayDetail": "{busiest} entradas en promedio. El más flojo es el {quietest}, con {quiet}."
+      },
+      "kpis": {
+        "occupancy": "Ocupación de las clases",
+        "attended": "{count} asistencias",
+        "entries": "Entradas",
+        "entriesPerDay": "{count} por día en promedio",
+        "denied": "{count} rechazadas",
+        "collected": "Cobrado en {months} meses",
+        "collectionRate": "Cuotas cobradas",
+        "overdue": "{amount} vencido",
+        "noData": "Sin datos todavía"
+      },
+      "programs": {
+        "title": "Disciplinas",
+        "hint": "Asistencias y ocupación de cada una.",
+        "row": "{attended} asistencias · {average} por clase"
+      },
+      "slots": {
+        "title": "Horarios",
+        "hint": "Ocupación promedio de cada horario de la semana.",
+        "fullest": "Los que más se llenan",
+        "weakest": "Los más flojos",
+        "row": "{taken} de {capacity} en promedio · {classes} clases",
+        "empty": "Todavía no hay clases dadas en este período."
+      },
+      "heatmap": {
+        "title": "Ocupación por día y hora",
+        "hint": "Más oscuro, más lleno. Pasá el dedo o el mouse por un cuadro para ver el detalle.",
+        "cell": "{weekday} {hour}: {occupancy}% de ocupación en {classes} clases",
+        "none": "Sin clases",
+        "less": "Menos",
+        "more": "Más"
+      },
+      "entries": {
+        "title": "Entradas por día",
+        "titleTurnstile": "Entradas por el molinete",
+        "titleCheckIn": "Entradas por check-in",
+        "hint": "Cuántas personas entraron cada día.",
+        "byHourTitle": "A qué hora viene la gente",
+        "byHourHint": "Entradas de todo el período, por hora del día.",
+        "day": "{date}: {entries} entradas",
+        "dayDenied": "{date}: {entries} entradas, {denied} rechazadas",
+        "hour": "{hour}: {entries} entradas",
+        "granted": "Entraron",
+        "rejected": "Rechazadas",
+        "empty": "Todavía no hay entradas en este período."
+      },
+      "collections": {
+        "title": "Cuotas por mes",
+        "hint": "De las cuotas que vencían cada mes, cuánto ya se cobró y cuánto falta.",
+        "paid": "Cobrado",
+        "owed": "Falta cobrar",
+        "month": "{month}: {paid} cobrado, {owed} por cobrar",
+        "methodsTitle": "Cómo te pagan",
+        "methodsHint": "Lo cobrado en el período, por medio de pago.",
+        "methodRow": "{amount} · {count} pagos",
+        "empty": "Todavía no hay cuotas en este período."
+      },
+      "table": {
+        "show": "Ver como tabla",
+        "hide": "Ocultar la tabla"
+      }
     }
   },
   "platform": {

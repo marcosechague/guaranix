@@ -29,8 +29,8 @@ describe('navItemsFor', () => {
 
   it('hides the entrance when the box turned it off, and only then', () => {
     const on = { desk: true, coach: true, wallQr: false, staff: true };
-    expect(paths(navItemsFor(on, true, true))).toEqual(paths(NAV_ITEMS));
-    expect(paths(navItemsFor(undefined, true, true))).toEqual(paths(NAV_ITEMS));
+    expect(paths(navItemsFor(on, true, true, true))).toEqual(paths(NAV_ITEMS));
+    expect(paths(navItemsFor(undefined, true, true, true))).toEqual(paths(NAV_ITEMS));
     expect(paths(navItemsFor({ ...on, desk: false }))).not.toContain('/entrada');
   });
 
@@ -51,5 +51,11 @@ describe('navItemsFor', () => {
     const on = { desk: true, coach: true, wallQr: false, staff: true };
     expect(paths(navItemsFor(on, true, true))).toContain('/accesos');
     expect(paths(navItemsFor(on, true, false))).not.toContain('/accesos');
+  });
+
+  it('shows "Reportes" only to owners and administrators', () => {
+    const on = { desk: true, coach: true, wallQr: false, staff: true };
+    expect(paths(navItemsFor(on, true, true, true))).toContain('/reportes');
+    expect(paths(navItemsFor(on, true, true, false))).not.toContain('/reportes');
   });
 });

@@ -5,6 +5,7 @@ import { listClasses } from '../classes';
 import type { ServiceContext } from '../context';
 import { dashboard } from '../dashboard';
 import { absentFor, activeMembers, expiringWithin } from './member-activity';
+import { reportSnapshot } from './report-snapshot';
 
 /** Lists are cut so the snapshot stays small; totals are always complete. */
 const MAX_LISTED = 40;
@@ -84,6 +85,7 @@ export async function boxSnapshot(context: ServiceContext) {
       capacity: entry.capacity,
       waitlist: entry.waitlistCount,
     })),
+    reports: await reportSnapshot(context, today),
   };
 }
 

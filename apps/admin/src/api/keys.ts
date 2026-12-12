@@ -17,6 +17,10 @@ export const queryKeys = {
   allWorkouts: ['workouts'] as const,
   dashboard: (from: string, to: string) => ['dashboard', from, to] as const,
   debtors: ['debtors'] as const,
+  // Under `dashboard`, so recording a payment refreshes them too.
+  classReport: (from: string, to: string) => ['dashboard', 'classes', from, to] as const,
+  entryReport: (from: string, to: string) => ['dashboard', 'entries', from, to] as const,
+  collectionReport: (months: number) => ['dashboard', 'collections', months] as const,
   bookingPolicy: ['settings', 'booking'] as const,
   checkInPolicy: ['settings', 'check-in'] as const,
   boxFeatures: ['settings', 'features'] as const,

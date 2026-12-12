@@ -24,7 +24,7 @@ export function SegmentedControl<T extends string>({
       )}
       optionClassName={(selected) =>
         classNames(
-          'min-h-touch flex-1 rounded-sm px-3 text-sm font-semibold',
+          'min-h-touch flex-1 rounded-sm px-3 text-sm font-semibold whitespace-nowrap',
           selected ? 'bg-accent text-on-accent' : 'text-text-secondary hover:text-text',
         )
       }

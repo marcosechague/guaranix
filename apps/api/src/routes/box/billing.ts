@@ -1,5 +1,6 @@
 import {
   chargeSchema,
+  collectionReportQuerySchema,
   dashboardQuerySchema,
   listChargesQuerySchema,
   listPaymentsQuerySchema,
@@ -10,6 +11,7 @@ import { createBoxRouter } from '../../middleware/box-scope';
 import { idParam, parseBody, parseQuery, respond } from '../../lib/service-route';
 import { createCharge, listCharges, listDebtors, voidCharge } from '../../services/charges';
 import { dashboard } from '../../services/dashboard';
+import { classReport, collectionReport, entryReport } from '../../services/reports';
 import { listPayments, recordPayment, reviewPayment } from '../../services/payments';
 import { ANY_ROLE, FRONT_DESK, MANAGERS } from './roles';
 
@@ -77,6 +79,24 @@ reports.get('/debtors', FRONT_DESK, (context) =>
 reports.get('/dashboard', MANAGERS, (context) =>
   respond(context, async (service) =>
     dashboard(service, parseQuery(context, dashboardQuerySchema)),
+  ),
+);
+
+reports.get('/classes', MANAGERS, (context) =>
+  respond(context, async (service) =>
+    classReport(service, parseQuery(context, dashboardQuerySchema)),
+  ),
+);
+
+reports.get('/entries', MANAGERS, (context) =>
+  respond(context, async (service) =>
+    entryReport(service, parseQuery(context, dashboardQuerySchema)),
+  ),
+);
+
+reports.get('/collections', MANAGERS, (context) =>
+  respond(context, async (service) =>
+    collectionReport(service, parseQuery(context, collectionReportQuerySchema)),
   ),
 );
 

@@ -6,6 +6,7 @@
  * Color values must match `src/tokens/colors.ts` (enforced by colors.test.ts).
  */
 @source '../components';
+@source '../charts';
 @source '../auth';
 @source '../data';
 @source '../theme';
@@ -265,6 +266,34 @@
     transform: translateY(8px);
     opacity: 0;
   }
+}
+
+/* Chart marks grow from their baseline once, right after their card arrives. */
+.gx-grow-up {
+  transform-origin: bottom;
+  animation: gx-grow-up var(--duration-slow) var(--ease-out) 120ms both;
+}
+.gx-grow-right {
+  transform-origin: left;
+  animation: gx-grow-right var(--duration-slow) var(--ease-out) 120ms both;
+}
+@keyframes gx-grow-up {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes gx-grow-right {
+  from {
+    transform: scaleX(0);
+  }
+}
+/* Sequential scale for heat cells: one hue, from the sunken surface to the full accent. */
+.gx-heat {
+  background-color: color-mix(
+    in oklab,
+    var(--gx-color-accent-strong) var(--gx-heat, 0%),
+    var(--gx-color-surface-sunken)
+  );
 }
 
 /* The main action: a lit lime surface with a soft glow under it. */

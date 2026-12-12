@@ -1,5 +1,6 @@
 import { asc, eq, gte, inArray } from 'drizzle-orm';
 import {
+  accessDoors,
   boxes,
   boxUsers,
   bookings,
@@ -24,6 +25,7 @@ import {
   type ScopedTransaction,
 } from '../scope';
 import { localDate } from './calendar';
+import { seedHistory } from './history';
 import { seedShowcaseBilling } from './showcase-billing';
 
 /**
@@ -183,6 +185,18 @@ export async function seedShowcase(
       demoMemberId: daniel.id,
       sold,
     });
+    // A turnstile at the main location, so Accesos and Reportes have entries to show.
+    const [main] = await transaction.select({ id: locations.id }).from(locations).limit(1);
+    if (main) {
+      await transaction.insert(accessDoors).values({
+        boxId,
+        locationId: main.id,
+        name: 'Molinete de la entrada',
+        kind: 'zkteco',
+        deviceSerial: `DEMO${boxId.slice(0, 8).toUpperCase()}`,
+      });
+    }
+    await seedHistory(transaction, { boxId, weeks: 12, months: 5 });
   });
 }
 

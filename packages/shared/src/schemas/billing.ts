@@ -75,3 +75,8 @@ export function receiptFileProblem(file: {
   if (!(RECEIPT_CONTENT_TYPES as readonly string[]).includes(file.type)) return 'receipt_type';
   return file.size > RECEIPT_MAX_BYTES ? 'receipt_too_large' : null;
 }
+
+/** The last `months` calendar months up to the box's current one. */
+export const collectionReportQuerySchema = z.object({
+  months: z.coerce.number().int().min(1).max(12).default(6),
+});

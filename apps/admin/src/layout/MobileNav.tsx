@@ -102,7 +102,9 @@ function MoreSheet({
 export function MobileTabBar() {
   const { checkInModes, workoutsEnabled, role } = useBoxClock();
   const showsAccess = useShowsAccess(canFrontDesk(role));
-  const { tabs, more } = splitForPhone(navItemsFor(checkInModes, workoutsEnabled, showsAccess));
+  const { tabs, more } = splitForPhone(
+    navItemsFor(checkInModes, workoutsEnabled, showsAccess, canManage(role)),
+  );
   const { pathname } = useLocation();
   const [moreOpen, setMoreOpen] = useState(false);
   const inMore = more.some((item) => pathname === item.to || pathname.startsWith(`${item.to}/`));

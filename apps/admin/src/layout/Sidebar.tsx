@@ -56,7 +56,7 @@ function SidebarLink({
 export function Sidebar() {
   const { boxName, role, checkInModes, workoutsEnabled } = useBoxClock();
   const showsAccess = useShowsAccess(canFrontDesk(role));
-  const navItems = navItemsFor(checkInModes, workoutsEnabled, showsAccess);
+  const navItems = navItemsFor(checkInModes, workoutsEnabled, showsAccess, canManage(role));
   const items = canManage(role) ? [...navItems, BRODI_NAV_ITEM] : navItems;
   const [collapsed, setCollapsed] = useStoredFlag('gx-admin-nav-collapsed');
   return (
