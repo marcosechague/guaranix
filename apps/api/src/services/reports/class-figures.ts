@@ -76,7 +76,7 @@ export function summarizeClasses(
         averageAttended: roundAverage(totals.attended / totals.classes),
         occupancyRate: roundRate(totals.taken / totals.capacity),
       }))
-      .sort((first, second) => second.attended - first.attended),
+      .sort((first, second) => second.occupancyRate - first.occupancyRate),
     slots: [...slots.values()]
       .map(({ slot, totals }) => ({
         ...slot,

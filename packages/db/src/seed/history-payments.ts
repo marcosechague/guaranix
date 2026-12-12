@@ -49,7 +49,9 @@ export async function seedPaymentHistory(
     for (const [index, plan] of plans.entries()) {
       const key = `${plan.memberId}|${month}`;
       const dueOn = `${month}-${String(1 + ((index * 3) % 27)).padStart(2, '0')}`;
-      if (seen.has(key) || (joined.get(plan.memberId) ?? today) > dueOn) continue;
+      // Members with no history (joined today) are billed as if they had been around.
+      const since = joined.get(plan.memberId) ?? today;
+      if (seen.has(key) || (since > dueOn && since < today)) continue;
       seen.add(key);
       // Older months are settled; the last one still has a few people behind.
       const unpaid = random() < (back === 1 ? 0.12 : 0.03);

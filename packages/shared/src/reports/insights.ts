@@ -21,7 +21,10 @@ export interface ReportInsight {
 const percent = (rate: number) => Math.round(rate * 100);
 
 function programInsight(report: ClassReport): ReportInsight | null {
-  const [top, second] = report.programs.filter((program) => program.classes >= MIN_CLASSES);
+  // Fullest first: a discipline with more classes is not more liked for that alone.
+  const [top, second] = report.programs
+    .filter((program) => program.classes >= MIN_CLASSES)
+    .sort((first, other) => other.occupancyRate - first.occupancyRate);
   if (!top) return null;
   return {
     tone: 'good',

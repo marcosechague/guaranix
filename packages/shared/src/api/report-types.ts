@@ -41,7 +41,7 @@ export interface ClassReport {
   classes: number;
   occupancyRate: number | null;
   attended: number;
-  /** Most attended first. */
+  /** Fullest first. */
   programs: ProgramFigures[];
   /** Fullest first. */
   slots: ClassSlotFigures[];

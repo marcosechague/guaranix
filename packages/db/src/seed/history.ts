@@ -1,4 +1,4 @@
-import { asc, eq } from 'drizzle-orm';
+import { and, asc, eq, gte, lt } from 'drizzle-orm';
 import {
   accessDoors,
   accessEvents,
@@ -12,8 +12,10 @@ import type { ScopedTransaction } from '../scope';
 import { addMinutes, localDate, localDateTime, weekdayOf } from './calendar';
 import { demandFor, seededRandom } from './history-profile';
 import { seedPaymentHistory } from './history-payments';
+import { settlePastBookings } from './history-settle';
 
 const SHOW_UP_RATE = 0.9;
+const MIN_MEMBERS = 5;
 /** Turnstile refusals (fee overdue, no class…) per granted entry. */
 const DENIED_RATE = 0.035;
 const DENIAL_REASONS = ['fee_overdue', 'no_class_now', 'no_valid_plan'] as const;
@@ -63,11 +65,29 @@ export async function seedHistory(transaction: ScopedTransaction, options: Histo
     }
   }
   if (classRows.length === 0) return { classes: 0, bookings: 0, entries: 0 };
-  const created = await transaction
-    .insert(classes)
-    .values(classRows)
-    .onConflictDoNothing()
-    .returning();
+  await transaction.insert(classes).values(classRows).onConflictDoNothing();
+  // Every past class in the window without bookings, also ones another script created.
+  const booked = new Set(
+    (await transaction.selectDistinct({ classId: bookings.classId }).from(bookings)).map(
+      (row) => row.classId,
+    ),
+  );
+  const windowStart = localDateTime(localDate(-options.weeks * 7), '00:00');
+  const now = new Date();
+  // Before today only: today's rosters stay as the demo left them.
+  await settlePastBookings(transaction, {
+    boxId,
+    from: windowStart,
+    until: localDateTime(localDate(), '00:00'),
+    random,
+    showUpRate: SHOW_UP_RATE,
+  });
+  const created = (
+    await transaction
+      .select()
+      .from(classes)
+      .where(and(gte(classes.startsAt, windowStart), lt(classes.startsAt, now)))
+  ).filter((row) => !booked.has(row.id));
 
   const bookingRows: (typeof bookings.$inferInsert)[] = [];
   const eventRows: (typeof accessEvents.$inferInsert)[] = [];
@@ -80,7 +100,9 @@ export async function seedHistory(transaction: ScopedTransaction, options: Histo
       { hour, weekday, programRank: rank.get(classRow.programId) ?? 4 },
       random,
     );
-    const eligible = activeMembers.filter((member) => member.joinedOn <= date.slice(0, 10));
+    const joined = activeMembers.filter((member) => member.joinedOn <= date.slice(0, 10));
+    // Members loaded just now (an import, a demo script) have no join date to go by.
+    const eligible = joined.length >= MIN_MEMBERS ? joined : activeMembers;
     const target = Math.min(Math.round(classRow.capacity * demand), eligible.length);
     const start = Math.floor(random() * eligible.length);
     for (let index = 0; index < target; index += 1) {

@@ -6,7 +6,7 @@ import type { ServiceContext } from '../context';
 import { summarizeClasses } from './class-figures';
 import { reportWindow, type ReportRange } from './report-window';
 
-/** Which classes fill up and which stay empty, by weekly slot and by hour. */
+/** Which classes fill up and which stay empty, by weekly slot and by hour. Booked classes only. */
 export async function classReport(
   context: ServiceContext,
   range: ReportRange,
@@ -25,6 +25,8 @@ export async function classReport(
     .innerJoin(programs, eq(programs.id, classes.programId))
     .where(
       and(
+        // Open floors (walk-in, no booking) have no "full" or "empty"; their people show in Entradas.
+        eq(programs.bookingRequired, true),
         eq(classes.status, 'scheduled'),
         gte(classes.startsAt, window.from),
         lt(classes.startsAt, until),
